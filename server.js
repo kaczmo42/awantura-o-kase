@@ -176,7 +176,7 @@ io.on('connection', socket => {
     const g = room.macao;
     if (!g || room.phase !== 'macao') return { error: 'Gra nie trwa.' };
     switch (p.action) {
-      case 'play': return g.play(pid, p.cardIndex, p.chosenSuit);
+      case 'play': return g.play(pid, p.cardIndex, p.chosenSuit, p.demanded, p.declared);
       case 'draw': return g.draw(pid);
       default: return { error: 'Nieznana akcja.' };
     }
