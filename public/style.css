@@ -534,6 +534,8 @@ form.glow input { border-color: var(--gold); animation: inputGlow 1.4s infinite 
 @media (max-width: 860px) {
   .lobby-grid { grid-template-columns: 1fr; }
   .game-grid { display: flex; flex-direction: column; gap: 12px; }
+  .game-grid main { display: flex; flex-direction: column; gap: 10px; }
+  .action { order: -1; position: sticky; top: 8px; z-index: 6; background: rgba(5,11,40,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px; border-radius: 14px; }
   aside { order: -1; width: 100%; }
   /* wyniki jako pasek nad tablicą */
   .scores-card { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
