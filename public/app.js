@@ -44,7 +44,8 @@ if (urlRoom) {
 if (displayMode) {
   const nameField = $('name')?.closest('.field');
   if (nameField) nameField.classList.add('hidden');
-  $('home-error').textContent = 'Łączenie z pokojem jako ekran TV…';
+  if (urlRoom) $('home-error').textContent = 'Łączenie z pokojem jako ekran TV…';
+  else $('home-error').textContent = 'Wpisz kod pokoju, aby wyświetlić grę na telewizorze.';
 }
 
 function show(name) {
