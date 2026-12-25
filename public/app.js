@@ -507,8 +507,10 @@ function speakDisplay(st) {
 const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game', awantura: 'game' };
 function render() {
   Music.play(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
-  if (!S) return show('home');
+  if (!S) { $('qr-float').classList.add('hidden'); return show('home'); }
   $('spectator-badge').classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
+  if (qrFor !== S.code) { $('qr-float-img').src = '/qr/' + S.code; qrFor = S.code; }
+  $('qr-float').classList.remove('hidden');
   if (displayMode) $('spectator-badge').classList.add('hidden');
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
