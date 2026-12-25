@@ -96,6 +96,12 @@ $('btn-join').onclick = () => {
   socket.emit('join', { code, name, pid, display: displayMode }, onJoined);
 };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-join').click(); });
+$('code').addEventListener('input', () => {
+  const el = $('code');
+  const v = el.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  if (el.value !== v) el.value = v;
+  if (displayMode && v.length === 4) $('btn-join').click();
+});
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') (urlRoom ? $('btn-join') : $('btn-create')).click(); });
 
 // Dźwięk wł./wył.
