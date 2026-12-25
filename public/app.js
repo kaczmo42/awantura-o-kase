@@ -1,4 +1,7 @@
 'use strict';
+const SR_SUPPORT = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const MIC_OK = SR_SUPPORT && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+if (!MIC_OK && document.body) document.body.classList.add('no-speech');
 const socket = io();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

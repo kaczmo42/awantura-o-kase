@@ -803,3 +803,5 @@ body.display-mode .spectator-badge { font-size: 1.2em; padding: 10px 18px; }
 body.display-mode #toast { font-size: 1.2em; }
 body.display-mode #settings, body.display-mode .start-bar, body.display-mode #avatar-box { display: none !important; }
 body.display-mode .lobby-grid { grid-template-columns: 1fr; }
+
+body.no-speech .btn-mic { display: none !important; }
