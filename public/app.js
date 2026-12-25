@@ -45,13 +45,14 @@ if (displayMode) {
   noSleepVideo.style.left = '0';
   noSleepVideo.style.width = '100%';
   noSleepVideo.style.height = '100%';
-  noSleepVideo.style.opacity = '0.001';
+  noSleepVideo.style.opacity = '0.02';
   noSleepVideo.style.pointerEvents = 'none';
   noSleepVideo.style.zIndex = '-1';
   document.body.appendChild(noSleepVideo);
   // Ruchomy element przeciw wygaszaczowi (zmiana pikseli)
   const keepAlive = document.createElement('div');
   keepAlive.className = 'keep-alive';
+  keepAlive.style.opacity = '0.05';
   document.body.appendChild(keepAlive);
   const startNoSleep = () => { try { noSleepVideo.play().catch(() => {}); } catch (e) {} };
   startNoSleep();
