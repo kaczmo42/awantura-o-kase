@@ -180,6 +180,13 @@ io.on('connection', socket => {
     checkEmpty(room);
   }));
 
+  // Podgląd wpisywanej odpowiedzi (live typing)
+  socket.on('typing', (data) => {
+    const text = String(data && data.text || '').slice(0, 80);
+    if (!socket.data.code) return;
+    io.to(socket.data.code).emit('typing', { pid: socket.data.pid, text });
+  });
+
   socket.on('disconnect', () => {
     const room = getRoom(socket.data.code);
     const pid = socket.data.pid;

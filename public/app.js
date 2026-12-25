@@ -125,6 +125,34 @@ function tryAutoJoin() {
 socket.on('connect', tryAutoJoin);
 if (socket.connected) tryAutoJoin();
 
+// Podgląd wpisywanej odpowiedzi na żywo (TV i inni gracze)
+let typingTimer = null;
+socket.on('typing', ({ pid, text }) => {
+  const el = $('typing-live');
+  if (!el) return;
+  if (pid === window.pid) { return; }
+  if (text) {
+    el.textContent = `${pid && S ? (nameOf(pid) || 'Ktoś') : 'Ktoś'} wpisuje: "${text}"`;
+    el.classList.remove('hidden');
+    if (typingTimer) clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+  } else {
+    el.classList.add('hidden');
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t && (t.id === 'answer' || t.id === 'final-answer' || t.id === 'a-ans-in' || t.id === 'a-stake-in' || t.id === 'w-solve-in')) {
+    socket.emit('typing', { text: t.value });
+  }
+});
+document.addEventListener('submit', e => {
+  const form = e.target;
+  if (form && (form.id === 'answer-form' || form.id === 'final-form' || form.id === 'a-ans' || form.id === 'w-solve' || form.id === 'a-stake-form')) {
+    socket.emit('typing', { text: '' });
+  }
+});
+
 socket.on('state', st => {
   clockOffset = st.serverNow - Date.now();
   if (!S) { Voice.initDefault(st.hostId === pid || displayMode); Music.initDefault(st.hostId === pid || displayMode); updateMute(); }
