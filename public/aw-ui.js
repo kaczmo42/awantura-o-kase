@@ -23,6 +23,7 @@ function awSend(action, value) {
 function awCountdown() {
   const r = S?.phase === 'awantura' ? AW()?.round : null;
   const el = $('a-count');
+  if (!el) return;
   if (!r || r.stage !== 'auction' || !r.deadline) { if (el.dataset.t) { el.textContent = ''; el.dataset.t = ''; el.className = 'aw-count'; } return; }
   const left = r.deadline - (Date.now() + clockOffset);
   let t = '', cls = '';
@@ -219,6 +220,7 @@ function awEvents(prev, cur) {
   if (!ev || ev.id === awLastEvent) return;
   const first = !prev;
   awLastEvent = ev.id;
+  awCountTimer = null;
   if (first) return;
   const who = ev.playerId ? nameOf(ev.playerId) : '';
   switch (ev.type) {
