@@ -39,12 +39,15 @@ if (displayMode) {
   noSleepVideo.playsInline = true;
   noSleepVideo.setAttribute('playsinline', '');
   noSleepVideo.style.position = 'fixed';
-  noSleepVideo.style.width = '1px';
-  noSleepVideo.style.height = '1px';
-  noSleepVideo.style.opacity = '0';
+  noSleepVideo.autoplay = true;
+  noSleepVideo.style.width = '16px';
+  noSleepVideo.style.height = '16px';
+  noSleepVideo.style.opacity = '0.01';
   noSleepVideo.style.pointerEvents = 'none';
   document.body.appendChild(noSleepVideo);
   const startNoSleep = () => { try { noSleepVideo.play().catch(() => {}); } catch (e) {} };
+  startNoSleep();
+  setInterval(startNoSleep, 10000);
   // Utrzymaj ekran TV włączony (Wake Lock)
   (async () => {
     try {
