@@ -24,11 +24,27 @@ if (displayMode) {
   const unlockVoice = () => {
     try { window.speechSynthesis?.resume(); } catch (e) {}
     if (Voice.supported && !Voice.enabled) Voice.toggle();
+    startNoSleep();
+    try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
     document.removeEventListener('click', unlockVoice);
     document.removeEventListener('keydown', unlockVoice);
   };
   document.addEventListener('click', unlockVoice);
   document.addEventListener('keydown', unlockVoice);
+  // Zapobiegaj wygaszaniu ekranu: ukryte wideo w pętli + Wake Lock
+  const noSleepVideo = document.createElement('video');
+  noSleepVideo.src = '/nosleep.mp4';
+  noSleepVideo.muted = true;
+  noSleepVideo.loop = true;
+  noSleepVideo.playsInline = true;
+  noSleepVideo.setAttribute('playsinline', '');
+  noSleepVideo.style.position = 'fixed';
+  noSleepVideo.style.width = '1px';
+  noSleepVideo.style.height = '1px';
+  noSleepVideo.style.opacity = '0';
+  noSleepVideo.style.pointerEvents = 'none';
+  document.body.appendChild(noSleepVideo);
+  const startNoSleep = () => { try { noSleepVideo.play().catch(() => {}); } catch (e) {} };
   // Utrzymaj ekran TV włączony (Wake Lock)
   (async () => {
     try {
