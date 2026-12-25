@@ -2,6 +2,7 @@
 const { matchAnswer, normalize } = require('./matcher');
 const { WheelGame } = require('./wheel');
 const { AuctionGame } = require('./awantura');
+const { MacaoGame } = require('./macao');
 const fs = require('fs');
 const zlib = require('zlib');
 const path = require('path');
@@ -204,10 +205,11 @@ class Room {
     if (this.phase === 'final') this.finalPlayerGone(target);
     if (this.phase === 'wheel') this.wheel?.playerGone(target);
     if (this.phase === 'awantura') this.aw?.playerGone(target);
+    if (this.phase === 'macao') this.macao?.playerGone(target);
     if (this.phase !== 'lobby' && this.players.length < MIN_PLAYERS) {
       // za mało graczy – wracamy do poczekalni
       this.clearTimer();
-      this.phase = 'lobby'; this.round = null; this.final = null; this.wheel = null; this.aw = null; this.roundNo = 0;
+      this.phase = 'lobby'; this.round = null; this.final = null; this.wheel = null; this.aw = null; this.macao = null; this.roundNo = 0;
       this.players.forEach(p => { p.score = 0; });
     }
     this.changed();
@@ -239,6 +241,7 @@ class Room {
     if (!connected && this.phase === 'final') this.finalPlayerGone(id);
     if (!connected && this.phase === 'wheel') this.wheel?.playerGone(id);
     if (!connected && this.phase === 'awantura') this.aw?.playerGone(id);
+    if (!connected && this.phase === 'macao') this.macao?.playerGone(id);
     this.changed();
   }
 
@@ -251,7 +254,7 @@ class Room {
     this.settings.rounds = clamp(s.rounds, 1, 15, this.settings.rounds);
     this.settings.answerSeconds = clamp(s.answerSeconds, 5, 90, this.settings.answerSeconds);
     if (['none', 'double', 'rising'].includes(s.stakes)) this.settings.stakes = s.stakes;
-    if (['familiada', 'wheel', 'awantura'].includes(s.mode)) this.settings.mode = s.mode;
+    if (['familiada', 'wheel', 'awantura', 'macao'].includes(s.mode)) this.settings.mode = s.mode;
     this.settings.awRounds = clamp(s.awRounds, 2, 12, this.settings.awRounds);
     if (typeof s.awFinal === 'boolean') this.settings.awFinal = s.awFinal;
     this.settings.wheelRounds = clamp(s.wheelRounds, 1, 8, this.settings.wheelRounds);
@@ -276,6 +279,7 @@ class Room {
     this.final = null;
     this.wheel = null;
     this.aw = null;
+    this.macao = null;
     if (this.settings.mode === 'awantura') {
       this.phase = 'awantura';
       new AuctionGame(this, this.awOptions);
@@ -284,6 +288,11 @@ class Room {
     if (this.settings.mode === 'wheel') {
       this.phase = 'wheel';
       this.wheel = new WheelGame(this, this.wheelOptions);
+      return {};
+    }
+    if (this.settings.mode === 'macao') {
+      this.phase = 'macao';
+      new MacaoGame(this);
       return {};
     }
     this.phase = 'playing';
@@ -704,6 +713,7 @@ class Room {
       })),
       wheel: this.wheel ? this.wheel.state() : null,
       aw: this.aw ? this.aw.state() : null,
+      macao: this.macao ? this.macao.state(viewer) : null,
       spectators: this.spectators.map(({ id, name, connected }) => ({ id, name, connected })),
       avatars: AVATARS,
       multipliers: Array.from({ length: this.settings.rounds }, (_, i) => this.multiplierFor(i + 1)),

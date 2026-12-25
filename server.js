@@ -171,6 +171,16 @@ io.on('connection', socket => {
       default: return { error: 'Nieznana akcja.' };
     }
   }));
+  // Macao
+  socket.on('macao', withRoom((room, pid, p = {}) => {
+    const g = room.macao;
+    if (!g || room.phase !== 'macao') return { error: 'Gra nie trwa.' };
+    switch (p.action) {
+      case 'play': return g.play(pid, p.cardIndex, p.chosenSuit);
+      case 'draw': return g.draw(pid);
+      default: return { error: 'Nieznana akcja.' };
+    }
+  }));
   // Awantura o kasę
   socket.on('awantura', withRoom((room, pid, p = {}) => {
     const g = room.aw;

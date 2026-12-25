@@ -410,6 +410,7 @@ function events(prev, cur) {
   if (cur.phase === 'final') return finalEvents(prev?.final, cur.final);
   if (cur.phase === 'wheel') return wheelEvents(prev?.phase === 'wheel' ? prev : null, cur);
   if (cur.phase === 'awantura') return awEvents(prev?.phase === 'awantura' ? prev : null, cur);
+  if (cur.phase === 'macao') return macaoEvents(prev?.phase === 'macao' ? prev : null, cur);
   const r = cur.round;
   const pr = prev?.round;
   if (cur.phase !== 'playing' || !r) return;
@@ -540,6 +541,7 @@ function render() {
   if (S.phase === 'final') return renderFinal();
   if (S.phase === 'wheel') return renderWheel();
   if (S.phase === 'awantura') return renderAw();
+  if (S.phase === 'macao') return renderMacao();
   return renderOver();
 }
 

@@ -94,6 +94,10 @@
                 <span class="mode-icon"><i>💰</i></span><b>Awantura o kasę</b>
                 <small>Licytujcie się o pytania i zgarniajcie pulę</small>
               </button>
+              <button class="mode" data-mode="macao">
+                <span class="mode-icon"><i>🃏</i></span><b>Macao</b>
+                <small>Gra karciana: odrzucaj karty i bądź pierwszy bez kart</small>
+              </button>
             </div>
             <div id="aw-settings" class="hidden">
               <h3>Ustawienia</h3>
@@ -262,6 +266,43 @@
       </div>
     </section>
 
+    <!-- MACAO -->
+    <section id="screen-macao" class="screen hidden">
+      <header class="topbar">
+        <div class="pill">Macao</div>
+        <div class="pill muted">Pokój <b id="m-code"></b></div>
+      </header>
+      <div class="game-grid">
+        <main>
+          <div class="card">
+            <h3>Stos odrzuconych</h3>
+            <div id="m-discard" class="macao-discard"></div>
+            <div class="macao-info">Kolor: <b id="m-suit"></b> · Kolej: <b id="m-turn"></b> · Kierunek: <b id="m-dir"></b></div>
+            <div class="macao-actions">
+              <button id="m-draw" class="btn">Dobierz kartę</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Twoje karty</h3>
+            <div id="m-hand" class="macao-hand"></div>
+          </div>
+        </main>
+        <aside>
+          <div class="card scores-card">
+            <h3>Gracze <span class="count">liczba kart</span></h3>
+            <ul id="m-scores" class="plist scores"></ul>
+          </div>
+        </aside>
+      </div>
+      <div id="m-suitpicker" class="hidden macao-suitpicker">
+        <p>Wybierz kolor:</p>
+        <button data-suit="♠">♠</button>
+        <button data-suit="♥">♥</button>
+        <button data-suit="♦">♦</button>
+        <button data-suit="♣">♣</button>
+      </div>
+    </section>
+
     <!-- KONIEC GRY -->
     <section id="screen-over" class="screen hidden">
       <h2 class="title">Koniec gry!</h2>
@@ -302,6 +343,7 @@
   <script src="app.js"></script>
   <script src="wheel-ui.js"></script>
   <script src="aw-ui.js"></script>
+  <script src="macao-ui.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
