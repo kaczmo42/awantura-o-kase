@@ -24,7 +24,8 @@ function renderMacao() {
   const hand = g.myHand || [];
   const container = $('m-hand');
   container.innerHTML = hand.map((c, i) => {
-    const playable = g.turn === pid && (g.pendingDraw > 0 ? false : (c.rank === 'J' || c.suit === g.currentSuit || c.rank === top.rank));
+    const color = s => (s === '♥' || s === '♦') ? 'red' : 'black';
+    const playable = g.turn === pid && (g.pendingDraw > 0 ? false : (c.rank === 'J' || color(c.suit) === color(g.currentSuit) || c.rank === top.rank));
     return `<button class="macao-card ${c.suit === '♥' || c.suit === '♦' ? 'red' : 'black'} ${playable ? 'playable' : ''}" data-idx="${i}">${c.rank}<span>${c.suit}</span></button>`;
   }).join('');
   container.querySelectorAll('button').forEach(btn => {

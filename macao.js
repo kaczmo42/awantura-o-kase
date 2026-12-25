@@ -41,10 +41,11 @@ class MacaoGame {
 
   top() { return this.discard[this.discard.length - 1]; }
 
+  color(suit) { return (suit === '♥' || suit === '♦') ? 'red' : 'black'; }
   playable(card) {
     if (this.pendingDraw > 0) return false; // musi dobrać
     if (card.rank === 'J') return true;
-    return card.suit === this.currentSuit || card.rank === this.top().rank;
+    return this.color(card.suit) === this.color(this.currentSuit) || card.rank === this.top().rank;
   }
 
   play(by, cardIndex, chosenSuit) {
