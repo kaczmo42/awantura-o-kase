@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'awantura-v42';
+const CACHE = 'awantura-v51';
 const ASSETS = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   '/app.js',
   '/aw-ui.js',
   '/wheel-ui.js',
+  '/macao-ui.js',
   '/sound.js',
   '/music.js',
   '/fx.js',
