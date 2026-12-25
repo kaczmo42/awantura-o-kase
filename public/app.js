@@ -48,17 +48,27 @@ if (displayMode) {
   document.body.appendChild(noSleepVideo);
   const startNoSleep = () => { try { noSleepVideo.play().catch(() => {}); } catch (e) {} };
   startNoSleep();
-  setInterval(startNoSleep, 10000);
+  setInterval(startNoSleep, 5000);
+  // Symulacja aktywności (dla TV ignorujących Wake Lock)
+  setInterval(() => {
+    try { document.dispatchEvent(new MouseEvent('mousemove', { clientX: 1, clientY: 1, bubbles: true })); } catch (e) {}
+  }, 20000);
   // Utrzymaj ekran TV włączony (Wake Lock)
   (async () => {
     try {
       if ('wakeLock' in navigator) {
         let wake = await navigator.wakeLock.request('screen');
         document.addEventListener('visibilitychange', async () => {
-          if (document.visibilityState === 'visible' && !wake) {
+          if (document.visibilityState === 'visible' && (!wake || wake.released)) {
             try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
           }
         });
+        // Ponawiaj co 30 s (niektóre TV zrywają blokadę)
+        setInterval(async () => {
+          if (document.visibilityState === 'visible') {
+            try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+          }
+        }, 30000);
       }
     } catch (e) { console.warn('wakeLock', e); }
   })();
