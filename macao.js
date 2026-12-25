@@ -30,7 +30,7 @@ class MacaoGame {
     }
     // pierwsza karta na stos (nie specjalna)
     let first;
-    do { first = this.stock.pop(); } while (['7','8','J','A'].includes(first.rank));
+    do { first = this.stock.pop(); } while (first.rank === 'J'); // pierwsza karta nie może być waletem (dzikim)
     this.discard.push(first);
     this.currentSuit = first.suit;
     this.changed();
