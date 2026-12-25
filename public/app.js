@@ -87,6 +87,7 @@ if (displayMode) {
   voiceTestBtn.style.left = '8px';
   voiceTestBtn.style.zIndex = '1000';
   voiceTestBtn.onclick = () => {
+    toast('Test głosu…', true);
     Voice.testSynth?.();
     setTimeout(() => Voice.say('To jest test lektora. Jeśli mnie słyszysz, głos działa.', { interrupt: true }), 900);
   };

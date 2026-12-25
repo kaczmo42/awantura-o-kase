@@ -45,10 +45,10 @@ const Voice = (() => {
       if (fallbackSrc) { try { fallbackSrc.stop(); } catch (e) {} }
       window.Music?.duck(true);
       const r = await fetch('/tts?text=' + encodeURIComponent(text));
-      if (!r.ok) { window.Music?.duck(false); return; }
+      if (!r.ok) { window.Music?.duck(false); try { alert('Serwer TTS błąd: ' + r.status); } catch (x) {} return; }
       const buf = await r.arrayBuffer();
       const ctx = window.Sound?.ctx;
-      if (!ctx) { window.Music?.duck(false); return; }
+      if (!ctx) { window.Music?.duck(false); try { alert('Brak kontekstu audio. Kliknij gdziekolwiek na TV.'); } catch (x) {} return; }
       const audioBuf = await ctx.decodeAudioData(buf);
       const src = ctx.createBufferSource();
       src.buffer = audioBuf;
@@ -57,7 +57,7 @@ const Voice = (() => {
       src.onended = () => { window.Music?.duck(false); };
       src.start();
       fallbackSrc = src;
-    } catch (e) { console.warn('tts fallback', e); window.Music?.duck(false); }
+    } catch (e) { console.warn('tts fallback', e); window.Music?.duck(false); try { alert('Błąd lektora: ' + (e && e.message ? e.message : e)); } catch (x) {} }
   }
   function testSynth() {
     if (!supported || useFallback) return;
