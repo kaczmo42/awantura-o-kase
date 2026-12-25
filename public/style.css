@@ -773,7 +773,8 @@ aside .spectators { margin: 0; }
 }
 
 /* Tryb wyświetlacza (TV): większy widok, tylko informacje */
-body.display-mode .home-card, body.display-mode #create-box, body.display-mode .how { display: none !important; }
+body.display-mode #create-box, body.display-mode .join-row, body.display-mode .how { display: none !important; }
+body.display-mode .field { display: none !important; }
 body.display-mode .stage .beam { opacity: .6; }
 body.display-mode .board { font-size: 1.15em; }
 body.display-mode .topbar { font-size: 1.1em; }
