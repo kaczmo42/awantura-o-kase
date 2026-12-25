@@ -241,15 +241,23 @@ const Music = (() => {
       apply();
       return enabled;
     },
-    play(name) { want = name; apply(); },
+    play(name) { want = name; try { localStorage.setItem('fam_last_track', name); } catch (e) {} apply(); },
     playPhase(phase) {
       const candidates = Object.keys(TRACKS).filter(n => TRACKS[n].phase === phase);
       if (!candidates.length) return;
       // wybierz inny utwór niż aktualny, jeśli to możliwe
-      let pick = candidates[Math.floor(Math.random() * candidates.length)];
+      // unikaj ostatniego utworu z poprzedniej sesji
+      let last = null;
+      try { last = localStorage.getItem('fam_last_track'); } catch (e) {}
+      let pool = candidates;
+      if (candidates.length > 1 && last && candidates.includes(last)) {
+        pool = candidates.filter(n => n !== last);
+      }
+      let pick = pool[Math.floor(Math.random() * pool.length)];
       if (candidates.length > 1 && pick === track) {
         pick = candidates[(candidates.indexOf(pick) + 1) % candidates.length];
       }
+      try { localStorage.setItem('fam_last_track', pick); } catch (e) {}
       want = pick;
       apply();
     },
