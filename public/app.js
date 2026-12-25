@@ -153,6 +153,34 @@ document.addEventListener('submit', e => {
   }
 });
 
+// Wprowadzanie odpowiedzi głosem (mikrofon)
+function voiceInputFor(input) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Ta przeglądarka nie obsługuje mowy.'); return; }
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    toast('Mikrofon działa tylko przez HTTPS lub localhost.');
+  }
+  const rec = new SR();
+  rec.lang = 'pl-PL';
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.onresult = e => {
+    const t = Array.from(e.results).map(r => r[0].transcript).join(' ');
+    input.value = t;
+    socket.emit('typing', { text: t });
+  };
+  rec.onend = () => { toast('Koniec nagrywania.', true); };
+  rec.onerror = () => { toast('Błąd mikrofonu.'); };
+  try { rec.start(); toast('Mów teraz…', true); }
+  catch (e) { toast('Nie udało się uruchomić mikrofonu.'); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.btn-mic');
+  if (!b) return;
+  const input = b.closest('form')?.querySelector('input');
+  if (input) voiceInputFor(input);
+});
+
 socket.on('state', st => {
   clockOffset = st.serverNow - Date.now();
   if (!S) { Voice.initDefault(st.hostId === pid || displayMode); Music.initDefault(st.hostId === pid || displayMode); updateMute(); }
@@ -635,6 +663,7 @@ function renderAction(r, isHost) {
       <div class="your-turn">${label}</div>
       <form id="answer-form" autocomplete="off" class="glow">
         <input id="answer" maxlength="40" placeholder="Wpisz odpowiedź…" autofocus>
+        <button type="button" class="btn btn-mic" title="Mów">🎤</button>
         <button class="btn primary">Odpowiedz</button>
       </form>`;
     const input = $('answer');
@@ -861,6 +890,7 @@ function renderFinal() {
         <div class="your-turn">Pytanie ${i + 1}/${f.questions.length}: ${esc(f.questions[i])}</div>
         <form id="final-form" autocomplete="off" class="glow">
           <input id="final-answer" maxlength="40" placeholder="Szybko! Wpisz odpowiedź…">
+          <button type="button" class="btn btn-mic" title="Mów">🎤</button>
           <button class="btn primary">Dalej</button>
           <button type="button" class="btn" id="btn-pass">Pas</button>
         </form>${warn}`;

@@ -96,7 +96,7 @@ function renderAwAction() {
     if (f.stage === 'question') {
       stageBox.innerHTML = awQuestionCard(f.question, f.category) + `<div class="aw-stake">Stawka: <b>${kasa(f.stake)}</b></div>`;
       if (me) {
-        box.innerHTML = `<form id="a-ans" class="glow" autocomplete="off"><input id="a-ans-in" maxlength="80" placeholder="Twoja odpowiedź…"><button class="btn primary">Odpowiadam</button></form>`;
+        box.innerHTML = `<form id="a-ans" class="glow" autocomplete="off"><input id="a-ans-in" maxlength="80" placeholder="Twoja odpowiedź…"><button type="button" class="btn btn-mic" title="Mów">🎤</button><button class="btn primary">Odpowiadam</button></form>`;
         $('a-ans-in').focus();
         $('a-ans').addEventListener('submit', e => { e.preventDefault(); const v = $('a-ans-in').value.trim(); if (v) awSend('final-answer', v); });
       } else box.innerHTML = `<div class="waiting">${avatar(f.playerId)} <b>${esc(name)}</b> odpowiada…</div>`;
@@ -148,7 +148,7 @@ function renderAwAction() {
     }
     const canHint = (g.balance[pid] || 0) >= r.hintPrice;
     box.innerHTML = `<div class="your-turn">Grasz o ${kasa(g.pot)}!</div>
-      <form id="a-ans" class="glow" autocomplete="off"><input id="a-ans-in" maxlength="80" placeholder="Twoja odpowiedź…"><button class="btn primary">Odpowiadam</button></form>
+      <form id="a-ans" class="glow" autocomplete="off"><input id="a-ans-in" maxlength="80" placeholder="Twoja odpowiedź…"><button type="button" class="btn btn-mic" title="Mów">🎤</button><button class="btn primary">Odpowiadam</button></form>
       <button class="btn small aw-hint" id="a-hint" ${canHint ? '' : 'disabled'}>💡 Kup podpowiedź (4 warianty) — ${kasa(r.hintPrice)}</button>`;
     $('a-ans-in').focus();
     $('a-ans').addEventListener('submit', e => { e.preventDefault(); const v = $('a-ans-in').value.trim(); if (v) awSend('answer', v); });

@@ -203,7 +203,7 @@ function renderWheelAction() {
       const tries = f.guesses.length ? `<div class="hint">Nie: ${f.guesses.map(g => `„${esc(g)}”`).join(', ')}</div>` : '';
       if (me) {
         box.innerHTML = `<div class="your-turn">Jakie to hasło? Możesz próbować wiele razy!</div>
-          <form id="w-solve" class="glow" autocomplete="off"><input id="w-solve-in" maxlength="60" placeholder="Wpisz całe hasło…"><button class="btn primary">Sprawdź</button></form>${tries}`;
+          <form id="w-solve" class="glow" autocomplete="off"><input id="w-solve-in" maxlength="60" placeholder="Wpisz całe hasło…"><button type="button" class="btn btn-mic" title="Mów">🎤</button><button class="btn primary">Sprawdź</button></form>${tries}`;
         $('w-solve-in').focus();
         $('w-solve').addEventListener('submit', e => { e.preventDefault(); const v = $('w-solve-in').value.trim(); if (v) { wheelSend('final-solve', v); $('w-solve-in').value = ''; } });
       } else box.innerHTML = `<div class="waiting">${avatar(f.finalistId)} <b>${esc(fname)}</b> zgaduje hasło…</div>${tries}`;
@@ -252,7 +252,7 @@ function renderWheelAction() {
   }
   if (r.stage === 'solve') {
     box.innerHTML = `<div class="your-turn">Jakie to hasło?</div>
-      <form id="w-solve" class="glow" autocomplete="off"><input id="w-solve-in" maxlength="60" placeholder="Wpisz całe hasło…"><button class="btn primary">Sprawdź</button></form>
+      <form id="w-solve" class="glow" autocomplete="off"><input id="w-solve-in" maxlength="60" placeholder="Wpisz całe hasło…"><button type="button" class="btn btn-mic" title="Mów">🎤</button><button class="btn primary">Sprawdź</button></form>
       <div class="hint">Polskie znaki i wielkość liter nie mają znaczenia. Pomyłka oddaje turę.</div>`;
     $('w-solve-in').focus();
     $('w-solve').addEventListener('submit', e => { e.preventDefault(); const v = $('w-solve-in').value.trim(); if (v) wheelSend('solve', v); });
