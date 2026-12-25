@@ -52,7 +52,10 @@ function renderMacao() {
   });
   // draw button
   $('m-draw').onclick = () => socket.emit('macao', { action: 'draw' }, () => {});
-  $('m-draw').disabled = g.turn !== pid;
+  const myHand = g.myHand || [];
+  const color = s => (s === '♥' || s === '♦') ? 'red' : 'black';
+  const hasPlayable = myHand.some(c => c.rank === 'J' || color(c.suit) === color(g.currentSuit) || c.rank === top.rank);
+  $('m-draw').disabled = g.turn !== pid || (g.pendingDraw === 0 && hasPlayable);
   // scores
   const ul = $('m-scores');
   ul.innerHTML = g.players.map(id => {

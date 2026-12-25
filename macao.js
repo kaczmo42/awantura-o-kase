@@ -29,8 +29,9 @@ class MacaoGame {
       for (let i = 0; i < 5; i++) this.hands[id].push(this.stock.pop());
     }
     // pierwsza karta na stos (nie specjalna)
+    const allowedFirst = ['5','6','7','8','9','10','Q'];
     let first;
-    do { first = this.stock.pop(); } while (first.rank === 'J'); // pierwsza karta nie może być waletem (dzikim)
+    do { first = this.stock.pop(); } while (!allowedFirst.includes(first.rank));
     this.discard.push(first);
     this.currentSuit = first.suit;
     this.changed();
@@ -96,8 +97,12 @@ class MacaoGame {
     return {};
   }
 
+  hasPlayable(id) {
+    return this.hands[id].some(c => this.playable(c));
+  }
   draw(by) {
     if (this.winner) return { error: 'Gra skończona.' };
+    if (this.pendingDraw === 0 && this.hasPlayable(by)) return { error: 'Masz kartę do wyrzucenia.' };
     if (this.players[this.turnIndex] !== by) return { error: 'To nie twoja tura.' };
     const hand = this.hands[by];
     if (this.pendingDraw > 0) {
