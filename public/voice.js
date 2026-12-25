@@ -37,8 +37,43 @@ const Voice = (() => {
 
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
+  let useFallback = false;
+  let fallbackSrc = null;
+  async function sayFallback(text) {
+    if (Sound.muted || !text) return;
+    try {
+      if (fallbackSrc) { try { fallbackSrc.stop(); } catch (e) {} }
+      window.Music?.duck(true);
+      const r = await fetch('/tts?text=' + encodeURIComponent(text));
+      if (!r.ok) { window.Music?.duck(false); return; }
+      const buf = await r.arrayBuffer();
+      const ctx = window.Sound?.ctx;
+      if (!ctx) { window.Music?.duck(false); return; }
+      const audioBuf = await ctx.decodeAudioData(buf);
+      const src = ctx.createBufferSource();
+      src.buffer = audioBuf;
+      const g = ctx.createGain(); g.gain.value = 0.9;
+      src.connect(g); g.connect(ctx.destination);
+      src.onended = () => { window.Music?.duck(false); };
+      src.start();
+      fallbackSrc = src;
+    } catch (e) { console.warn('tts fallback', e); window.Music?.duck(false); }
+  }
+  function testSynth() {
+    if (!supported || useFallback) return;
+    try {
+      const u = new SpeechSynthesisUtterance('test');
+      u.lang = 'pl-PL';
+      u.volume = 0;
+      let started = false;
+      u.onstart = () => { started = true; };
+      synth.speak(u);
+      setTimeout(() => { synth.cancel(); if (!started) useFallback = true; }, 700);
+    } catch (e) { useFallback = true; }
+  }
   function say(text, { interrupt = false, rate = 1.05, pitch = 1 } = {}) {
-    if (!supported || !enabled || Sound.muted || !text) return;
+    if (!enabled || Sound.muted || !text) return;
+    if (useFallback || !supported) { sayFallback(text); return; }
     if (interrupt) synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'pl-PL';
@@ -48,13 +83,25 @@ const Voice = (() => {
     // muzyka cichnie, gdy mówi prowadzący
     u.onstart = () => window.Music?.duck(true);
     u.onend = u.onerror = () => { if (!synth.speaking) window.Music?.duck(false); };
+    // jeśli synth nie zacznie mówić, przełącz na fallback
+    let started = false;
+    const prevStart = u.onstart;
+    u.onstart = () => { started = true; prevStart(); };
     synth.speak(u);
+    setTimeout(() => {
+      if (!started && !synth.speaking) {
+        synth.cancel();
+        useFallback = true;
+        sayFallback(text);
+      }
+    }, 900);
   }
 
   const ORD = ['', 'pierwsza', 'druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma', 'ósma', 'dziewiąta', 'dziesiąta'];
 
   return {
     supported,
+    testSynth,
     get enabled() { return enabled; },
     // pierwsze ustawienie: włączony tylko dla hosta
     initDefault(isHost) {

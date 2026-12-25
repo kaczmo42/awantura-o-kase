@@ -21,6 +21,22 @@ app.get('/health', (req, res) => res.send('ok'));
 // Widok TV (ekran informacyjny): strona główna w trybie wyświetlacza
 app.get('/tv', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.get('/t', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+// TTS fallback (dla przeglądarek bez speechSynthesis, np. niektóre TV)
+app.get('/tts', async (req, res) => {
+  const text = String(req.query.text || '').slice(0, 200);
+  if (!text) return res.sendStatus(400);
+  const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=pl&client=tw-ob&q=' + encodeURIComponent(text);
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!r.ok) return res.sendStatus(502);
+    res.set('Content-Type', r.headers.get('content-type') || 'audio/mpeg');
+    res.set('Cache-Control', 'public, max-age=86400');
+    const buf = Buffer.from(await r.arrayBuffer());
+    res.send(buf);
+  } catch (e) {
+    res.sendStatus(502);
+  }
+});
 
 // Kod QR z linkiem zaproszenia
 app.get('/qr/:code', async (req, res) => {
