@@ -67,7 +67,7 @@ if (displayMode) {
   fsBtn.textContent = '⛶ Pełny ekran';
   fsBtn.className = 'btn small fs-btn';
   fsBtn.style.position = 'fixed';
-  fsBtn.style.top = '8px';
+  fsBtn.style.bottom = '8px';
   fsBtn.style.right = '8px';
   fsBtn.style.zIndex = '1000';
   fsBtn.onclick = () => {
