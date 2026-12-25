@@ -203,7 +203,7 @@ socket.on('kicked', () => {
   history.replaceState(null, '', location.pathname);
 });
 updateMute();
-Music.play('lobby');
+Music.playPhase('lobby');
 
 function tryAutoJoin() {
   const code = sessionStorage.getItem('fam_room');
@@ -524,7 +524,7 @@ function speakDisplay(st) {
 // ---------- render ----------
 const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game', awantura: 'game' };
 function render() {
-  Music.play(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
+  Music.playPhase(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
   if (!S) { $('qr-float').classList.add('hidden'); return show('home'); }
   $('spectator-badge').classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
   if (displayMode) {

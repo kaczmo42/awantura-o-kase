@@ -72,7 +72,7 @@ const Music = (() => {
   const _ = null;
   const TRACKS = {
     // Poczekalnia: pogodny groove I–vi–IV–V
-    lobby: {
+    lobby: { phase: 'lobby',
       bpm: 108, volume: 0.9,
       chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
       roots: [36, 33, 41, 43],
@@ -96,7 +96,7 @@ const Music = (() => {
       },
     },
     // Runda: cichy, lekki podkład z arpeggio – nie przeszkadza w myśleniu
-    game: {
+    game: { phase: 'game',
       bpm: 116, volume: 0.75,
       chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
       roots: [36, 33, 41, 43],
@@ -110,7 +110,7 @@ const Music = (() => {
       },
     },
     // Finał: moll, pulsujący bas, tykanie – napięcie
-    final: {
+    final: { phase: 'final',
       bpm: 128, volume: 0.8,
       chords: [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]],
       roots: [33, 29, 38, 40],
@@ -122,6 +122,47 @@ const Music = (() => {
         if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.95, 0.03);
         if (st === 12 && bar === 3) clap(c, t, 0.1);
         if (st === 6 || st === 14) bell(c, t, this.chords[bar][2] + 12, 0.035);
+      },
+    },
+    // Poczekalnia 2: wolniejszy, spokojny (C-G-Am-F)
+    lobby2: { phase: 'lobby', bpm: 96, volume: 0.85,
+      chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]],
+      roots: [36, 43, 33, 41],
+      play(c, t, s, bar, cycle) {
+        const st = s % 16;
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.95);
+        if (st === 0 || st === 8) kick(c, t, 0.35);
+        if (st === 4 || st === 12) clap(c, t, 0.1);
+        if (st % 2 === 0) hat(c, t, 0.03, st === 14);
+        if ([0, 8].includes(st)) bass(c, t, this.roots[bar], this.spb * 3, 0.18);
+        const m = [72, _, 69, _, 67, _, 65, _, 64, _, 62, _, 60, _, _, _][st];
+        if (m) keys(c, t, m, this.spb * 1.6, 0.05);
+      },
+    },
+    // Runda 2: bardziej rytmiczna, staccato
+    game2: { phase: 'game', bpm: 124, volume: 0.7,
+      chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]],
+      roots: [36, 43, 33, 41],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        const ch = this.chords[bar];
+        if (st % 2 === 0) pluck(c, t, ch[(st / 2) % 3] + (st >= 8 ? 12 : 0), 0.04);
+        if (st === 0 || st === 8) { kick(c, t, 0.28); bass(c, t, this.roots[bar], this.spb * 2, 0.14); }
+        if (st % 4 === 2) hat(c, t, 0.02);
+        if (st === 0) pad(c, t, ch, this.spb * 16 * 0.9, 0.015);
+      },
+    },
+    // Finał 2: szybszy, ostre akcenty
+    final2: { phase: 'final', bpm: 136, volume: 0.8,
+      chords: [[57, 60, 64], [52, 55, 59], [50, 53, 57], [55, 59, 62]],
+      roots: [33, 40, 29, 36],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        if (st % 2 === 0) kick(c, t, 0.35);
+        if (st % 2 === 0) bass(c, t, this.roots[bar] + 12, this.spb * 0.8, 0.15);
+        hat(c, t, st % 4 === 2 ? 0.05 : 0.02);
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.9, 0.025);
+        if (st === 6 || st === 14) bell(c, t, this.chords[bar][1] + 12, 0.03);
       },
     },
   };
@@ -201,6 +242,18 @@ const Music = (() => {
       return enabled;
     },
     play(name) { want = name; apply(); },
+    playPhase(phase) {
+      const candidates = Object.keys(TRACKS).filter(n => TRACKS[n].phase === phase);
+      if (!candidates.length) return;
+      // wybierz inny utwór niż aktualny, jeśli to możliwe
+      let pick = candidates[Math.floor(Math.random() * candidates.length)];
+      if (candidates.length > 1 && pick === track) {
+        pick = candidates[(candidates.indexOf(pick) + 1) % candidates.length];
+      }
+      want = pick;
+      apply();
+    },
+    tracksForPhase(phase) { return Object.keys(TRACKS).filter(n => TRACKS[n].phase === phase); },
     // ściszenie pod głos prowadzącego i plansze
     duck(on) {
       const c = Sound.ctx; if (!c || !duckNode) return;
