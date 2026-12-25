@@ -338,6 +338,9 @@ $('btn-leave').onclick = () => {
   sessionStorage.removeItem('fam_room');
   location.href = location.pathname;
 };
+$('btn-endgame').onclick = () => {
+  if (confirm('Zakończyć grę i wrócić do poczekalni?')) socket.emit('lobby');
+};
 
 // ---------- pomocnicze ----------
 const nameOf = id => S.players.find(p => p.id === id)?.name ?? '?';
@@ -527,7 +530,8 @@ function speakDisplay(st) {
 const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game', awantura: 'game' };
 function render() {
   Music.playPhase(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
-  if (!S) { $('qr-float').classList.add('hidden'); return show('home'); }
+  if (!S) { $('qr-float').classList.add('hidden'); $('btn-endgame').classList.add('hidden'); return show('home'); }
+  $('btn-endgame').classList.toggle('hidden', !(S.hostId === pid && S.phase !== 'lobby' && S.phase !== 'gameover'));
   $('spectator-badge').classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
   if (displayMode) {
     if (qrFloatFor !== S.code) { $('qr-float-img').src = '/qr/' + S.code; qrFloatFor = S.code; }

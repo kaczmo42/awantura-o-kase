@@ -655,6 +655,7 @@ class Room {
     this.final = null;
     this.wheel = null;
     this.aw = null;
+    this.macao = null;
     this.roundNo = 0;
     this.players = this.players.filter(p => p.connected);
     for (const sp of this.spectators.filter(x => x.connected && !x.display)) {
