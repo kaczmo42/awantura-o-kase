@@ -17,7 +17,7 @@ try {
 const PACKS = JSON.parse(packsRaw);
 
 const MIN_PLAYERS = 2;
-const MAX_PLAYERS = 5;
+const MAX_PLAYERS = 8;
 const MAX_STRIKES = 3;
 const FINAL_QUESTIONS = 5;
 const FINAL_TARGET = 200;        // jak w TV: dwie osoby razem
