@@ -18,8 +18,8 @@ const rooms = new Map();
 app.set('trust proxy', true); // za proxy hostingu (Render) link w QR będzie https://
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (req, res) => res.send('ok'));
-// Widok TV (ekran informacyjny): przekierowanie z prostego adresu
-app.get('/tv', (req, res) => res.redirect(302, '/?display=1' + (req.query.room ? '&room=' + encodeURIComponent(req.query.room) : '')));
+// Widok TV (ekran informacyjny): strona główna w trybie wyświetlacza
+app.get('/tv', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 // Kod QR z linkiem zaproszenia
 app.get('/qr/:code', async (req, res) => {

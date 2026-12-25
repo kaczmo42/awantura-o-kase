@@ -13,7 +13,7 @@ if (!pid) {
 
 // Tryb wyświetlacza (TV): ?display=1 albo ?tv=1 — bez logowania, sam widok gry
 const urlParams = new URLSearchParams(location.search);
-const displayMode = urlParams.get('display') === '1' || urlParams.get('tv') === '1';
+const displayMode = urlParams.get('display') === '1' || urlParams.get('tv') === '1' || location.pathname === '/tv' || location.pathname.endsWith('/tv');
 if (displayMode) {
   sessionStorage.setItem('fam_display', '1');
   if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
