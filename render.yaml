@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: awantura-o-kase
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health

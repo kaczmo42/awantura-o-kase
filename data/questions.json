@@ -1,0 +1,1858 @@
+[
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku miał miejsce chrzest Polski?",
+  "a": "966",
+  "aliases": [],
+  "wrong": [
+   "1000",
+   "1025",
+   "1410"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "Kto był pierwszym koronowanym królem Polski?",
+  "a": "Bolesław Chrobry",
+  "aliases": [
+   "chrobry"
+  ],
+  "wrong": [
+   "Mieszko I",
+   "Kazimierz Wielki",
+   "Władysław Łokietek"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku odbyła się bitwa pod Grunwaldem?",
+  "a": "1410",
+  "aliases": [],
+  "wrong": [
+   "1385",
+   "1525",
+   "1683"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "O którym królu mówi się, że „zastał Polskę drewnianą, a zostawił murowaną”?",
+  "a": "Kazimierz Wielki",
+  "aliases": [
+   "kazimierz iii wielki"
+  ],
+  "wrong": [
+   "Bolesław Chrobry",
+   "Zygmunt Stary",
+   "Jan III Sobieski"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "Kto dowodził wojskami w zwycięskiej bitwie pod Wiedniem w 1683 roku?",
+  "a": "Jan III Sobieski",
+  "aliases": [
+   "sobieski",
+   "jan sobieski"
+  ],
+  "wrong": [
+   "Stefan Batory",
+   "Stanisław Żółkiewski",
+   "Jan Zamoyski"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku uchwalono Konstytucję 3 Maja?",
+  "a": "1791",
+  "aliases": [],
+  "wrong": [
+   "1772",
+   "1795",
+   "1815"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku Polska odzyskała niepodległość?",
+  "a": "1918",
+  "aliases": [],
+  "wrong": [
+   "1914",
+   "1920",
+   "1939"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku nastąpił trzeci rozbiór Polski?",
+  "a": "1795",
+  "aliases": [],
+  "wrong": [
+   "1772",
+   "1793",
+   "1807"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "Kto był przywódcą powstania z 1794 roku?",
+  "a": "Tadeusz Kościuszko",
+  "aliases": [
+   "kosciuszko"
+  ],
+  "wrong": [
+   "Józef Poniatowski",
+   "Jan Henryk Dąbrowski",
+   "Kazimierz Pułaski"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "Jak nazywał się związek zawodowy założony w 1980 roku po strajkach w Stoczni Gdańskiej?",
+  "a": "Solidarność",
+  "aliases": [
+   "nszz solidarnosc"
+  ],
+  "wrong": [
+   "KOR",
+   "Konfederacja",
+   "Porozumienie"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku wybuchło Powstanie Warszawskie?",
+  "a": "1944",
+  "aliases": [],
+  "wrong": [
+   "1939",
+   "1943",
+   "1945"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "Kto w 1990 roku wygrał pierwsze powszechne wybory prezydenckie w Polsce?",
+  "a": "Lech Wałęsa",
+  "aliases": [
+   "walesa"
+  ],
+  "wrong": [
+   "Wojciech Jaruzelski",
+   "Aleksander Kwaśniewski",
+   "Tadeusz Mazowiecki"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku Polska wstąpiła do Unii Europejskiej?",
+  "a": "2004",
+  "aliases": [],
+  "wrong": [
+   "1999",
+   "2007",
+   "2001"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "W którym roku Polska wstąpiła do NATO?",
+  "a": "1999",
+  "aliases": [],
+  "wrong": [
+   "1997",
+   "2004",
+   "1991"
+  ]
+ },
+ {
+  "category": "Historia Polski",
+  "q": "Od którego króla pochodzi nazwa dynastii Jagiellonów?",
+  "a": "Władysław Jagiełło",
+  "aliases": [
+   "jagiello"
+  ],
+  "wrong": [
+   "Kazimierz Jagiellończyk",
+   "Zygmunt August",
+   "Aleksander Jagiellończyk"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jaka jest najdłuższa rzeka w Polsce?",
+  "a": "Wisła",
+  "aliases": [],
+  "wrong": [
+   "Odra",
+   "Warta",
+   "Bug"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jaki jest najwyższy szczyt w Polsce?",
+  "a": "Rysy",
+  "aliases": [],
+  "wrong": [
+   "Śnieżka",
+   "Giewont",
+   "Babia Góra"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Ile województw jest w Polsce?",
+  "a": "16",
+  "aliases": [],
+  "wrong": [
+   "14",
+   "18",
+   "12"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jakie miasto jest stolicą Australii?",
+  "a": "Canberra",
+  "aliases": [],
+  "wrong": [
+   "Sydney",
+   "Melbourne",
+   "Perth"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jak nazywa się najwyższy szczyt świata?",
+  "a": "Mount Everest",
+  "aliases": [
+   "everest"
+  ],
+  "wrong": [
+   "K2",
+   "Kilimandżaro",
+   "Mont Blanc"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jaka rzeka jest najdłuższą rzeką Afryki?",
+  "a": "Nil",
+  "aliases": [],
+  "wrong": [
+   "Kongo",
+   "Niger",
+   "Zambezi"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jak nazywa się największy ocean świata?",
+  "a": "Ocean Spokojny",
+  "aliases": [
+   "spokojny",
+   "pacyfik"
+  ],
+  "wrong": [
+   "Ocean Atlantycki",
+   "Ocean Indyjski",
+   "Ocean Arktyczny"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jakie miasto jest stolicą Kanady?",
+  "a": "Ottawa",
+  "aliases": [],
+  "wrong": [
+   "Toronto",
+   "Montreal",
+   "Vancouver"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jak nazywa się największe jezioro w Polsce?",
+  "a": "Śniardwy",
+  "aliases": [],
+  "wrong": [
+   "Mamry",
+   "Hańcza",
+   "Gopło"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Z iloma państwami graniczy Polska?",
+  "a": "7",
+  "aliases": [
+   "siedmioma",
+   "siedem"
+  ],
+  "wrong": [
+   "6",
+   "8",
+   "5"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "W którym mieście znajduje się Wawel?",
+  "a": "Kraków",
+  "aliases": [],
+  "wrong": [
+   "Warszawa",
+   "Gniezno",
+   "Poznań"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Który kraj jest największy na świecie pod względem powierzchni?",
+  "a": "Rosja",
+  "aliases": [],
+  "wrong": [
+   "Kanada",
+   "Chiny",
+   "Stany Zjednoczone"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Na którym kontynencie leży Egipt?",
+  "a": "Afryka",
+  "aliases": [],
+  "wrong": [
+   "Azja",
+   "Europa",
+   "Australia"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Jakie miasto jest stolicą Hiszpanii?",
+  "a": "Madryt",
+  "aliases": [],
+  "wrong": [
+   "Barcelona",
+   "Sewilla",
+   "Lizbona"
+  ]
+ },
+ {
+  "category": "Geografia",
+  "q": "Nad jakim morzem leży Polska?",
+  "a": "Morze Bałtyckie",
+  "aliases": [
+   "baltyk",
+   "baltyckie"
+  ],
+  "wrong": [
+   "Morze Północne",
+   "Morze Czarne",
+   "Morze Śródziemne"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jakie zwierzę jest największym ssakiem na świecie?",
+  "a": "Płetwal błękitny",
+  "aliases": [
+   "pletwal"
+  ],
+  "wrong": [
+   "Słoń afrykański",
+   "Kaszalot",
+   "Rekin wielorybi"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Ile nóg ma pająk?",
+  "a": "8",
+  "aliases": [
+   "osiem"
+  ],
+  "wrong": [
+   "6",
+   "10",
+   "12"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Ile nóg ma owad?",
+  "a": "6",
+  "aliases": [
+   "szesc"
+  ],
+  "wrong": [
+   "8",
+   "4",
+   "10"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jakie zwierzę lądowe jest najszybsze?",
+  "a": "Gepard",
+  "aliases": [],
+  "wrong": [
+   "Lew",
+   "Antylopa",
+   "Koń"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jak nazywa się młode konia?",
+  "a": "Źrebię",
+  "aliases": [
+   "zrebak",
+   "zrebie"
+  ],
+  "wrong": [
+   "Cielę",
+   "Prosię",
+   "Koźlę"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jaki ptak jest najwyższy i najcięższy na świecie?",
+  "a": "Struś",
+  "aliases": [],
+  "wrong": [
+   "Emu",
+   "Kondor",
+   "Albatros"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Ile serc ma ośmiornica?",
+  "a": "3",
+  "aliases": [
+   "trzy"
+  ],
+  "wrong": [
+   "1",
+   "2",
+   "8"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Czym głównie żywi się panda wielka?",
+  "a": "Bambusem",
+  "aliases": [
+   "bambus"
+  ],
+  "wrong": [
+   "Eukaliptusem",
+   "Rybami",
+   "Owocami"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jaki gaz rośliny pobierają z powietrza podczas fotosyntezy?",
+  "a": "Dwutlenek węgla",
+  "aliases": [
+   "co2"
+  ],
+  "wrong": [
+   "Tlen",
+   "Azot",
+   "Wodór"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Liść jakiego drzewa jest na fladze Kanady?",
+  "a": "Klonu",
+  "aliases": [
+   "klon"
+  ],
+  "wrong": [
+   "Dębu",
+   "Brzozy",
+   "Lipy"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jak nazywa się samica jelenia?",
+  "a": "Łania",
+  "aliases": [],
+  "wrong": [
+   "Sarna",
+   "Klacz",
+   "Locha"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Z ilu komór składa się serce człowieka?",
+  "a": "4",
+  "aliases": [
+   "cztery",
+   "czterech"
+  ],
+  "wrong": [
+   "2",
+   "3",
+   "6"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jaki jest największy narząd człowieka?",
+  "a": "Skóra",
+  "aliases": [],
+  "wrong": [
+   "Wątroba",
+   "Płuca",
+   "Mózg"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Ile kości ma dorosły człowiek?",
+  "a": "206",
+  "aliases": [],
+  "wrong": [
+   "186",
+   "226",
+   "300"
+  ]
+ },
+ {
+  "category": "Przyroda",
+  "q": "Jak nazywa się proces, w którym gąsienica zmienia się w motyla?",
+  "a": "Przeobrażenie",
+  "aliases": [
+   "metamorfoza",
+   "przepoczwarzenie"
+  ],
+  "wrong": [
+   "Fotosynteza",
+   "Mutacja",
+   "Hibernacja"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ilu zawodników jednej drużyny jest na boisku w piłce nożnej?",
+  "a": "11",
+  "aliases": [
+   "jedenastu",
+   "jedenascie"
+  ],
+  "wrong": [
+   "10",
+   "9",
+   "12"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Co ile lat odbywają się letnie igrzyska olimpijskie?",
+  "a": "4",
+  "aliases": [
+   "cztery"
+  ],
+  "wrong": [
+   "2",
+   "3",
+   "5"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "W jakiej dyscyplinie Adam Małysz zdobywał medale olimpijskie?",
+  "a": "Skoki narciarskie",
+  "aliases": [
+   "skoki"
+  ],
+  "wrong": [
+   "Biathlon",
+   "Biegi narciarskie",
+   "Kombinacja norweska"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ile punktów daje w koszykówce rzut zza linii rzutów za trzy?",
+  "a": "3",
+  "aliases": [
+   "trzy"
+  ],
+  "wrong": [
+   "2",
+   "4",
+   "1"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ile setów trzeba wygrać, żeby zwyciężyć mecz siatkówki?",
+  "a": "3",
+  "aliases": [
+   "trzy"
+  ],
+  "wrong": [
+   "2",
+   "4",
+   "5"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "W jakim mieście odbyły się pierwsze nowożytne igrzyska olimpijskie w 1896 roku?",
+  "a": "Ateny",
+  "aliases": [],
+  "wrong": [
+   "Paryż",
+   "Londyn",
+   "Rzym"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Na jakiej pozycji gra Robert Lewandowski?",
+  "a": "Napastnik",
+  "aliases": [
+   "napad",
+   "snajper"
+  ],
+  "wrong": [
+   "Bramkarz",
+   "Obrońca",
+   "Pomocnik"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Jakiego koloru koszulkę nosi lider Tour de France?",
+  "a": "Żółtą",
+  "aliases": [
+   "zolta",
+   "zolty"
+  ],
+  "wrong": [
+   "Zieloną",
+   "Różową",
+   "Czerwoną"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ile pól ma szachownica?",
+  "a": "64",
+  "aliases": [],
+  "wrong": [
+   "32",
+   "81",
+   "100"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "W jakiej dyscyplinie Iga Świątek wygrywała turnieje wielkoszlemowe?",
+  "a": "Tenis",
+  "aliases": [
+   "tenis ziemny"
+  ],
+  "wrong": [
+   "Badminton",
+   "Squash",
+   "Tenis stołowy"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ile minut trwa regulaminowy czas meczu piłki nożnej?",
+  "a": "90",
+  "aliases": [],
+  "wrong": [
+   "80",
+   "100",
+   "60"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Jak nazywa się sport, w którym gracze wbijają kijami krążek do bramki na lodzie?",
+  "a": "Hokej na lodzie",
+  "aliases": [
+   "hokej"
+  ],
+  "wrong": [
+   "Curling",
+   "Bandy",
+   "Łyżwiarstwo"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ile kilometrów ma w przybliżeniu bieg maratoński?",
+  "a": "42",
+  "aliases": [
+   "42 195",
+   "42 km"
+  ],
+  "wrong": [
+   "40",
+   "50",
+   "21"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Co oprócz biegu na nartach robią zawodnicy w biathlonie?",
+  "a": "Strzelają",
+  "aliases": [
+   "strzelanie",
+   "strzelectwo"
+  ],
+  "wrong": [
+   "Skaczą",
+   "Rzucają oszczepem",
+   "Jeżdżą na łyżwach"
+  ]
+ },
+ {
+  "category": "Sport",
+  "q": "Ilu zawodników jednej drużyny jest na boisku w siatkówce?",
+  "a": "6",
+  "aliases": [
+   "szesciu",
+   "szesc"
+  ],
+  "wrong": [
+   "5",
+   "7",
+   "11"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto napisał „Pana Tadeusza”?",
+  "a": "Adam Mickiewicz",
+  "aliases": [
+   "mickiewicz"
+  ],
+  "wrong": [
+   "Juliusz Słowacki",
+   "Henryk Sienkiewicz",
+   "Bolesław Prus"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto napisał „Quo vadis”?",
+  "a": "Henryk Sienkiewicz",
+  "aliases": [
+   "sienkiewicz"
+  ],
+  "wrong": [
+   "Bolesław Prus",
+   "Władysław Reymont",
+   "Stefan Żeromski"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto namalował „Bitwę pod Grunwaldem”?",
+  "a": "Jan Matejko",
+  "aliases": [
+   "matejko"
+  ],
+  "wrong": [
+   "Józef Chełmoński",
+   "Jacek Malczewski",
+   "Stanisław Wyspiański"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto namalował „Mona Lisę”?",
+  "a": "Leonardo da Vinci",
+  "aliases": [
+   "da vinci",
+   "leonardo"
+  ],
+  "wrong": [
+   "Michał Anioł",
+   "Rafael",
+   "Sandro Botticelli"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Jak miał na imię kompozytor Chopin?",
+  "a": "Fryderyk",
+  "aliases": [],
+  "wrong": [
+   "Franciszek",
+   "Feliks",
+   "Fabian"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto jest autorem powieści „Lalka”?",
+  "a": "Bolesław Prus",
+  "aliases": [
+   "prus"
+  ],
+  "wrong": [
+   "Henryk Sienkiewicz",
+   "Eliza Orzeszkowa",
+   "Władysław Reymont"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Który polski pisarz dostał Nagrodę Nobla za powieść „Chłopi”?",
+  "a": "Władysław Reymont",
+  "aliases": [
+   "reymont"
+  ],
+  "wrong": [
+   "Henryk Sienkiewicz",
+   "Czesław Miłosz",
+   "Stefan Żeromski"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto napisał „Romea i Julię”?",
+  "a": "William Szekspir",
+  "aliases": [
+   "szekspir",
+   "shakespeare"
+  ],
+  "wrong": [
+   "Molier",
+   "Johann Wolfgang Goethe",
+   "Dante Alighieri"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "W jakiej miejscowości urodził się Fryderyk Chopin?",
+  "a": "Żelazowa Wola",
+  "aliases": [],
+  "wrong": [
+   "Warszawa",
+   "Kraków",
+   "Nieborów"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Która polska pisarka jest autorką „Ksiąg Jakubowych”?",
+  "a": "Olga Tokarczuk",
+  "aliases": [
+   "tokarczuk"
+  ],
+  "wrong": [
+   "Wisława Szymborska",
+   "Maria Konopnicka",
+   "Eliza Orzeszkowa"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto napisał wiersz „Lokomotywa”?",
+  "a": "Julian Tuwim",
+  "aliases": [
+   "tuwim"
+  ],
+  "wrong": [
+   "Jan Brzechwa",
+   "Konstanty Ildefons Gałczyński",
+   "Czesław Miłosz"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto napisał „Akademię pana Kleksa”?",
+  "a": "Jan Brzechwa",
+  "aliases": [
+   "brzechwa"
+  ],
+  "wrong": [
+   "Julian Tuwim",
+   "Kornel Makuszyński",
+   "Maria Konopnicka"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Z ilu ksiąg składa się „Pan Tadeusz”?",
+  "a": "12",
+  "aliases": [
+   "dwunastu",
+   "dwanascie"
+  ],
+  "wrong": [
+   "10",
+   "8",
+   "24"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Kto namalował „Słoneczniki”?",
+  "a": "Vincent van Gogh",
+  "aliases": [
+   "van gogh"
+  ],
+  "wrong": [
+   "Claude Monet",
+   "Pablo Picasso",
+   "Auguste Renoir"
+  ]
+ },
+ {
+  "category": "Literatura i sztuka",
+  "q": "Która polska poetka dostała Nagrodę Nobla w 1996 roku?",
+  "a": "Wisława Szymborska",
+  "aliases": [
+   "szymborska"
+  ],
+  "wrong": [
+   "Olga Tokarczuk",
+   "Agnieszka Osiecka",
+   "Maria Pawlikowska-Jasnorzewska"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Jaki jest symbol chemiczny złota?",
+  "a": "Au",
+  "aliases": [],
+  "wrong": [
+   "Ag",
+   "Zl",
+   "Go"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Jaki jest wzór chemiczny wody?",
+  "a": "H2O",
+  "aliases": [
+   "h 2 o"
+  ],
+  "wrong": [
+   "CO2",
+   "O2",
+   "NaCl"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Która planeta jest najbliżej Słońca?",
+  "a": "Merkury",
+  "aliases": [],
+  "wrong": [
+   "Wenus",
+   "Mars",
+   "Ziemia"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Która planeta jest największa w Układzie Słonecznym?",
+  "a": "Jowisz",
+  "aliases": [],
+  "wrong": [
+   "Saturn",
+   "Neptun",
+   "Uran"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Kto stworzył teorię heliocentryczną?",
+  "a": "Mikołaj Kopernik",
+  "aliases": [
+   "kopernik"
+  ],
+  "wrong": [
+   "Galileusz",
+   "Jan Kepler",
+   "Izaak Newton"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Ile planet jest w Układzie Słonecznym?",
+  "a": "8",
+  "aliases": [
+   "osiem"
+  ],
+  "wrong": [
+   "9",
+   "7",
+   "10"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Która polska uczona odkryła polon i rad?",
+  "a": "Maria Skłodowska-Curie",
+  "aliases": [
+   "sklodowska",
+   "maria curie",
+   "sklodowska curie"
+  ],
+  "wrong": [
+   "Olga Tokarczuk",
+   "Wanda Rutkiewicz",
+   "Irena Sendlerowa"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "W jakiej temperaturze (°C) wrze woda na poziomie morza?",
+  "a": "100",
+  "aliases": [
+   "100 stopni"
+  ],
+  "wrong": [
+   "90",
+   "120",
+   "80"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Ile wynosi pierwiastek kwadratowy ze 144?",
+  "a": "12",
+  "aliases": [
+   "dwanascie"
+  ],
+  "wrong": [
+   "14",
+   "11",
+   "16"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Ile stopni ma kąt prosty?",
+  "a": "90",
+  "aliases": [],
+  "wrong": [
+   "45",
+   "180",
+   "60"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Jak nazywa się naturalny satelita Ziemi?",
+  "a": "Księżyc",
+  "aliases": [],
+  "wrong": [
+   "Fobos",
+   "Tytan",
+   "Io"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Kto stworzył teorię względności?",
+  "a": "Albert Einstein",
+  "aliases": [
+   "einstein"
+  ],
+  "wrong": [
+   "Izaak Newton",
+   "Nikola Tesla",
+   "Niels Bohr"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "W jakich jednostkach mierzy się natężenie prądu?",
+  "a": "Amper",
+  "aliases": [
+   "ampery",
+   "amperach"
+  ],
+  "wrong": [
+   "Wolt",
+   "Om",
+   "Wat"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Ile bitów ma jeden bajt?",
+  "a": "8",
+  "aliases": [
+   "osiem"
+  ],
+  "wrong": [
+   "4",
+   "16",
+   "10"
+  ]
+ },
+ {
+  "category": "Nauka",
+  "q": "Która planeta jest nazywana Czerwoną Planetą?",
+  "a": "Mars",
+  "aliases": [],
+  "wrong": [
+   "Wenus",
+   "Jowisz",
+   "Merkury"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Kto wyreżyserował „Seksmisję”?",
+  "a": "Juliusz Machulski",
+  "aliases": [
+   "machulski"
+  ],
+  "wrong": [
+   "Stanisław Bareja",
+   "Andrzej Wajda",
+   "Krzysztof Kieślowski"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Kto wyreżyserował film „Miś” z 1980 roku?",
+  "a": "Stanisław Bareja",
+  "aliases": [
+   "bareja"
+  ],
+  "wrong": [
+   "Juliusz Machulski",
+   "Andrzej Wajda",
+   "Jerzy Kawalerowicz"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak ma na imię czarodziej, który pomaga Frodo we „Władcy Pierścieni”?",
+  "a": "Gandalf",
+  "aliases": [],
+  "wrong": [
+   "Saruman",
+   "Radagast",
+   "Elrond"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak ma na imię żona Shreka?",
+  "a": "Fiona",
+  "aliases": [],
+  "wrong": [
+   "Ariel",
+   "Bella",
+   "Aurora"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak ma na imię lew, główny bohater „Króla Lwa”?",
+  "a": "Simba",
+  "aliases": [],
+  "wrong": [
+   "Mufasa",
+   "Skaza",
+   "Nala"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak nazywał się statek z filmu Jamesa Camerona z 1997 roku?",
+  "a": "Titanic",
+  "aliases": [],
+  "wrong": [
+   "Lusitania",
+   "Britannic",
+   "Olympic"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jakie nazwisko nosi Kevin z filmu „Kevin sam w domu”?",
+  "a": "McCallister",
+  "aliases": [
+   "mccallister",
+   "mc callister"
+  ],
+  "wrong": [
+   "Kowalski",
+   "McFly",
+   "Baggins"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Kto wyreżyserował film „Ida”, nagrodzony Oscarem?",
+  "a": "Paweł Pawlikowski",
+  "aliases": [
+   "pawlikowski"
+  ],
+  "wrong": [
+   "Agnieszka Holland",
+   "Andrzej Wajda",
+   "Roman Polański"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak nazywa się serial o mieszkańcach Wilkowyj?",
+  "a": "Ranczo",
+  "aliases": [],
+  "wrong": [
+   "Plebania",
+   "Złotopolscy",
+   "Klan"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak nazywa się mały zielony mistrz Jedi z „Gwiezdnych wojen”?",
+  "a": "Yoda",
+  "aliases": [],
+  "wrong": [
+   "Obi-Wan",
+   "Chewbacca",
+   "Jabba"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Który aktor zagrał Jacka Sparrowa w „Piratach z Karaibów”?",
+  "a": "Johnny Depp",
+  "aliases": [
+   "depp"
+  ],
+  "wrong": [
+   "Orlando Bloom",
+   "Brad Pitt",
+   "Leonardo DiCaprio"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak nazywa się szkoła magii, do której chodzi Harry Potter?",
+  "a": "Hogwart",
+  "aliases": [
+   "hogwarts"
+  ],
+  "wrong": [
+   "Durmstrang",
+   "Beauxbatons",
+   "Ilvermorny"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak nazywa się rudy kot, który uwielbia lasagne?",
+  "a": "Garfield",
+  "aliases": [],
+  "wrong": [
+   "Filemon",
+   "Tom",
+   "Klakier"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "W którym serialu głównym bohaterem jest Walter White?",
+  "a": "Breaking Bad",
+  "aliases": [],
+  "wrong": [
+   "Prison Break",
+   "Dexter",
+   "The Wire"
+  ]
+ },
+ {
+  "category": "Film i seriale",
+  "q": "Jak nazywał się pies w serialu „Czterej pancerni i pies”?",
+  "a": "Szarik",
+  "aliases": [],
+  "wrong": [
+   "Reksio",
+   "Burek",
+   "Azor"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jaki jest główny składnik guacamole?",
+  "a": "Awokado",
+  "aliases": [],
+  "wrong": [
+   "Pomidor",
+   "Limonka",
+   "Cebula"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Z jakiego kraju pochodzi pizza?",
+  "a": "Włochy",
+  "aliases": [],
+  "wrong": [
+   "Grecja",
+   "Hiszpania",
+   "Francja"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jak nazywa się japońska potrawa z ryżu i surowej ryby?",
+  "a": "Sushi",
+  "aliases": [],
+  "wrong": [
+   "Ramen",
+   "Tempura",
+   "Miso"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jaki jest główny składnik hummusu?",
+  "a": "Ciecierzyca",
+  "aliases": [
+   "cieciorka"
+  ],
+  "wrong": [
+   "Soczewica",
+   "Fasola",
+   "Groch"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jak nazywa się czerwona zupa z buraków, podawana w Wigilię z uszkami?",
+  "a": "Barszcz",
+  "aliases": [
+   "barszcz czerwony"
+  ],
+  "wrong": [
+   "Żurek",
+   "Rosół",
+   "Kapuśniak"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Z jakiego kraju pochodzi paella?",
+  "a": "Hiszpania",
+  "aliases": [],
+  "wrong": [
+   "Włochy",
+   "Portugalia",
+   "Meksyk"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Co dodaje się do ciasta drożdżowego, żeby wyrosło?",
+  "a": "Drożdże",
+  "aliases": [
+   "drozdze"
+  ],
+  "wrong": [
+   "Sodę oczyszczoną",
+   "Żelatynę",
+   "Mąkę ziemniaczaną"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jak nazywa się włoski deser z mascarpone i biszkoptami nasączonymi kawą?",
+  "a": "Tiramisu",
+  "aliases": [],
+  "wrong": [
+   "Panna cotta",
+   "Cannoli",
+   "Gelato"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jak nazywa się wędzony ser z Podhala z owczego mleka, w kształcie wrzeciona?",
+  "a": "Oscypek",
+  "aliases": [],
+  "wrong": [
+   "Bundz",
+   "Twaróg",
+   "Mozzarella"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Co oprócz ziemniaków jest w farszu pierogów ruskich?",
+  "a": "Twaróg",
+  "aliases": [
+   "ser bialy",
+   "bialy ser",
+   "ser"
+  ],
+  "wrong": [
+   "Kapusta",
+   "Mięso",
+   "Grzyby"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Która przyprawa jest uważana za najdroższą na świecie?",
+  "a": "Szafran",
+  "aliases": [],
+  "wrong": [
+   "Wanilia",
+   "Kardamon",
+   "Cynamon"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Z jakiego kraju pochodzi kimchi?",
+  "a": "Korea",
+  "aliases": [
+   "korea poludniowa"
+  ],
+  "wrong": [
+   "Japonia",
+   "Chiny",
+   "Tajlandia"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Ile jajek jest w tuzinie?",
+  "a": "12",
+  "aliases": [
+   "dwanascie"
+  ],
+  "wrong": [
+   "10",
+   "6",
+   "20"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jak nazywa się włoski makaron w kształcie ukośnie ściętych rurek?",
+  "a": "Penne",
+  "aliases": [],
+  "wrong": [
+   "Spaghetti",
+   "Farfalle",
+   "Fusilli"
+  ]
+ },
+ {
+  "category": "Kuchnia",
+  "q": "Jakie warzywo jest podstawą bigosu?",
+  "a": "Kapusta",
+  "aliases": [
+   "kiszona kapusta"
+  ],
+  "wrong": [
+   "Buraki",
+   "Ziemniaki",
+   "Fasola"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Ile liter ma polski alfabet?",
+  "a": "32",
+  "aliases": [],
+  "wrong": [
+   "26",
+   "33",
+   "35"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Dokończ przysłowie: „Gdzie kucharek sześć…”",
+  "a": "tam nie ma co jeść",
+  "aliases": [
+   "nie ma co jesc"
+  ],
+  "wrong": [
+   "tam obiad gotowy",
+   "tam pełny garnek",
+   "tam jest wesoło"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jak nazywa się część mowy oznaczająca czynność?",
+  "a": "Czasownik",
+  "aliases": [],
+  "wrong": [
+   "Rzeczownik",
+   "Przymiotnik",
+   "Przysłówek"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Dokończ przysłowie: „Darowanemu koniowi…”",
+  "a": "nie zagląda się w zęby",
+  "aliases": [
+   "w zeby sie nie zaglada",
+   "nie zaglada sie w zeby"
+  ],
+  "wrong": [
+   "nie patrzy się w oczy",
+   "daje się owies",
+   "nie zakłada się siodła"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Ile przypadków ma język polski?",
+  "a": "7",
+  "aliases": [
+   "siedem"
+  ],
+  "wrong": [
+   "6",
+   "5",
+   "8"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jak nazywa się wyraz lub zdanie, które czyta się tak samo od przodu i od tyłu?",
+  "a": "Palindrom",
+  "aliases": [],
+  "wrong": [
+   "Anagram",
+   "Akronim",
+   "Synonim"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jak nazywa się wyraz o tym samym znaczeniu co inny wyraz?",
+  "a": "Synonim",
+  "aliases": [],
+  "wrong": [
+   "Antonim",
+   "Homonim",
+   "Palindrom"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Dokończ przysłowie: „Kto rano wstaje…”",
+  "a": "temu Pan Bóg daje",
+  "aliases": [
+   "temu pan bog daje",
+   "pan bog daje"
+  ],
+  "wrong": [
+   "ten się wyśpi",
+   "ten ma pecha",
+   "ten zje śniadanie"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jak nazywa się znak interpunkcyjny „?”",
+  "a": "Pytajnik",
+  "aliases": [
+   "znak zapytania"
+  ],
+  "wrong": [
+   "Wykrzyknik",
+   "Średnik",
+   "Dwukropek"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Dokończ przysłowie: „Nie chwal dnia…”",
+  "a": "przed zachodem słońca",
+  "aliases": [
+   "przed zachodem slonca"
+  ],
+  "wrong": [
+   "przed obiadem",
+   "po zmroku",
+   "bez powodu"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jaka jest liczba mnoga od słowa „człowiek”?",
+  "a": "Ludzie",
+  "aliases": [],
+  "wrong": [
+   "Człowieki",
+   "Człeki",
+   "Osoby"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Dokończ przysłowie: „Co nagle…”",
+  "a": "to po diable",
+  "aliases": [
+   "po diable"
+  ],
+  "wrong": [
+   "to po kłopocie",
+   "to bez sensu",
+   "to szybko"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jak nazywa się wyraz o przeciwnym znaczeniu?",
+  "a": "Antonim",
+  "aliases": [],
+  "wrong": [
+   "Synonim",
+   "Homonim",
+   "Akronim"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Dokończ przysłowie: „Lepszy wróbel w garści…”",
+  "a": "niż gołąb na dachu",
+  "aliases": [
+   "niz golab na dachu",
+   "golab na dachu"
+  ],
+  "wrong": [
+   "niż orzeł w chmurach",
+   "niż kura w kurniku",
+   "niż sroka na płocie"
+  ]
+ },
+ {
+  "category": "Język polski",
+  "q": "Jak nazywa się skrót utworzony z pierwszych liter wyrazów, np. PKP?",
+  "a": "Skrótowiec",
+  "aliases": [
+   "akronim"
+  ],
+  "wrong": [
+   "Synonim",
+   "Palindrom",
+   "Zdrobnienie"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Kto był bogiem morza w mitologii greckiej?",
+  "a": "Posejdon",
+  "aliases": [],
+  "wrong": [
+   "Zeus",
+   "Hades",
+   "Apollo"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Kto był najwyższym bogiem Olimpu?",
+  "a": "Zeus",
+  "aliases": [],
+  "wrong": [
+   "Hera",
+   "Ares",
+   "Hermes"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Który tytan ukradł bogom ogień i dał go ludziom?",
+  "a": "Prometeusz",
+  "aliases": [],
+  "wrong": [
+   "Atlas",
+   "Syzyf",
+   "Kronos"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Jak nazywał się smok z legendy o Krakowie?",
+  "a": "Smok Wawelski",
+  "aliases": [
+   "wawelski"
+  ],
+  "wrong": [
+   "Smok Wiślany",
+   "Smaug",
+   "Smok Krakus"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Kto według legendy pokonał smoka wawelskiego, podając mu barana z siarką?",
+  "a": "Szewczyk",
+  "aliases": [
+   "szewc",
+   "dratewka",
+   "szewczyk dratewka",
+   "skuba",
+   "szewc skuba"
+  ],
+  "wrong": [
+   "Rycerz Krak",
+   "Wars",
+   "Popiel"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Jak ma na imię osiołek, przyjaciel Kubusia Puchatka?",
+  "a": "Kłapouchy",
+  "aliases": [],
+  "wrong": [
+   "Tygrysek",
+   "Królik",
+   "Maleństwo"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Ilu krasnoludków mieszkało z Królewną Śnieżką?",
+  "a": "7",
+  "aliases": [
+   "siedmiu",
+   "siedem"
+  ],
+  "wrong": [
+   "5",
+   "6",
+   "12"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Co zgubił Kopciuszek, uciekając z balu?",
+  "a": "Pantofelek",
+  "aliases": [
+   "but",
+   "bucik",
+   "szklany pantofelek"
+  ],
+  "wrong": [
+   "Rękawiczkę",
+   "Koronę",
+   "Chusteczkę"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Kto był bogiem wojny w mitologii greckiej?",
+  "a": "Ares",
+  "aliases": [],
+  "wrong": [
+   "Apollo",
+   "Hefajstos",
+   "Dionizos"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Jakie stworzenie jest w herbie Warszawy?",
+  "a": "Syrena",
+  "aliases": [
+   "syrenka"
+  ],
+  "wrong": [
+   "Smok",
+   "Orzeł",
+   "Gryf"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Królem której wyspy był Odyseusz?",
+  "a": "Itaka",
+  "aliases": [
+   "itaki"
+  ],
+  "wrong": [
+   "Kreta",
+   "Rodos",
+   "Sycylia"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Który grecki heros wykonał dwanaście słynnych prac?",
+  "a": "Herakles",
+  "aliases": [
+   "herkules"
+  ],
+  "wrong": [
+   "Achilles",
+   "Perseusz",
+   "Tezeusz"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Kogo spotkał Czerwony Kapturek w lesie?",
+  "a": "Wilka",
+  "aliases": [
+   "wilk"
+  ],
+  "wrong": [
+   "Niedźwiedzia",
+   "Lisa",
+   "Zająca"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "Jak ma na imię drewniany chłopiec, któremu rósł nos, gdy kłamał?",
+  "a": "Pinokio",
+  "aliases": [],
+  "wrong": [
+   "Piotruś Pan",
+   "Jaś",
+   "Calineczek"
+  ]
+ },
+ {
+  "category": "Mitologia i bajki",
+  "q": "W co wróżka zamieniła dynię w bajce o Kopciuszku?",
+  "a": "W karetę",
+  "aliases": [
+   "kareta",
+   "karete",
+   "powoz"
+  ],
+  "wrong": [
+   "W konia",
+   "W zamek",
+   "W suknię"
+  ]
+ }
+]

@@ -1,0 +1,474 @@
+[
+ {
+  "category": "Przysłowie",
+  "text": "GDZIE KUCHAREK SZEŚĆ TAM NIE MA CO JEŚĆ"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "CO NAGLE TO PO DIABLE"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "NIE MA TEGO ZŁEGO CO BY NA DOBRE NIE WYSZŁO"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "LEPSZY WRÓBEL W GARŚCI NIŻ GOŁĄB NA DACHU"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "DAROWANEMU KONIOWI NIE ZAGLĄDA SIĘ W ZĘBY"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "KTO POD KIM DOŁKI KOPIE TEN SAM W NIE WPADA"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "APETYT ROŚNIE W MIARĘ JEDZENIA"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "BEZ PRACY NIE MA KOŁACZY"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "FORTUNA KOŁEM SIĘ TOCZY"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "GDY KOTA NIE MA MYSZY HARCUJĄ"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "KTO RANO WSTAJE TEMU PAN BÓG DAJE"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "MĄDRY POLAK PO SZKODZIE"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "NIE CHWAL DNIA PRZED ZACHODEM SŁOŃCA"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "PRAWDZIWYCH PRZYJACIÓŁ POZNAJE SIĘ W BIEDZIE"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "KROPLA DRĄŻY SKAŁĘ"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "WSZĘDZIE DOBRZE ALE W DOMU NAJLEPIEJ"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "LEPIEJ PÓŹNO NIŻ WCALE"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "ŚPIESZ SIĘ POWOLI"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "KŁAMSTWO MA KRÓTKIE NOGI"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "JAK SOBIE POŚCIELESZ TAK SIĘ WYŚPISZ"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "NIE OD RAZU KRAKÓW ZBUDOWANO"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "CICHA WODA BRZEGI RWIE"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "KTO PYTA NIE BŁĄDZI"
+ },
+ {
+  "category": "Przysłowie",
+  "text": "ĆWICZENIE CZYNI MISTRZA"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "MIEĆ MUCHY W NOSIE"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "BUJAĆ W OBŁOKACH"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "RZUCAĆ GROCHEM O ŚCIANĘ"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "SIEDZIEĆ JAK NA SZPILKACH"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "ZŁAPAĆ BYKA ZA ROGI"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "WZIĄĆ NOGI ZA PAS"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "MIEĆ WĘŻA W KIESZENI"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "TRZYMAĆ KCIUKI"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "OBIECYWAĆ GRUSZKI NA WIERZBIE"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "WYJŚĆ JAK ZABŁOCKI NA MYDLE"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "GOTOWAĆ SIĘ ZE ZŁOŚCI"
+ },
+ {
+  "category": "Powiedzenie",
+  "text": "MIEĆ GŁOWĘ W CHMURACH"
+ },
+ {
+  "category": "Rzecz",
+  "text": "SZCZOTECZKA DO ZĘBÓW"
+ },
+ {
+  "category": "Rzecz",
+  "text": "PRALKA AUTOMATYCZNA"
+ },
+ {
+  "category": "Rzecz",
+  "text": "EKSPRES DO KAWY"
+ },
+ {
+  "category": "Rzecz",
+  "text": "OKULARY DO PŁYWANIA"
+ },
+ {
+  "category": "Rzecz",
+  "text": "PILOT DO TELEWIZORA"
+ },
+ {
+  "category": "Rzecz",
+  "text": "ŁADOWARKA DO TELEFONU"
+ },
+ {
+  "category": "Rzecz",
+  "text": "KALENDARZ ŚCIENNY"
+ },
+ {
+  "category": "Rzecz",
+  "text": "PARASOL W KROPKI"
+ },
+ {
+  "category": "Rzecz",
+  "text": "BUDZIK NA NOCNEJ SZAFCE"
+ },
+ {
+  "category": "Rzecz",
+  "text": "PLECAK SZKOLNY"
+ },
+ {
+  "category": "Miejsce",
+  "text": "PAŁAC KULTURY I NAUKI"
+ },
+ {
+  "category": "Miejsce",
+  "text": "MORSKIE OKO"
+ },
+ {
+  "category": "Miejsce",
+  "text": "ZAMEK W MALBORKU"
+ },
+ {
+  "category": "Miejsce",
+  "text": "RYNEK GŁÓWNY W KRAKOWIE"
+ },
+ {
+  "category": "Miejsce",
+  "text": "KOPALNIA SOLI W WIELICZCE"
+ },
+ {
+  "category": "Miejsce",
+  "text": "MOLO W SOPOCIE"
+ },
+ {
+  "category": "Miejsce",
+  "text": "BIESZCZADY"
+ },
+ {
+  "category": "Miejsce",
+  "text": "MAZURY"
+ },
+ {
+  "category": "Miejsce",
+  "text": "WESTERPLATTE"
+ },
+ {
+  "category": "Miejsce",
+  "text": "GIEWONT"
+ },
+ {
+  "category": "Miejsce",
+  "text": "PÓŁWYSEP HELSKI"
+ },
+ {
+  "category": "Miejsce",
+  "text": "PUSZCZA BIAŁOWIESKA"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "HIPOPOTAM"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "PINGWIN CESARSKI"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "NIEDŹWIEDŹ BRUNATNY"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "BOCIAN BIAŁY"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "ŻUBR"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "JEŻ EUROPEJSKI"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "WIEWIÓRKA RUDA"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "KROKODYL NILOWY"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "SŁOŃ AFRYKAŃSKI"
+ },
+ {
+  "category": "Zwierzę",
+  "text": "ZŁOTA RYBKA"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "PIEROGI RUSKIE"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "BIGOS MYŚLIWSKI"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "ŻUREK Z JAJKIEM"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "SCHABOWY Z ZIEMNIAKAMI"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "SZARLOTKA Z LODAMI"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "ROSÓŁ Z MAKARONEM"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "PLACKI ZIEMNIACZANE"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "PĄCZEK Z RÓŻĄ"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "GOŁĄBKI W SOSIE POMIDOROWYM"
+ },
+ {
+  "category": "Jedzenie",
+  "text": "JAJECZNICA NA BOCZKU"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "KUBUŚ PUCHATEK"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "KRÓLEWNA ŚNIEŻKA"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "CZERWONY KAPTUREK"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "KOPCIUSZEK"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "SMERFETKA"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "BOLEK I LOLEK"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "MIŚ USZATEK"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "REKSIO"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "PINOKIO"
+ },
+ {
+  "category": "Postać z bajki",
+  "text": "CALINECZKA"
+ },
+ {
+  "category": "Film",
+  "text": "KEVIN SAM W DOMU"
+ },
+ {
+  "category": "Film",
+  "text": "WŁADCA PIERŚCIENI"
+ },
+ {
+  "category": "Film",
+  "text": "GWIEZDNE WOJNY"
+ },
+ {
+  "category": "Film",
+  "text": "PIRACI Z KARAIBÓW"
+ },
+ {
+  "category": "Film",
+  "text": "KRÓL LEW"
+ },
+ {
+  "category": "Film",
+  "text": "TITANIC"
+ },
+ {
+  "category": "Film",
+  "text": "SEKSMISJA"
+ },
+ {
+  "category": "Film",
+  "text": "KILER"
+ },
+ {
+  "category": "Sport",
+  "text": "SKOKI NARCIARSKIE"
+ },
+ {
+  "category": "Sport",
+  "text": "PIŁKA NOŻNA"
+ },
+ {
+  "category": "Sport",
+  "text": "RZUT MŁOTEM"
+ },
+ {
+  "category": "Sport",
+  "text": "PCHNIĘCIE KULĄ"
+ },
+ {
+  "category": "Sport",
+  "text": "BIEG PRZEZ PŁOTKI"
+ },
+ {
+  "category": "Sport",
+  "text": "JAZDA FIGUROWA NA LODZIE"
+ },
+ {
+  "category": "Sport",
+  "text": "SIATKÓWKA PLAŻOWA"
+ },
+ {
+  "category": "Sport",
+  "text": "TENIS STOŁOWY"
+ },
+ {
+  "category": "Czynność",
+  "text": "LEPIENIE BAŁWANA"
+ },
+ {
+  "category": "Czynność",
+  "text": "MYCIE OKIEN"
+ },
+ {
+  "category": "Czynność",
+  "text": "PIECZENIE CIASTA"
+ },
+ {
+  "category": "Czynność",
+  "text": "WYPROWADZANIE PSA"
+ },
+ {
+  "category": "Czynność",
+  "text": "OGLĄDANIE SERIALI"
+ },
+ {
+  "category": "Czynność",
+  "text": "GRANIE W PLANSZÓWKI"
+ },
+ {
+  "category": "Czynność",
+  "text": "ZBIERANIE GRZYBÓW"
+ },
+ {
+  "category": "Czynność",
+  "text": "UBIERANIE CHOINKI"
+ },
+ {
+  "category": "Zawód",
+  "text": "STRAŻAK"
+ },
+ {
+  "category": "Zawód",
+  "text": "KOMINIARZ"
+ },
+ {
+  "category": "Zawód",
+  "text": "WETERYNARZ"
+ },
+ {
+  "category": "Zawód",
+  "text": "LISTONOSZ"
+ },
+ {
+  "category": "Zawód",
+  "text": "RATOWNIK MEDYCZNY"
+ },
+ {
+  "category": "Zawód",
+  "text": "PILOT SAMOLOTU"
+ }
+]

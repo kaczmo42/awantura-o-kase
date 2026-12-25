@@ -1,0 +1,26 @@
+{
+  "name": "Awantura o kasę",
+  "short_name": "Awantura",
+  "description": "Teleturniej Awantura o kasę — graj ze znajomymi na telefonach. Licytujcie się o pytania i zgarniajcie pulę.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071033",
+  "theme_color": "#071033",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
