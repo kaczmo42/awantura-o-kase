@@ -20,6 +20,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (req, res) => res.send('ok'));
 // Widok TV (ekran informacyjny): strona główna w trybie wyświetlacza
 app.get('/tv', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get('/t', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 // Kod QR z linkiem zaproszenia
 app.get('/qr/:code', async (req, res) => {
