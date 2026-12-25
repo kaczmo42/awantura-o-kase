@@ -86,9 +86,16 @@ if (displayMode) {
   voiceTestBtn.style.left = '8px';
   voiceTestBtn.style.zIndex = '1000';
   voiceTestBtn.onclick = () => {
-    if (!Voice.supported) { alert('Ta przeglądarka nie obsługuje mowy.'); return; }
-    if (!Voice.enabled) Voice.toggle();
-    Voice.say('To jest test lektora. Jeśli mnie słyszysz, głos działa.', { interrupt: true });
+    if (!('speechSynthesis' in window)) { alert('Brak speechSynthesis w tej przeglądarce.'); return; }
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance('To jest test lektora.');
+    u.lang = 'pl-PL';
+    u.onstart = () => alert('Mowa wystartowała.');
+    u.onend = () => {};
+    u.onerror = (e) => alert('Błąd mowy: ' + (e.error || 'nieznany'));
+    synth.speak(u);
+    setTimeout(() => { if (!synth.speaking) alert('Przeglądarka nie mówi (brak głosu lub zablokowane).'); }, 2000);
   };
   document.body.appendChild(voiceTestBtn);
 }
