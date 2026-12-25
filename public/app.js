@@ -41,11 +41,18 @@ if (displayMode) {
   noSleepVideo.setAttribute('playsinline', '');
   noSleepVideo.style.position = 'fixed';
   noSleepVideo.autoplay = true;
-  noSleepVideo.style.width = '16px';
-  noSleepVideo.style.height = '16px';
-  noSleepVideo.style.opacity = '0.01';
+  noSleepVideo.style.top = '0';
+  noSleepVideo.style.left = '0';
+  noSleepVideo.style.width = '100%';
+  noSleepVideo.style.height = '100%';
+  noSleepVideo.style.opacity = '0.001';
   noSleepVideo.style.pointerEvents = 'none';
+  noSleepVideo.style.zIndex = '-1';
   document.body.appendChild(noSleepVideo);
+  // Ruchomy element przeciw wygaszaczowi (zmiana pikseli)
+  const keepAlive = document.createElement('div');
+  keepAlive.className = 'keep-alive';
+  document.body.appendChild(keepAlive);
   const startNoSleep = () => { try { noSleepVideo.play().catch(() => {}); } catch (e) {} };
   startNoSleep();
   setInterval(startNoSleep, 5000);
