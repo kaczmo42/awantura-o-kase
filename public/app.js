@@ -24,6 +24,7 @@ if (displayMode) {
   const unlockVoice = () => {
     try { window.speechSynthesis?.resume(); } catch (e) {}
     if (Voice.supported && !Voice.enabled) Voice.toggle();
+    if (Voice.supported && Voice.enabled) Voice.say('Głos prowadzącego włączony.', { interrupt: true });
     startNoSleep();
     try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
     document.removeEventListener('click', unlockVoice);
@@ -76,6 +77,20 @@ if (displayMode) {
     try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
   };
   document.body.appendChild(fsBtn);
+  // Przycisk testu głosu na TV
+  const voiceTestBtn = document.createElement('button');
+  voiceTestBtn.textContent = '🗣️ Testuj głos';
+  voiceTestBtn.className = 'btn small';
+  voiceTestBtn.style.position = 'fixed';
+  voiceTestBtn.style.bottom = '8px';
+  voiceTestBtn.style.left = '8px';
+  voiceTestBtn.style.zIndex = '1000';
+  voiceTestBtn.onclick = () => {
+    if (!Voice.supported) { alert('Ta przeglądarka nie obsługuje mowy.'); return; }
+    if (!Voice.enabled) Voice.toggle();
+    Voice.say('To jest test lektora. Jeśli mnie słyszysz, głos działa.', { interrupt: true });
+  };
+  document.body.appendChild(voiceTestBtn);
 }
 
 const COLORS = ['#ffd23f', '#5ce1e6', '#ff8fab', '#9bf6a0', '#c3a6ff'];
