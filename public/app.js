@@ -215,7 +215,7 @@ function voiceInputFor(input) {
     socket.emit('typing', { text: t });
   };
   rec.onend = () => { toast('Koniec nagrywania.', true); };
-  rec.onerror = () => { toast('Błąd mikrofonu.'); };
+  rec.onerror = (e) => { toast('Błąd mikrofonu: ' + (e.error || 'nieznany')); };
   try { rec.start(); toast('Mów teraz…', true); }
   catch (e) { toast('Nie udało się uruchomić mikrofonu.'); }
 }
