@@ -30,6 +30,7 @@ class MacaoGame {
     this.direction = 1;
     this.currentSuit = null;
     this.pending = null; // {owner,type,draw,skip,suit,demanded,king}
+    this.macaoCalled = {};
     this.winner = null;
     this.lastAction = null;
     room.macao = this;
@@ -120,33 +121,50 @@ class MacaoGame {
     const hand = this.hands[by];
     if (this.stock.length === 0) this.reshuffle();
     if (this.stock.length === 0) return { error: 'Brak kart.' };
-    hand.push(this.stock.pop());
+    const drawn = this.stock.pop();
+    hand.push(drawn);
     this.lastAction = { type: 'draw', playerId: by, count: 1 };
-    this.turnIndex = this.nextIdx();
+    // jeśli dobrana karta pasuje, gracz może ją od razu zagrać
+    if (this.playable(drawn, by)) {
+      // zostaw turę
+    } else {
+      this.turnIndex = this.nextIdx();
+    }
     this.changed();
     return {};
   }
 
-  play(by, cardIndex, chosenSuit, demanded, declared) {
+  play(by, cardIndices, chosenSuit, demanded, declared) {
     if (this.winner) return { error: 'Gra skończona.' };
     if (this.players[this.turnIndex] !== by && !(this.pending && this.pending.owner === by)) return { error: 'To nie twoja tura.' };
     const hand = this.hands[by];
-    const card = hand[cardIndex];
-    if (!card) return { error: 'Nie ma takiej karty.' };
-    if (!this.playable(card, by)) return { error: 'Nie możesz zagrać tej karty.' };
+    const indices = Array.isArray(cardIndices) ? cardIndices : [cardIndices];
+    if (!indices.length) return { error: 'Nie wybrano karty.' };
+    const cards = indices.map(i => hand[i]);
+    if (cards.some(c => !c)) return { error: 'Nie ma takiej karty.' };
+    // wielokrotne karty: muszą mieć tę samą wartość
+    if (indices.length > 1) {
+      const ranks = new Set(cards.map(c => c.rank));
+      if (ranks.size !== 1) return { error: 'Można zagrać wiele kart tylko o tej samej wartości.' };
+    }
+    // wszystkie muszą być grywalne
+    for (const c of cards) {
+      if (!this.playable(c, by)) return { error: 'Nie możesz zagrać tej karty.' };
+    }
+    const firstCard = cards[0];
 
     const pendingOwner = this.pending && this.pending.owner === by;
     // validate pending defense/stack
     if (pendingOwner) {
       const p = this.pending;
       let valid = false;
-      if (p.type === 'draw23' && (card.rank === '2' || card.rank === '3') && card.suit === p.suit) valid = true;
-      if (p.type === 'skip4' && card.rank === '4') valid = true;
+      if (p.type === 'draw23' && (firstCard.rank === '2' || firstCard.rank === '3') && firstCard.suit === p.suit) valid = true;
+      if (p.type === 'skip4' && firstCard.rank === '4') valid = true;
       if (p.type === 'king') {
-        if (p.king === 'hearts' && ((card.rank === 'K' && card.suit === '♠') || (card.rank === 'Q' && card.suit === '♥'))) valid = true;
-        if (p.king === 'spades' && ((card.rank === 'K' && card.suit === '♥') || (card.rank === 'Q' && card.suit === '♠'))) valid = true;
+        if (p.king === 'hearts' && ((firstCard.rank === 'K' && firstCard.suit === '♠') || (firstCard.rank === 'Q' && firstCard.suit === '♥'))) valid = true;
+        if (p.king === 'spades' && ((firstCard.rank === 'K' && firstCard.suit === '♥') || (firstCard.rank === 'Q' && firstCard.suit === '♠'))) valid = true;
       }
-      if (p.type === 'jackDemand' && (card.rank === p.demanded || card.rank === 'J')) valid = true;
+      if (p.type === 'jackDemand' && (firstCard.rank === p.demanded || firstCard.rank === 'J')) valid = true;
       if (!valid) {
         if (p.type === 'skip4') {
           p.skip -= 1;
@@ -159,9 +177,11 @@ class MacaoGame {
       }
     }
 
-    // remove card
-    hand.splice(cardIndex, 1);
-    this.discard.push(card);
+    // remove cards (sort descending to keep indices valid)
+    const sortedIdx = [...indices].sort((a, b) => b - a);
+    for (const i of sortedIdx) hand.splice(i, 1);
+    for (const c of cards) this.discard.push(c);
+    const card = cards[cards.length - 1];
     this.lastAction = { type: 'play', playerId: by, card };
 
     const nextPlayer = this.players[this.nextIdx()];
@@ -228,13 +248,52 @@ class MacaoGame {
       this.currentSuit = card.suit;
     }
 
+    // Makao: jeśli została 1 karta, trzeba wywołać Makao; jeśli zagrano ostatnią bez wywołania -> kara
+    if (hand.length === 1) {
+      this.macaoCalled = this.macaoCalled || {};
+      this.macaoCalled[by] = false;
+    }
     if (hand.length === 0) {
-      this.winner = by;
-      this.changed();
-      return {};
+      this.macaoCalled = this.macaoCalled || {};
+      if (this.macaoCalled[by]) {
+        this.winner = by;
+        this.changed();
+        return {};
+      }
+      // kara: dobranie 2 kart, brak wygranej
+      for (let i = 0; i < 2; i++) {
+        if (this.stock.length === 0) this.reshuffle();
+        if (this.stock.length) hand.push(this.stock.pop());
+      }
+      this.lastAction = { type: 'penalty', playerId: by, count: 2 };
+      // nie wygrywa
     }
 
     this.turnIndex = this.nextIdx();
+    this.changed();
+    return {};
+  }
+
+  callMacao(by) {
+    if (this.winner) return { error: 'Gra skończona.' };
+    if (!this.macaoCalled) this.macaoCalled = {};
+    if ((this.hands[by] || []).length !== 1) return { error: 'Makao wołasz z jedną kartą.' };
+    this.macaoCalled[by] = true;
+    this.changed();
+    return {};
+  }
+  reportMacao(by, target) {
+    if (this.winner) return { error: 'Gra skończona.' };
+    if (!this.macaoCalled) this.macaoCalled = {};
+    if ((this.hands[target] || []).length !== 1) return { error: 'Gracz nie ma jednej karty.' };
+    if (this.macaoCalled[target]) return { error: 'Makao zostało wywołane.' };
+    // kara: 2 karty
+    const hand = this.hands[target];
+    for (let i = 0; i < 2; i++) {
+      if (this.stock.length === 0) this.reshuffle();
+      if (this.stock.length) hand.push(this.stock.pop());
+    }
+    this.lastAction = { type: 'penalty', playerId: target, count: 2 };
     this.changed();
     return {};
   }
@@ -267,6 +326,7 @@ class MacaoGame {
       turn: this.players[this.turnIndex],
       direction: this.direction,
       pending: this.pending,
+      macaoCalled: this.macaoCalled,
       pendingDraw: this.pending && this.pending.draw ? this.pending.draw : 0,
       winner: this.winner,
       lastAction: this.lastAction,

@@ -178,6 +178,8 @@ io.on('connection', socket => {
     switch (p.action) {
       case 'play': return g.play(pid, p.cardIndex, p.chosenSuit, p.demanded, p.declared);
       case 'draw': return g.draw(pid);
+      case 'callMacao': return g.callMacao(pid);
+      case 'reportMacao': return g.reportMacao(pid, p.target);
       default: return { error: 'Nieznana akcja.' };
     }
   }));
