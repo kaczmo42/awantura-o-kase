@@ -68,12 +68,12 @@ const Voice = (() => {
       let started = false;
       u.onstart = () => { started = true; };
       synth.speak(u);
-      setTimeout(() => { synth.cancel(); if (!started) useFallback = true; }, 700);
+      setTimeout(() => { synth.cancel(); if (!started) { useFallback = true; try { alert('Synth nie działa – włączam fallback.'); } catch (x) {} } else { try { alert('Synth działa.'); } catch (x) {} } }, 700);
     } catch (e) { useFallback = true; }
   }
   function say(text, { interrupt = false, rate = 1.05, pitch = 1 } = {}) {
     if (!enabled || Sound.muted || !text) return;
-    if (useFallback || !supported) { sayFallback(text); return; }
+    if (!supported) { sayFallback(text); return; }
     if (interrupt) synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'pl-PL';
