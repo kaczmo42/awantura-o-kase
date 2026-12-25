@@ -16,6 +16,19 @@ const urlParams = new URLSearchParams(location.search);
 const displayMode = urlParams.get('display') === '1' || urlParams.get('tv') === '1' || location.pathname === '/tv' || location.pathname === '/t' || location.pathname.endsWith('/tv') || location.pathname.endsWith('/t');
 if (displayMode) {
   sessionStorage.setItem('fam_display', '1');
+  // Utrzymaj ekran TV włączony (Wake Lock)
+  (async () => {
+    try {
+      if ('wakeLock' in navigator) {
+        let wake = await navigator.wakeLock.request('screen');
+        document.addEventListener('visibilitychange', async () => {
+          if (document.visibilityState === 'visible' && !wake) {
+            try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+          }
+        });
+      }
+    } catch (e) { console.warn('wakeLock', e); }
+  })();
   if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
   document.body.classList.add('display-mode');
   // Przycisk pełnego ekranu dla TV
@@ -29,6 +42,7 @@ if (displayMode) {
   fsBtn.onclick = () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     else document.exitFullscreen?.();
+    try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
   };
   document.body.appendChild(fsBtn);
 }

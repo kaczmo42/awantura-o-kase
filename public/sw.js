@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'awantura-v9';
+const CACHE = 'awantura-v10';
 const ASSETS = [
   '/',
   '/index.html',
