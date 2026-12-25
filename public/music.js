@@ -165,6 +165,86 @@ const Music = (() => {
         if (st === 6 || st === 14) bell(c, t, this.chords[bar][1] + 12, 0.03);
       },
     },
+    // Poczekalnia 3: funky disco
+    lobby3: { phase: 'lobby', bpm: 112, volume: 0.9,
+      chords: [[60, 64, 67], [65, 69, 72], [60, 64, 67], [62, 65, 69]],
+      roots: [36, 41, 36, 38],
+      play(c, t, s, bar, cycle) {
+        const st = s % 16;
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.95);
+        if (st === 0 || st === 8) kick(c, t, 0.5);
+        if (st === 4 || st === 12) clap(c, t, 0.15);
+        if (st % 2 === 0) hat(c, t, 0.04, st === 14);
+        if ([0, 3, 6, 8, 11, 14].includes(st)) bass(c, t, this.roots[bar] + (st >= 8 ? 12 : 0), this.spb * 1.2, 0.2);
+        const m = [72, _, 76, 79, _, 76, 74, _, 72, _, 69, _, 71, _, 74, _][st];
+        if (m && cycle % 2 === 0) pluck(c, t, m, 0.06);
+      },
+    },
+    // Poczekalnia 4: chill lo-fi
+    lobby4: { phase: 'lobby', bpm: 80, volume: 0.75,
+      chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
+      roots: [36, 33, 41, 43],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.95, 0.03);
+        if (st === 0 || st === 8) kick(c, t, 0.25);
+        if (st % 4 === 2) hat(c, t, 0.02);
+        if (st === 0) bass(c, t, this.roots[bar] - 12, this.spb * 4, 0.14);
+        if ([0, 4, 8, 12].includes(st)) keys(c, t, this.chords[bar][0] + 12, 0.6, 0.04);
+      },
+    },
+    // Runda 3: 8-bit arcade
+    game3: { phase: 'game', bpm: 150, volume: 0.7,
+      chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
+      roots: [36, 33, 41, 43],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        const ch = this.chords[bar];
+        if (st % 2 === 0) pluck(c, t, ch[(st / 2) % 3] + (st >= 8 ? 12 : 0), 0.05);
+        if (st === 0 || st === 8) { kick(c, t, 0.32); bass(c, t, this.roots[bar], this.spb * 1.5, 0.16); }
+        if (st % 4 === 2) hat(c, t, 0.03);
+        if (st === 0) pad(c, t, ch, this.spb * 16 * 0.9, 0.02);
+      },
+    },
+    // Runda 4: driving rock
+    game4: { phase: 'game', bpm: 132, volume: 0.8,
+      chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]],
+      roots: [36, 43, 33, 41],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        if (st % 4 === 0) kick(c, t, 0.4);
+        if (st % 2 === 0) bass(c, t, this.roots[bar], this.spb * 1.0, 0.18);
+        if (st % 2 === 1) hat(c, t, 0.03);
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.9, 0.025);
+        if (st === 0 || st === 8) clap(c, t, 0.12);
+      },
+    },
+    // Finał 3: epic
+    final3: { phase: 'final', bpm: 96, volume: 0.85,
+      chords: [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]],
+      roots: [33, 29, 38, 40],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        if (st === 0 || st === 8) kick(c, t, 0.45);
+        if (st % 2 === 0) bass(c, t, this.roots[bar], this.spb * 1.8, 0.18);
+        hat(c, t, st % 4 === 2 ? 0.04 : 0.02);
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.95, 0.035);
+        if (st === 4 || st === 12) bell(c, t, this.chords[bar][2] + 12, 0.04);
+      },
+    },
+    // Finał 4: suspense
+    final4: { phase: 'final', bpm: 70, volume: 0.7,
+      chords: [[57, 60, 64], [52, 56, 59], [50, 53, 57], [55, 59, 62]],
+      roots: [33, 40, 29, 36],
+      play(c, t, s, bar) {
+        const st = s % 16;
+        if (st === 0 || st === 8) kick(c, t, 0.3);
+        if (st % 4 === 0) bass(c, t, this.roots[bar] - 12, this.spb * 3, 0.16);
+        hat(c, t, st % 4 === 2 ? 0.03 : 0.015);
+        if (st === 0) pad(c, t, this.chords[bar], this.spb * 16 * 0.9, 0.025);
+        if (st === 6 || st === 14) bell(c, t, this.chords[bar][0] + 24, 0.03);
+      },
+    },
   };
   Object.values(TRACKS).forEach(tr => { tr.spb = 60 / tr.bpm / 4; });
 
