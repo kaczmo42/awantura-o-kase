@@ -18,6 +18,19 @@ if (displayMode) {
   sessionStorage.setItem('fam_display', '1');
   if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
   document.body.classList.add('display-mode');
+  // Przycisk pełnego ekranu dla TV
+  const fsBtn = document.createElement('button');
+  fsBtn.textContent = '⛶ Pełny ekran';
+  fsBtn.className = 'btn small fs-btn';
+  fsBtn.style.position = 'fixed';
+  fsBtn.style.top = '8px';
+  fsBtn.style.right = '8px';
+  fsBtn.style.zIndex = '1000';
+  fsBtn.onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.();
+  };
+  document.body.appendChild(fsBtn);
 }
 
 const COLORS = ['#ffd23f', '#5ce1e6', '#ff8fab', '#9bf6a0', '#c3a6ff'];
