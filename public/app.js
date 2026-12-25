@@ -109,8 +109,7 @@ socket.on('kicked', () => {
 updateMute();
 Music.play('lobby');
 
-// Automatyczny powrót do pokoju po odświeżeniu / zerwaniu połączenia
-socket.on('connect', () => {
+function tryAutoJoin() {
   const code = sessionStorage.getItem('fam_room');
   const name = localStorage.getItem('fam_name');
   const isDisp = displayMode || sessionStorage.getItem('fam_display') === '1';
@@ -122,7 +121,9 @@ socket.on('connect', () => {
     const n = localStorage.getItem('fam_name') || '📺 TV';
     socket.emit('join', { code: urlRoom, name: n, pid, display: true }, onJoined);
   }
-});
+}
+socket.on('connect', tryAutoJoin);
+if (socket.connected) tryAutoJoin();
 
 socket.on('state', st => {
   clockOffset = st.serverNow - Date.now();
