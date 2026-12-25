@@ -92,11 +92,11 @@ const Voice = (() => {
     supported,
     testSynth,
     get enabled() { return enabled; },
-    // pierwsze ustawienie: włączony tylko dla hosta
+    // pierwsze ustawienie: lektor włączony domyślnie na każdym urządzeniu
     initDefault(isHost) {
       if (stored !== null) return;
-      enabled = !!isHost;
-      stored = enabled ? '1' : '0';
+      enabled = true;
+      stored = '1';
     },
     toggle() {
       enabled = !enabled;
