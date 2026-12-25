@@ -19,6 +19,28 @@ function isOrdinary(card) {
 }
 const NONFUNC_RANKS = ['5','6','7','8','9','10','K']; // K only ordinary for ♦♣ but demand allows K (treated as non-func)
 
+function parseSuit(str) {
+  if (!str) return null;
+  const s = String(str).toLowerCase();
+  if (s.includes('♥') || s.includes('kier')) return '♥';
+  if (s.includes('♦') || s.includes('karo')) return '♦';
+  if (s.includes('♠') || s.includes('pik')) return '♠';
+  if (s.includes('♣') || s.includes('trefl')) return '♣';
+  return null;
+}
+function parseRank(str) {
+  if (!str) return null;
+  const s = String(str).toLowerCase();
+  if (s.includes('joker')) return 'Joker';
+  if (s.includes('walet') || /\bj\b/.test(s)) return 'J';
+  if (s.includes('dama') || /\bq\b/.test(s)) return 'Q';
+  if (s.includes('król') || s.includes('krol') || /\bk\b/.test(s)) return 'K';
+  if (s.includes('as') || /\ba\b/.test(s)) return 'A';
+  const m = s.match(/\b(10|[2-9])\b/);
+  if (m) return m[1];
+  return null;
+}
+
 class MacaoGame {
   constructor(room) {
     this.room = room;
@@ -50,7 +72,7 @@ class MacaoGame {
   nameOf(id) { return this.player(id)?.name || '?'; }
 
   top() { return this.discard[this.discard.length - 1]; }
-  color(suit) { return (suit === '♥' || suit === '♦') ? 'red' : 'black'; }
+  color(suit) { return suit; }
 
   nextIdx() { return (this.turnIndex + this.direction + this.players.length) % this.players.length; }
   prevIdx() { return (this.turnIndex - this.direction + this.players.length) % this.players.length; }
@@ -61,8 +83,16 @@ class MacaoGame {
       if (p.type === 'draw23') return (card.rank === '2' || card.rank === '3') && card.suit === p.suit;
       if (p.type === 'skip4') return card.rank === '4';
       if (p.type === 'king') {
-        if (p.king === 'hearts') return (card.rank === 'K' && card.suit === '♠') || (card.rank === 'Q' && card.suit === '♥');
-        if (p.king === 'spades') return (card.rank === 'K' && card.suit === '♥') || (card.rank === 'Q' && card.suit === '♠');
+        if (p.king === 'hearts') {
+          if (card.rank === 'Q' && card.suit === '♥') return true;
+          if (card.rank === 'K' && card.suit === '♠' && (p.draw || 5) < 10) return true;
+          return false;
+        }
+        if (p.king === 'spades') {
+          if (card.rank === 'Q' && card.suit === '♠') return true;
+          if (card.rank === 'K' && card.suit === '♥' && (p.draw || 5) < 10) return true;
+          return false;
+        }
       }
       if (p.type === 'jackDemand') return card.rank === p.demanded || card.rank === 'J';
       return false;
@@ -70,8 +100,8 @@ class MacaoGame {
     if (this.players[this.turnIndex] !== player) return false;
     const top = this.top();
     if (top.rank === 'Q') return true;
-    if (card.rank === 'J' || card.rank === 'Joker') return true;
-    return this.color(card.suit) === this.color(this.currentSuit) || card.rank === top.rank;
+    if (card.rank === 'Joker' || card.rank === 'Q') return true;
+    return card.suit === this.currentSuit || card.rank === top.rank;
   }
 
   hasPlayable(id) {
@@ -147,13 +177,17 @@ class MacaoGame {
       const ranks = new Set(cards.map(c => c.rank));
       if (ranks.size !== 1) return { error: 'Można zagrać wiele kart tylko o tej samej wartości.' };
     }
-    // wszystkie muszą być grywalne
-    for (const c of cards) {
-      if (!this.playable(c, by)) return { error: 'Nie możesz zagrać tej karty.' };
-    }
     const firstCard = cards[0];
-
     const pendingOwner = this.pending && this.pending.owner === by;
+    // grywalność: przy aktywnej karze wszystkie karty muszą być grywalne;
+    // w zwykłej turze wystarczy, że pierwsza karta pasuje, reszta ma tę samą wartość
+    if (pendingOwner) {
+      for (const c of cards) {
+        if (!this.playable(c, by)) return { error: 'Nie możesz zagrać tej karty.' };
+      }
+    } else {
+      if (!this.playable(firstCard, by)) return { error: 'Nie możesz zagrać tej karty.' };
+    }
     // validate pending defense/stack
     if (pendingOwner) {
       const p = this.pending;
@@ -161,8 +195,14 @@ class MacaoGame {
       if (p.type === 'draw23' && (firstCard.rank === '2' || firstCard.rank === '3') && firstCard.suit === p.suit) valid = true;
       if (p.type === 'skip4' && firstCard.rank === '4') valid = true;
       if (p.type === 'king') {
-        if (p.king === 'hearts' && ((firstCard.rank === 'K' && firstCard.suit === '♠') || (firstCard.rank === 'Q' && firstCard.suit === '♥'))) valid = true;
-        if (p.king === 'spades' && ((firstCard.rank === 'K' && firstCard.suit === '♥') || (firstCard.rank === 'Q' && firstCard.suit === '♠'))) valid = true;
+        if (p.king === 'hearts') {
+          if (firstCard.rank === 'Q' && firstCard.suit === '♥') valid = true;
+          if (firstCard.rank === 'K' && firstCard.suit === '♠' && (p.draw || 5) < 10) valid = true;
+        }
+        if (p.king === 'spades') {
+          if (firstCard.rank === 'Q' && firstCard.suit === '♠') valid = true;
+          if (firstCard.rank === 'K' && firstCard.suit === '♥' && (p.draw || 5) < 10) valid = true;
+        }
       }
       if (p.type === 'jackDemand' && (firstCard.rank === p.demanded || firstCard.rank === 'J')) valid = true;
       if (!valid) {
@@ -190,12 +230,24 @@ class MacaoGame {
     if (pendingOwner) {
       const p = this.pending;
       if (p.type === 'draw23' && (card.rank === '2' || card.rank === '3')) {
-        const add = card.rank === '2' ? 2 : 3;
-        this.pending = { owner: nextPlayer, type: 'draw23', draw: p.draw + add, suit: card.suit };
+        const mult = card.rank === '2' ? 2 : 3;
+        const count = cards.length;
+        this.pending = { owner: nextPlayer, type: 'draw23', draw: p.draw + mult * count, suit: card.suit };
       } else if (p.type === 'skip4' && card.rank === '4') {
-        this.pending = { owner: nextPlayer, type: 'skip4', skip: p.skip + 1 };
+        this.pending = { owner: nextPlayer, type: 'skip4', skip: p.skip + cards.length };
       } else if (p.type === 'king') {
-        this.pending = null;
+        if (card.rank === 'Q') {
+          this.pending = null;
+        } else if (card.rank === 'K') {
+          if ((p.draw || 5) < 10 && p.attacker) {
+            const newKing = (p.king === 'hearts') ? 'spades' : 'hearts';
+            this.pending = { owner: p.attacker, type: 'king', king: newKing, draw: 10, attacker: by };
+          } else {
+            this.pending = null;
+          }
+        } else {
+          this.pending = null;
+        }
       } else if (p.type === 'jackDemand') {
         if (card.rank === 'J') {
           const dem = demanded || '5';
@@ -211,19 +263,19 @@ class MacaoGame {
         this.pending = { owner: nextPlayer, type: 'jackDemand', demanded: dem };
         this.currentSuit = card.suit;
       } else if (card.rank === '2') {
-        this.pending = { owner: nextPlayer, type: 'draw23', draw: 2, suit: card.suit };
+        this.pending = { owner: nextPlayer, type: 'draw23', draw: 2 * cards.length, suit: card.suit };
         this.currentSuit = card.suit;
       } else if (card.rank === '3') {
-        this.pending = { owner: nextPlayer, type: 'draw23', draw: 3, suit: card.suit };
+        this.pending = { owner: nextPlayer, type: 'draw23', draw: 3 * cards.length, suit: card.suit };
         this.currentSuit = card.suit;
       } else if (card.rank === '4') {
-        this.pending = { owner: nextPlayer, type: 'skip4', skip: 1 };
+        this.pending = { owner: nextPlayer, type: 'skip4', skip: cards.length };
         this.currentSuit = card.suit;
       } else if (card.rank === 'K' && card.suit === '♥') {
-        this.pending = { owner: nextPlayer, type: 'king', king: 'hearts', draw: 5 };
+        this.pending = { owner: nextPlayer, type: 'king', king: 'hearts', draw: 5, attacker: by };
         this.currentSuit = card.suit;
       } else if (card.rank === 'K' && card.suit === '♠') {
-        this.pending = { owner: prevPlayer, type: 'king', king: 'spades', draw: 5 };
+        this.pending = { owner: prevPlayer, type: 'king', king: 'spades', draw: 5, attacker: by };
         this.currentSuit = card.suit;
       } else if (card.rank === 'A') {
         this.pending = null;
@@ -233,7 +285,8 @@ class MacaoGame {
         this.currentSuit = card.suit;
       } else if (card.rank === 'Joker') {
         this.pending = null;
-        this.currentSuit = chosenSuit || card.suit;
+        const js = parseSuit(declared) || chosenSuit || this.currentSuit;
+        this.currentSuit = js;
       } else {
         this.pending = null;
         this.currentSuit = card.suit;
@@ -260,16 +313,22 @@ class MacaoGame {
         this.changed();
         return {};
       }
-      // kara: dobranie 2 kart, brak wygranej
-      for (let i = 0; i < 2; i++) {
+      // kara: dobranie 5 kart, brak wygranej (brak Makao)
+      for (let i = 0; i < 5; i++) {
         if (this.stock.length === 0) this.reshuffle();
         if (this.stock.length) hand.push(this.stock.pop());
       }
-      this.lastAction = { type: 'penalty', playerId: by, count: 2 };
+      this.lastAction = { type: 'penalty', playerId: by, count: 5 };
       // nie wygrywa
     }
 
-    this.turnIndex = this.nextIdx();
+    if (this.pending && this.pending.owner) {
+      const idx = this.players.indexOf(this.pending.owner);
+      if (idx >= 0) this.turnIndex = idx;
+      else this.turnIndex = this.nextIdx();
+    } else {
+      this.turnIndex = this.nextIdx();
+    }
     this.changed();
     return {};
   }
@@ -287,13 +346,13 @@ class MacaoGame {
     if (!this.macaoCalled) this.macaoCalled = {};
     if ((this.hands[target] || []).length !== 1) return { error: 'Gracz nie ma jednej karty.' };
     if (this.macaoCalled[target]) return { error: 'Makao zostało wywołane.' };
-    // kara: 2 karty
+    // kara: 5 kart
     const hand = this.hands[target];
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 5; i++) {
       if (this.stock.length === 0) this.reshuffle();
       if (this.stock.length) hand.push(this.stock.pop());
     }
-    this.lastAction = { type: 'penalty', playerId: target, count: 2 };
+    this.lastAction = { type: 'penalty', playerId: target, count: 5 };
     this.changed();
     return {};
   }

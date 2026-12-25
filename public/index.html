@@ -19,19 +19,12 @@
 </head>
 <body>
   <!-- Tło studia: reflektory i migoczące światełka -->
-  <div class="stage" aria-hidden="true">
-    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
-    <div class="sparkles"></div>
-  </div>
-
   <div id="app">
 
     <!-- EKRAN STARTOWY -->
     <section id="screen-home" class="screen">
-      <div class="marquee logo-wrap">
-        <h1 class="logo">TELETURNIEJE</h1>
-        <div class="logo-sub">Familiada · Koło Fortuny · Awantura o kasę</div>
-      </div>
+      <h1 class="logo">TELETURNIEJE</h1>
+      <div class="logo-sub">Familiada · Koło Fortuny · Awantura o kasę</div>
       <div class="card narrow home-card">
         <label class="field">Twoje imię
           <input id="name" maxlength="16" autocomplete="off" placeholder="np. Kasia" enterkeyhint="go">
@@ -46,224 +39,11 @@
         </div>
         <p id="home-error" class="error"></p>
       </div>
-      <ol class="how">
-        <li><span>1</span>Utwórz pokój i wyślij znajomym link</li>
-        <li><span>2</span>Wybierzcie teleturniej: Familiadę, Koło Fortuny albo Awanturę o kasę</li>
-        <li><span>3</span>Grajcie na swoich telefonach — najlepsi trafiają do finału</li>
-      </ol>
-      <p class="hint center">Od 2 do 5 graczy · każdy na swoim telefonie lub komputerze</p>
     </section>
 
     <!-- POCZEKALNIA -->
     <section id="screen-lobby" class="screen hidden">
       <h2 class="title">Pokój <span id="lobby-code" class="code"></span></h2>
-      <div class="lobby-grid">
-        <div class="col">
-          <div class="card">
-            <h3>Zaproś znajomych</h3>
-            <div class="qr-wrap"><img id="qr" class="qr" alt="Kod QR z zaproszeniem"></div>
-            <div class="link-row">
-              <input id="invite" readonly>
-              <button id="btn-copy" class="btn small">Kopiuj</button>
-            </div>
-            <p class="hint">Albo niech wpiszą kod <b id="lobby-code2"></b> na stronie gry.</p>
-          </div>
-          <div class="card">
-            <h3>Gracze <span id="pcount" class="count"></span></h3>
-            <ul id="lobby-players" class="plist"></ul>
-            <div id="lobby-spectators" class="spectators hidden"></div>
-            <div id="avatar-box">
-              <h3>Twój avatar</h3>
-              <div id="avatar-picker" class="avatar-picker"></div>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card" id="settings">
-            <h3>Wybierz teleturniej</h3>
-            <div id="modes" class="modes">
-              <button class="mode" data-mode="familiada">
-                <span class="mode-icon"><i>📺</i></span><b>Familiada</b>
-                <small>Zgadujcie najpopularniejsze odpowiedzi z ankiety</small>
-              </button>
-              <button class="mode" data-mode="wheel">
-                <span class="mode-icon"><i>🎡</i></span><b>Koło Fortuny</b>
-                <small>Kręćcie kołem, odkrywajcie litery i zgadujcie hasła</small>
-              </button>
-              <button class="mode" data-mode="awantura">
-                <span class="mode-icon"><i>💰</i></span><b>Awantura o kasę</b>
-                <small>Licytujcie się o pytania i zgarniajcie pulę</small>
-              </button>
-              <button class="mode" data-mode="macao">
-                <span class="mode-icon"><i>🃏</i></span><b>Macao</b>
-                <small>Gra karciana: odrzucaj karty i bądź pierwszy bez kart</small>
-              </button>
-            </div>
-            <div id="aw-settings" class="hidden">
-              <h3>Ustawienia</h3>
-              <label class="field row">Liczba rund
-                <select id="set-aw-rounds"></select>
-              </label>
-              <label class="switch"><input type="checkbox" id="set-aw-final"><span class="slider"></span> Finał va banque dla lidera</label>
-              <p class="hint">Każdy zaczyna z 5 000 zł. Wpisowe w rundzie: 200 zł.</p>
-            </div>
-            <div id="wheel-settings" class="hidden">
-              <h3>Ustawienia</h3>
-              <label class="field row">Liczba rund
-                <select id="set-wheel-rounds"></select>
-              </label>
-              <label class="switch"><input type="checkbox" id="set-wheel-final"><span class="slider"></span> Finał dla lidera (nagroda 10 000 zł)</label>
-            </div>
-            <div id="familiada-settings">
-            <h3>Ustawienia</h3>
-            <label class="field row">Liczba rund
-              <select id="set-rounds"></select>
-            </label>
-            <label class="field row">Czas na odpowiedź
-              <select id="set-time"></select>
-            </label>
-            <label class="field row">Mnożniki punktów
-              <select id="set-stakes">
-                <option value="rising">Rosnące (×2, ×3)</option>
-                <option value="double">Podwójna ostatnia</option>
-                <option value="none">Bez mnożników</option>
-              </select>
-            </label>
-            <div id="mult-preview" class="mult-preview"></div>
-            <label class="switch"><input type="checkbox" id="set-final"><span class="slider"></span> Finał dla dwóch najlepszych</label>
-            <label class="field row" id="row-final-time">Czas w finale
-              <select id="set-final-time"></select>
-            </label>
-            <h3>Paczki kategorii</h3>
-            <div id="packs" class="packs"></div>
-            </div>
-          </div>
-          <div class="start-bar">
-            <button id="btn-start" class="btn primary wide big">Start gry</button>
-            <p id="lobby-wait" class="hint center"></p>
-            <button id="btn-leave" class="btn ghost small">Wyjdź z pokoju</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GRA -->
-    <section id="screen-game" class="screen hidden">
-      <header class="topbar">
-        <div class="pill">Runda <b id="g-round"></b></div>
-        <div id="g-mult" class="pill mult hidden">×2</div>
-        <div class="pill muted">Pokój <b id="g-code"></b></div>
-      </header>
-      <div class="game-grid">
-        <main>
-          <div class="marquee board-frame">
-            <div class="board">
-              <div id="g-category" class="board-title"></div>
-              <ol id="g-answers" class="answers"></ol>
-              <div class="board-foot">
-                <div id="g-strikes" class="strikes"></div>
-                <div class="pot">SUMA <span id="g-pot">0</span></div>
-              </div>
-            </div>
-          </div>
-          <div id="g-banner" class="banner"></div>
-          <div class="timer"><div id="g-timer"></div><span class="secs" id="g-secs"></span></div>
-          <div id="g-action" class="action"></div>
-        </main>
-        <aside>
-          <div class="card scores-card">
-            <h3>Wyniki</h3>
-            <ul id="g-scores" class="plist scores"></ul>
-          </div>
-          <div id="g-spectators" class="spectators hidden"></div>
-          <div class="card feed-card">
-            <h3>Odpowiedzi w rundzie</h3>
-            <ul id="g-feed" class="feed"></ul>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- FINAŁ -->
-    <section id="screen-final" class="screen hidden">
-      <header class="topbar">
-        <div class="pill final-tag">WIELKI FINAŁ</div>
-        <div class="pill muted">Gra <b id="f-name"></b></div>
-      </header>
-      <div class="marquee board-frame final-board">
-        <div class="board">
-          <div class="board-title">FINAŁ</div>
-          <div id="f-head" class="f-head"></div>
-          <ol id="f-rows" class="answers final-rows"></ol>
-          <div class="board-foot">
-            <div class="target">CEL <span id="f-target"></span></div>
-            <div class="pot">SUMA <span id="f-total">0</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="final-progress"><div id="f-progress"></div></div>
-      <div class="timer"><div id="f-timer"></div><span class="secs" id="f-secs"></span></div>
-      <div id="f-action" class="action"></div>
-    </section>
-
-    <!-- KOŁO FORTUNY -->
-    <section id="screen-wheel" class="screen hidden">
-      <header class="topbar">
-        <div class="pill" id="w-round"></div>
-        <div class="pill cat-pill" id="w-category"></div>
-        <div class="pill muted">Pokój <b id="w-code"></b></div>
-      </header>
-      <div class="wheel-grid">
-        <main>
-          <div class="board-frame wf-board-frame marquee">
-            <div id="w-board" class="wf-board"></div>
-          </div>
-          <div id="w-banner" class="banner"></div>
-          <div class="timer"><div id="w-timer"></div><span class="secs"></span></div>
-          <div id="w-action" class="action"></div>
-          <div id="w-keys" class="keys"></div>
-        </main>
-        <aside>
-          <div class="wheel-box">
-            <div class="wheel-pointer"></div>
-            <div id="w-wheel" class="wheel"></div>
-            <div id="w-spin-value" class="spin-value"></div>
-          </div>
-          <div class="card scores-card">
-            <h3>Gracze <span class="count">runda / razem</span></h3>
-            <ul id="w-scores" class="plist scores wscores"></ul>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- AWANTURA O KASĘ -->
-    <section id="screen-aw" class="screen hidden">
-      <header class="topbar">
-        <div class="pill" id="a-round"></div>
-        <div class="pill cat-pill" id="a-category"></div>
-        <div class="pill muted">Pokój <b id="a-code"></b></div>
-      </header>
-      <div class="game-grid">
-        <main>
-          <div class="board-frame marquee">
-            <div class="board aw-board">
-              <div class="aw-pot-label" id="a-pot-label">PULA</div>
-              <div class="aw-pot"><span id="a-pot">0</span> zł</div>
-              <div class="aw-count" id="a-count"></div>
-            </div>
-          </div>
-          <div id="a-stage" class="aw-stage"></div>
-          <div class="timer"><div id="a-timer"></div><span class="secs"></span></div>
-          <div id="a-action" class="action"></div>
-        </main>
-        <aside>
-          <div class="card scores-card">
-            <h3>Gracze <span class="count">stawka / konto</span></h3>
-            <ul id="a-scores" class="plist scores wscores aw-scores"></ul>
-          </div>
-        </aside>
-      </div>
     </section>
 
     <!-- MACAO -->
@@ -305,44 +85,12 @@
         <button data-suit="♣">♣</button>
       </div>
     </section>
-
-    <!-- KONIEC GRY -->
-    <section id="screen-over" class="screen hidden">
-      <h2 class="title">Koniec gry!</h2>
-      <div id="final-result" class="final-result hidden"></div>
-      <div id="podium" class="podium"></div>
-      <div class="card narrow">
-        <ol id="final" class="final"></ol>
-        <div id="over-actions"></div>
-      </div>
-    </section>
   </div>
-
-  <!-- Plansza początku rundy -->
-  <div id="intro" class="intro">
-    <div class="intro-rays"></div>
-    <div class="intro-round" id="intro-round"></div>
-    <div class="intro-mult hidden" id="intro-mult">PODWÓJNE PUNKTY!</div>
-    <div class="intro-cat" id="intro-cat"></div>
-  </div>
-
-  <div class="corner-buttons">
-    <button id="btn-install" class="mute hidden" title="Zainstaluj aplikację" aria-label="Zainstaluj aplikację">⬇️</button>
-    <button id="btn-music" class="mute" title="Muzyka w tle" aria-label="Muzyka w tle">🎵</button>
-    <button id="btn-voice" class="mute" title="Głos prowadzącego" aria-label="Głos prowadzącego">🗣️</button>
-    <button id="btn-mute" class="mute" title="Dźwięk" aria-label="Dźwięk">🔊</button>
-  </div>
-  <div id="spectator-badge" class="spectator-badge hidden">👀 Oglądasz grę — zagrasz od następnej</div>
-  <div id="typing-live" class="typing-live hidden"></div>
-  <div id="toast" class="toast"></div>
-  <button id="btn-endgame" class="btn small hidden" style="position:fixed;bottom:8px;right:8px;z-index:1000">⏹ Zakończ grę</button>
-  <div id="bigx" class="bigx">✕</div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="sound.js"></script>
   <script src="music.js"></script>
   <script src="fx.js"></script>
-  <div id="qr-float" class="qr-float hidden"><img id="qr-float-img" class="qr" alt="Kod QR"></div>
   <script src="voice.js"></script>
   <script src="app.js"></script>
   <script src="wheel-ui.js"></script>
@@ -351,27 +99,9 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => { try { reg.update(); } catch (e) {} }).catch(() => {});
       });
     }
-    let deferredInstall = null;
-    const installBtn = document.getElementById('btn-install');
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferredInstall = e;
-      installBtn?.classList.remove('hidden');
-    });
-    installBtn?.addEventListener('click', async () => {
-      if (!deferredInstall) return;
-      deferredInstall.prompt();
-      await deferredInstall.userChoice;
-      deferredInstall = null;
-      installBtn.classList.add('hidden');
-    });
-    window.addEventListener('appinstalled', () => {
-      deferredInstall = null;
-      installBtn?.classList.add('hidden');
-    });
   </script>
 </body>
 </html>

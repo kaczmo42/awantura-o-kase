@@ -10,7 +10,7 @@ function macaoCardHtml(card, clickable) {
 let macaoSelected = new Set();
 let macaoPendingCardIndex = null;
 
-function color(s) { return (s === '♥' || s === '♦') ? 'red' : 'black'; }
+function color(s) { return s; }
 
 function isPlayable(card, g, pid) {
   const top = g.discardTop;
@@ -19,22 +19,31 @@ function isPlayable(card, g, pid) {
     if (pending.type === 'draw23') return (card.rank === '2' || card.rank === '3') && card.suit === pending.suit;
     if (pending.type === 'skip4') return card.rank === '4';
     if (pending.type === 'king') {
-      if (pending.king === 'hearts') return (card.rank === 'K' && card.suit === '♠') || (card.rank === 'Q' && card.suit === '♥');
-      if (pending.king === 'spades') return (card.rank === 'K' && card.suit === '♥') || (card.rank === 'Q' && card.suit === '♠');
+      if (pending.king === 'hearts') {
+        if (card.rank === 'Q' && card.suit === '♥') return true;
+        if (card.rank === 'K' && card.suit === '♠' && (pending.draw || 5) < 10) return true;
+        return false;
+      }
+      if (pending.king === 'spades') {
+        if (card.rank === 'Q' && card.suit === '♠') return true;
+        if (card.rank === 'K' && card.suit === '♥' && (pending.draw || 5) < 10) return true;
+        return false;
+      }
     }
     if (pending.type === 'jackDemand') return card.rank === pending.demanded || card.rank === 'J';
     return false;
   }
   if (g.turn !== pid) return false;
   if (top && top.rank === 'Q') return true;
-  if (card.rank === 'J' || card.rank === 'Joker') return true;
-  return color(card.suit) === color(g.currentSuit) || card.rank === (top ? top.rank : '');
+  if (card.rank === 'Joker' || card.rank === 'Q') return true;
+  return card.suit === g.currentSuit || card.rank === (top ? top.rank : '');
 }
 
 function renderMacao() {
   show('macao');
   const g = M();
   if (!g) return;
+  if (g.turn !== pid && !(g.pending && g.pending.owner === pid)) macaoSelected.clear();
   $('m-code').textContent = S.code;
   const top = g.discardTop;
   $('m-discard').innerHTML = top ? macaoCardHtml(top, false) : '';
@@ -51,15 +60,21 @@ function renderMacao() {
   container.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => {
       const idx = parseInt(btn.dataset.idx, 10);
-      if (macaoSelected.has(idx)) macaoSelected.delete(idx);
-      else macaoSelected.add(idx);
+      if (macaoSelected.has(idx)) { macaoSelected.delete(idx); renderMacao(); return; }
+      // wielokrotny wybór tylko dla kart o tej samej figurze
+      const card = hand[idx];
+      const selectedRanks = new Set([...macaoSelected].map(i => hand[i].rank));
+      if (macaoSelected.size > 0 && !selectedRanks.has(card.rank)) {
+        macaoSelected.clear();
+      }
+      macaoSelected.add(idx);
       renderMacao();
     };
   });
 
   // suit picker for Ace
   $('m-suitpicker').querySelectorAll('button').forEach(b => {
-    b.onclick = () => {
+    btn.onclick = () => {
       if (macaoPendingCardIndex !== null) {
         const idxs = [macaoPendingCardIndex];
         socket.emit('macao', { action: 'play', cardIndex: idxs, chosenSuit: b.dataset.suit }, () => {});
@@ -99,11 +114,11 @@ function renderMacao() {
     macaoSelected.clear();
   };
 
-  $('m-draw').onclick = () => socket.emit('macao', { action: 'draw' }, () => {});
+  $('m-draw').onclick = () => { macaoSelected.clear(); socket.emit('macao', { action: 'draw' }, () => {}); };
   const hasPlayable = hand.some(c => isPlayable(c, g, pid));
   const pendingOwner = g.pending && g.pending.owner === pid;
   if (pendingOwner && g.pending.type === 'skip4') {
-    $('m-draw').disabled = true;
+    $('m-draw').disabled = false;
   } else if (pendingOwner && (g.pending.draw > 0 || g.pending.type === 'jackDemand' || g.pending.type === 'king')) {
     $('m-draw').disabled = false;
   } else {
@@ -115,6 +130,7 @@ function renderMacao() {
     // report first opponent with 1 card
     const target = g.players.find(id => id !== pid && g.counts[id] === 1 && !(g.macaoCalled && g.macaoCalled[id]));
     if (!target) { toast('Brak gracza do zgłoszenia.'); return; }
+    socket.emit('macao', { action: 'play', cardIndex: idxs, demanded: dem.trim().toUpperCase() }, () => {});
     socket.emit('macao', { action: 'reportMacao', target }, () => {});
   };
 
