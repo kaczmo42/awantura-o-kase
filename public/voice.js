@@ -74,7 +74,7 @@ const Voice = (() => {
   function say(text, { interrupt = false, rate = 1.05, pitch = 1 } = {}) {
     if (!enabled || Sound.muted || !text) return;
     if (!supported) { sayFallback(text); return; }
-    if (interrupt) synth.cancel();
+    try { synth.cancel(); } catch (e) {}
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'pl-PL';
     if (voice) u.voice = voice;
