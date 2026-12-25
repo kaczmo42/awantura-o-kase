@@ -111,6 +111,7 @@ let roundKey = '';
 let seenRevealed = new Set();
 let lastHistory = 0;
 let qrFor = '';
+let qrFloatFor = '';
 let currentScreen = 'home';
 let lastTickSecond = null;
 let answersKey = '';
@@ -519,8 +520,12 @@ function render() {
   Music.play(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
   if (!S) { $('qr-float').classList.add('hidden'); return show('home'); }
   $('spectator-badge').classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
-  if (qrFor !== S.code) { $('qr-float-img').src = '/qr/' + S.code; qrFor = S.code; }
-  $('qr-float').classList.remove('hidden');
+  if (displayMode) {
+    if (qrFloatFor !== S.code) { $('qr-float-img').src = '/qr/' + S.code; qrFloatFor = S.code; }
+    $('qr-float').classList.remove('hidden');
+  } else {
+    $('qr-float').classList.add('hidden');
+  }
   if (displayMode) $('spectator-badge').classList.add('hidden');
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
