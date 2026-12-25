@@ -14,9 +14,21 @@ const Voice = (() => {
   function pickVoice() {
     if (!supported) return;
     const voices = synth.getVoices();
-    voice = voices.find(v => v.lang === 'pl-PL' && /google|natural|online/i.test(v.name))
-      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pl'))
-      || null;
+    const pl = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('pl'));
+    const pool = pl.length ? pl : voices;
+    const maleTokens = ['adam', 'piotr', 'marek', 'tomasz', 'jan', 'pawel', 'paweł', 'krzysztof', 'michal', 'michał', 'andrzej', 'male', 'meski', 'męski'];
+    const femaleTokens = ['paulina', 'anna', 'ewa', 'kasia', 'katarzyna', 'female', 'kobieta'];
+    let best = null, bestScore = -Infinity;
+    for (const v of pool) {
+      const n = (v.name || '').toLowerCase();
+      let sc = v.lang === 'pl-PL' ? 10 : 5;
+      if (maleTokens.some(t => n.includes(t))) sc += 20;
+      if (femaleTokens.some(t => n.includes(t))) sc -= 30;
+      if (/google/i.test(n)) sc += 3;
+      if (/natural|online/i.test(n)) sc += 2;
+      if (sc > bestScore) { bestScore = sc; best = v; }
+    }
+    voice = best;
   }
   if (supported) {
     pickVoice();

@@ -32,6 +32,7 @@ let qrFor = '';
 let currentScreen = 'home';
 let lastTickSecond = null;
 let answersKey = '';
+let lastSpokenKey = '';
 
 // ---------- start ----------
 const urlRoom = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
@@ -129,6 +130,7 @@ socket.on('state', st => {
   S = st;
   try { events(P, S); } catch (e) { console.error(e); }
   render();
+  if (displayMode) try { speakDisplay(S); } catch (e) { console.error(e); }
 });
 
 // ---------- lobby ----------
@@ -329,6 +331,39 @@ function party(ms = 3200) {
     clearTimeout(el._party);
     el._party = setTimeout(() => el.classList.remove('party'), ms);
   });
+}
+
+// ---------- czytanie pytań na wyświetlaczu TV ----------
+function speakDisplay(st) {
+  if (!st || !Voice.enabled) return;
+  let key = '', text = '';
+  if (st.phase === 'awantura' && st.aw) {
+    const r = st.aw.round;
+    const f = st.aw.final;
+    if (r && r.question && r.stage === 'question') {
+      key = 'aw-q-' + st.aw.roundNo + '-' + r.question;
+      text = 'Pytanie. ' + r.question;
+    } else if (f && f.question && f.stage === 'question') {
+      key = 'aw-f-' + f.question;
+      text = 'Pytanie finałowe. ' + f.question;
+    }
+  } else if (st.phase === 'playing' && st.round) {
+    const r = st.round;
+    if (r.stage === 'buzz' || r.stage === 'intro') {
+      key = 'fam-cat-' + st.roundNo + '-' + r.category;
+      text = 'Kategoria. ' + r.category;
+    }
+  } else if (st.phase === 'wheel' && st.wheel && st.wheel.round) {
+    const r = st.wheel.round;
+    if (r.stage === 'spin' || r.stage === 'intro') {
+      key = 'wheel-cat-' + st.wheel.roundNo + '-' + r.category;
+      text = 'Hasło z kategorii. ' + r.category;
+    }
+  }
+  if (key && key !== lastSpokenKey && text) {
+    lastSpokenKey = key;
+    Voice.say(text, { interrupt: true });
+  }
 }
 
 // ---------- render ----------
