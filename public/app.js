@@ -24,8 +24,7 @@ if (displayMode) {
   const unlockVoice = () => {
     try { window.speechSynthesis?.resume(); } catch (e) {}
     if (Voice.supported && !Voice.enabled) Voice.toggle();
-    Voice.testSynth?.();
-    setTimeout(() => { if (Voice.enabled) Voice.say('Głos prowadzącego włączony.', { interrupt: true }); }, 900);
+    if (Voice.enabled) Voice.say('Głos prowadzącego włączony.', { interrupt: true });
     startNoSleep();
     try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {}
     document.removeEventListener('click', unlockVoice);

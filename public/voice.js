@@ -83,18 +83,7 @@ const Voice = (() => {
     // muzyka cichnie, gdy mówi prowadzący
     u.onstart = () => window.Music?.duck(true);
     u.onend = u.onerror = () => { if (!synth.speaking) window.Music?.duck(false); };
-    // jeśli synth nie zacznie mówić, przełącz na fallback
-    let started = false;
-    const prevStart = u.onstart;
-    u.onstart = () => { started = true; prevStart(); };
     synth.speak(u);
-    setTimeout(() => {
-      if (!started && !synth.speaking) {
-        synth.cancel();
-        useFallback = true;
-        sayFallback(text);
-      }
-    }, 900);
   }
 
   const ORD = ['', 'pierwsza', 'druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma', 'ósma', 'dziewiąta', 'dziesiąta'];
