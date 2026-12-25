@@ -116,9 +116,26 @@ class Room {
     return free[Math.floor(Math.random() * free.length)] || AVATARS[0];
   }
 
-  addPlayer(id, rawName) {
-    const name = String(rawName || '').trim().slice(0, 16);
+  addPlayer(id, rawName, opts = {}) {
     if (this.banned.has(id)) return { error: 'Host usunął Cię z tego pokoju.' };
+    // Tryb wyświetlacza (TV): dołącza bez imienia, zawsze jako widz.
+    if (opts.display) {
+      const existingPlayer = this.player(id);
+      if (existingPlayer) { existingPlayer.connected = true; this.changed(); return { spectator: true, display: true }; }
+      const existingSpec = this.spectators.find(s => s.id === id);
+      if (existingSpec) { existingSpec.connected = true; existingSpec.display = true; this.changed(); return { spectator: true, display: true }; }
+      let name = String(rawName || '').trim().slice(0, 16) || '📺 TV';
+      const taken = new Set([...this.players, ...this.spectators].map(p => p.name.toLowerCase()));
+      if (taken.has(name.toLowerCase())) {
+        let i = 2;
+        while (taken.has((name + ' ' + i).toLowerCase())) i++;
+        name = name + ' ' + i;
+      }
+      this.spectators.push({ id, name, connected: true, display: true });
+      this.changed();
+      return { spectator: true, display: true };
+    }
+    const name = String(rawName || '').trim().slice(0, 16);
     const existing = this.player(id);
     if (existing) {
       existing.connected = true;

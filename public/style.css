@@ -771,3 +771,14 @@ aside .spectators { margin: 0; }
   .mode-icon { grid-row: span 2; margin: 0; }
   .mode b { font-size: var(--fs-md); }
 }
+
+/* Tryb wyświetlacza (TV): większy widok, tylko informacje */
+body.display-mode .home-card, body.display-mode #create-box, body.display-mode .how { display: none !important; }
+body.display-mode .stage .beam { opacity: .6; }
+body.display-mode .board { font-size: 1.15em; }
+body.display-mode .topbar { font-size: 1.1em; }
+body.display-mode .scores-card, body.display-mode .feed-card { font-size: 1.05em; }
+body.display-mode .spectator-badge { font-size: 1.2em; padding: 10px 18px; }
+body.display-mode #toast { font-size: 1.2em; }
+body.display-mode #settings, body.display-mode .start-bar, body.display-mode #avatar-box { display: none !important; }
+body.display-mode .lobby-grid { grid-template-columns: 1fr; }

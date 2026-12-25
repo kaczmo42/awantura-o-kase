@@ -11,6 +11,15 @@ if (!pid) {
   sessionStorage.setItem('fam_pid', pid);
 }
 
+// Tryb wyświetlacza (TV): ?display=1 albo ?tv=1 — bez logowania, sam widok gry
+const urlParams = new URLSearchParams(location.search);
+const displayMode = urlParams.get('display') === '1' || urlParams.get('tv') === '1';
+if (displayMode) {
+  sessionStorage.setItem('fam_display', '1');
+  if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
+  document.body.classList.add('display-mode');
+}
+
 const COLORS = ['#ffd23f', '#5ce1e6', '#ff8fab', '#9bf6a0', '#c3a6ff'];
 let S = null;             // aktualny stan z serwera
 let P = null;             // poprzedni stan (do wykrywania zdarzeń)
@@ -31,6 +40,11 @@ if (urlRoom) {
   $('code').value = urlRoom;
   $('create-box').classList.add('hidden');
 }
+if (displayMode) {
+  const nameField = $('name')?.closest('.field');
+  if (nameField) nameField.classList.add('hidden');
+  $('home-error').textContent = 'Łączenie z pokojem jako ekran TV…';
+}
 
 function show(name) {
   if (name === currentScreen) return;
@@ -43,6 +57,7 @@ function show(name) {
 }
 
 function readName() {
+  if (displayMode) return '📺 TV';
   const n = $('name').value.trim();
   if (!n) { $('home-error').textContent = 'Podaj swoje imię.'; $('name').focus(); return null; }
   localStorage.setItem('fam_name', n);
@@ -52,7 +67,7 @@ function readName() {
 function onJoined(res) {
   if (!res || res.error) { $('home-error').textContent = res ? res.error : 'Błąd połączenia.'; return; }
   sessionStorage.setItem('fam_room', res.code);
-  history.replaceState(null, '', '?room=' + res.code);
+  history.replaceState(null, '', '?room=' + res.code + (displayMode ? '&display=1' : ''));
 }
 
 $('btn-create').onclick = () => {
@@ -63,7 +78,7 @@ $('btn-join').onclick = () => {
   const name = readName(); if (!name) return;
   const code = $('code').value.trim().toUpperCase();
   if (code.length !== 4) { $('home-error').textContent = 'Kod pokoju ma 4 litery.'; return; }
-  socket.emit('join', { code, name, pid }, onJoined);
+  socket.emit('join', { code, name, pid, display: displayMode }, onJoined);
 };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-join').click(); });
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') (urlRoom ? $('btn-join') : $('btn-create')).click(); });
@@ -96,16 +111,20 @@ Music.play('lobby');
 socket.on('connect', () => {
   const code = sessionStorage.getItem('fam_room');
   const name = localStorage.getItem('fam_name');
+  const isDisp = displayMode || sessionStorage.getItem('fam_display') === '1';
   if (code && name) {
-    socket.emit('join', { code, name, pid }, res => {
+    socket.emit('join', { code, name, pid, display: isDisp }, res => {
       if (res && res.error) { sessionStorage.removeItem('fam_room'); S = null; show('home'); }
     });
+  } else if (isDisp && urlRoom) {
+    const n = localStorage.getItem('fam_name') || '📺 TV';
+    socket.emit('join', { code: urlRoom, name: n, pid, display: true }, onJoined);
   }
 });
 
 socket.on('state', st => {
   clockOffset = st.serverNow - Date.now();
-  if (!S) { Voice.initDefault(st.hostId === pid); Music.initDefault(st.hostId === pid); updateMute(); }
+  if (!S) { Voice.initDefault(st.hostId === pid || displayMode); Music.initDefault(st.hostId === pid || displayMode); updateMute(); }
   P = S;
   S = st;
   try { events(P, S); } catch (e) { console.error(e); }
@@ -317,7 +336,8 @@ const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: '
 function render() {
   Music.play(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
   if (!S) return show('home');
-  $('spectator-badge').classList.toggle('hidden', !(isSpectator() && S.phase !== 'lobby'));
+  $('spectator-badge').classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
+  if (displayMode) $('spectator-badge').classList.add('hidden');
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
   if (S.phase === 'final') return renderFinal();

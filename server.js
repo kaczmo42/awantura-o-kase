@@ -91,15 +91,15 @@ io.on('connection', socket => {
     broadcast(room);
   });
 
-  socket.on('join', ({ code, name, pid } = {}, cb) => {
+  socket.on('join', ({ code, name, pid, display } = {}, cb) => {
     cb = ack(cb);
     const room = getRoom(code);
     if (!room) return cb({ error: 'Nie ma pokoju o takim kodzie.' });
     if (!pid) return cb({ error: 'Brak identyfikatora gracza.' });
-    const res = room.addPlayer(pid, name);
+    const res = room.addPlayer(pid, name, { display: !!display });
     if (res.error) return cb(res);
     attach(room, pid);
-    cb({ code: room.code, spectator: !!res.spectator });
+    cb({ code: room.code, spectator: !!res.spectator, display: !!res.display });
     broadcast(room);
   });
 
