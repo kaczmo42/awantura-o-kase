@@ -120,8 +120,20 @@ class Room {
     if (this.banned.has(id)) return { error: 'Host usunął Cię z tego pokoju.' };
     // Tryb wyświetlacza (TV): dołącza bez imienia, zawsze jako widz.
     if (opts.display) {
+      // TV zawsze jest widzem – jeśli wcześniej był w graczach, przenosimy go do widzów
       const existingPlayer = this.player(id);
-      if (existingPlayer) { existingPlayer.connected = true; this.changed(); return { spectator: true, display: true }; }
+      if (existingPlayer) {
+        this.players = this.players.filter(p => p.id !== id);
+        if (this.hostId === id) this.hostId = this.players[0]?.id || this.spectators[0]?.id || null;
+        if (!this.spectators.some(s => s.id === id)) {
+          this.spectators.push({ id, name: existingPlayer.name, connected: true, display: true });
+        } else {
+          const sp = this.spectators.find(s => s.id === id);
+          sp.connected = true; sp.display = true;
+        }
+        this.changed();
+        return { spectator: true, display: true };
+      }
       const existingSpec = this.spectators.find(s => s.id === id);
       if (existingSpec) { existingSpec.connected = true; existingSpec.display = true; this.changed(); return { spectator: true, display: true }; }
       let name = String(rawName || '').trim().slice(0, 16) || '📺 TV';
@@ -636,7 +648,7 @@ class Room {
     this.aw = null;
     this.roundNo = 0;
     this.players = this.players.filter(p => p.connected);
-    for (const sp of this.spectators.filter(x => x.connected)) {
+    for (const sp of this.spectators.filter(x => x.connected && !x.display)) {
       if (this.players.length >= MAX_PLAYERS) break;
       this.players.push({ id: sp.id, name: sp.name, score: 0, connected: true, avatar: this.freeAvatar() });
     }
