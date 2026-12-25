@@ -16,6 +16,16 @@ const urlParams = new URLSearchParams(location.search);
 const displayMode = urlParams.get('display') === '1' || urlParams.get('tv') === '1' || location.pathname === '/tv' || location.pathname === '/t' || location.pathname.endsWith('/tv') || location.pathname.endsWith('/t');
 if (displayMode) {
   sessionStorage.setItem('fam_display', '1');
+  if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
+  // Odblokuj lektora po pierwszym kliknięciu (wymóg przeglądarki)
+  const unlockVoice = () => {
+    try { window.speechSynthesis?.resume(); } catch (e) {}
+    if (Voice.supported && !Voice.enabled) Voice.toggle();
+    document.removeEventListener('click', unlockVoice);
+    document.removeEventListener('keydown', unlockVoice);
+  };
+  document.addEventListener('click', unlockVoice);
+  document.addEventListener('keydown', unlockVoice);
   // Utrzymaj ekran TV włączony (Wake Lock)
   (async () => {
     try {
@@ -29,7 +39,6 @@ if (displayMode) {
       }
     } catch (e) { console.warn('wakeLock', e); }
   })();
-  if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
   document.body.classList.add('display-mode');
   // Przycisk pełnego ekranu dla TV
   const fsBtn = document.createElement('button');
