@@ -147,7 +147,7 @@ function renderMacao() {
   $('m-discard').innerHTML = top ? macaoCardHtml(top, false) : '';
   if (_macaoDisplay) {
     const drawCount = (g.pending && (g.pending.draw || 0)) || 0;
-    const _mt=$('m-turn'); if(_mt) _mt.textContent = drawCount ? `Dobierz: ${drawCount}` : '';
+    const _mt=$('m-turn'); if(_mt) _mt.textContent = drawCount ? `Dobierz: ${drawCount}` : (g.turn ? `Kolej: ${nameOf(g.turn)}` : '');
     const _ms=$('m-suit'); if(_ms) _ms.textContent = '';
     const _md=$('m-dir'); if(_md) _md.textContent = '';
     $('m-hand').innerHTML = '';
