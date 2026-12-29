@@ -59,6 +59,7 @@ class MacaoGame {
     this.currentSuit = null;
     this.pending = null; // {owner,type,draw,skip,suit,demanded,king,startedBy,rank}
     this.macaoCalled = {};
+    this.finished = [];
     this.winner = null;
     this.lastAction = null;
     room.macao = this;
@@ -410,7 +411,28 @@ class MacaoGame {
     if (hand.length === 0) {
       this.macaoCalled = this.macaoCalled || {};
       if (this.macaoCalled[by]) {
-        this.winner = by;
+        // gracz kończy: usuwamy go z aktywnych, pozostali grają dalej
+        if (!this.finished) this.finished = [];
+        if (!this.finished.includes(by)) this.finished.push(by);
+        const oldIndex = this.players.indexOf(by);
+        let nextId = null;
+        if (oldIndex >= 0 && this.players.length > 1) {
+          const ni = (oldIndex + this.direction + this.players.length) % this.players.length;
+          if (this.players[ni] !== by) nextId = this.players[ni];
+        }
+        if (this.pending && this.pending.owner === by) this.pending = null;
+        this.players = this.players.filter(p => p !== by);
+        if (this.players.length <= 1) {
+          if (!this.winner) this.winner = this.finished[0] || by;
+        }
+        if (this.pending && this.pending.owner) {
+          const idx = this.players.indexOf(this.pending.owner);
+          this.turnIndex = idx >= 0 ? idx : 0;
+        } else if (nextId && this.players.includes(nextId)) {
+          this.turnIndex = this.players.indexOf(nextId);
+        } else if (this.players.length > 0) {
+          this.turnIndex = 0;
+        }
         this.changed();
         return {};
       }
@@ -483,6 +505,7 @@ class MacaoGame {
       turn: this.players[this.turnIndex],
       direction: this.direction,
       pending: this.pending,
+      finished: this.finished,
       macaoCalled: this.macaoCalled,
       pendingDraw: this.pending && this.pending.draw ? this.pending.draw : 0,
       winner: this.winner,
