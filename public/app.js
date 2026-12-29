@@ -184,16 +184,14 @@ $('name').addEventListener('keydown', e => { if (e.key === 'Enter') (urlRoom ? $
 
 // Dźwięk wł./wył.
 function updateMute() {
-  $('btn-mute').textContent = Sound.muted ? '🔇' : '🔊';
-  $('btn-voice').classList.toggle('off', !Voice.enabled);
-  $('btn-music').classList.toggle('off', !Music.enabled);
-  $('btn-music').title = Music.enabled ? 'Muzyka: włączona' : 'Muzyka: wyłączona';
-  $('btn-voice').title = Voice.enabled ? 'Głos prowadzącego: włączony' : 'Głos prowadzącego: wyłączony';
+  const bm = $('btn-mute'); if (bm) bm.textContent = Sound.muted ? '🔇' : '🔊';
+  const bv = $('btn-voice'); if (bv) { bv.classList.toggle('off', !Voice.enabled); bv.title = Voice.enabled ? 'Głos prowadzącego: włączony' : 'Głos prowadzącego: wyłączony'; }
+  const bmu = $('btn-music'); if (bmu) { bmu.classList.toggle('off', !Music.enabled); bmu.title = Music.enabled ? 'Muzyka: włączona' : 'Muzyka: wyłączona'; }
 }
-$('btn-mute').onclick = () => { Sound.toggle(); updateMute(); };
-$('btn-voice').onclick = () => { Voice.toggle(); updateMute(); toast(Voice.enabled ? 'Głos prowadzącego włączony' : 'Głos prowadzącego wyłączony', true); };
-if (!Voice.supported) $('btn-voice').classList.add('hidden');
-$('btn-music').onclick = () => { Music.toggle(); updateMute(); toast(Music.enabled ? 'Muzyka włączona' : 'Muzyka wyłączona', true); };
+const btnMuteEl = $('btn-mute'); if (btnMuteEl) btnMuteEl.onclick = () => { Sound.toggle(); updateMute(); };
+const btnVoiceEl = $('btn-voice'); if (btnVoiceEl) btnVoiceEl.onclick = () => { Voice.toggle(); updateMute(); toast(Voice.enabled ? 'Głos prowadzącego włączony' : 'Głos prowadzącego wyłączony', true); };
+if (!Voice.supported) { const bv2 = $('btn-voice'); if (bv2) bv2.classList.add('hidden'); }
+const btnMusicEl = $('btn-music'); if (btnMusicEl) btnMusicEl.onclick = () => { Music.toggle(); updateMute(); toast(Music.enabled ? 'Muzyka włączona' : 'Muzyka wyłączona', true); };
 
 socket.on('kicked', () => {
   sessionStorage.removeItem('fam_room');

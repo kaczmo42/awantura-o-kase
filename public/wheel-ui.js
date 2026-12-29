@@ -157,7 +157,7 @@ function wheelSend(action, value) {
   });
 }
 
-$('w-keys').addEventListener('click', e => {
+const wKeysEl = $('w-keys'); if (wKeysEl) wKeysEl.addEventListener('click', e => {
   const b = e.target.closest('.key');
   if (!b || b.disabled) return;
   const w = W();
