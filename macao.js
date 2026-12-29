@@ -339,6 +339,7 @@ class MacaoGame {
           const dem = normDemand(demanded);
           if (dem) {
             this.pending = { owner: nextPlayer, type: 'jackDemand', demanded: dem, startedBy: by };
+            this.currentSuit = card.suit;
           } else {
             this.pending = null;
             this.currentSuit = card.suit;
@@ -365,6 +366,7 @@ class MacaoGame {
         const dem = normDemand(demanded);
         if (dem) {
           this.pending = { owner: nextPlayer, type: 'jackDemand', demanded: dem, startedBy: by };
+          this.currentSuit = card.suit;
         } else {
           this.pending = null;
           this.currentSuit = card.suit;

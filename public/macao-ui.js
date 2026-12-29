@@ -54,10 +54,12 @@ function macaoFly(fromRect, toRect, card, delay) {
   document.body.appendChild(el);
   const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
   const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+  const arc = Math.max(60, Math.min(160, Math.hypot(dx, dy) * 0.25));
   const anim = el.animate([
-    { transform: 'translate(0,0) rotateY(0deg)', opacity: 1 },
-    { transform: 'translate(' + dx + 'px,' + dy + 'px) rotateY(180deg) scale(0.9)', opacity: 1 }
-  ], { duration: 500, delay: delay || 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+    { transform: 'translate(' + (dx * 0.5) + 'px,' + (dy * 0.5 - arc) + 'px) scale(0.96)', opacity: 1 },
+    { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0.9)', opacity: 1 }
+  ], { duration: 900, delay: delay || 0, easing: 'cubic-bezier(.15,.85,.25,1)', fill: 'forwards' });
   anim.onfinish = function () { el.style.transition = 'opacity .2s'; el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 220); };
 }
 
@@ -154,6 +156,12 @@ function renderMacao() {
     const _mt=$('m-turn'); if(_mt) _mt.textContent = drawCount ? `Dobierz: ${drawCount}` : (g.turn ? `Kolej: ${nameOf(g.turn)}` : '');
     const _ms=$('m-suit'); if(_ms) _ms.textContent = '';
     const _md=$('m-dir'); if(_md) _md.textContent = '';
+    const _mi=$('m-info'); if(_mi){
+      if (g.pending && g.pending.type === 'jackDemand' && g.pending.demanded) _mi.textContent = `Jopek żąda karty: ${g.pending.demanded}`;
+      else if (g.pending && g.pending.type === 'suitDemand' && g.pending.suit) _mi.textContent = `As żąda koloru: ${g.pending.suit}`;
+      else if (g.pending && g.pending.type === 'skip4' && g.pending.owner) _mi.textContent = `4 — przerwa: ${nameOf(g.pending.owner)} traci ${g.pending.skip || 1} tur`;
+      else _mi.textContent = '';
+    }
     $('m-hand').innerHTML = '';
     $('m-scores').innerHTML = '';
     ['m-play','m-draw','m-macao','m-report'].forEach(id => { const el = $(id); if (el) el.classList.add('hidden'); });
@@ -231,8 +239,8 @@ function renderMacao() {
     const idxs = [...macaoSelected];
     if (!idxs.length) { toast('Wybierz karty.'); return; }
     const selectedCards = idxs.map(i => hand[i]);
-    // Jack demand: walet żąda figury od 5 do 10 albo nie żąda nic
-    if (selectedCards.length === 1 && selectedCards[0].rank === 'J') {
+    // Jack demand: walet żąda figury od 5 do 10 albo nie żąda nic (także przy kilku waletach)
+    if (selectedCards.length >= 1 && selectedCards.every(c => c.rank === 'J')) {
       macaoPendingJack = idxs;
       const jp = $('m-jackpicker');
       if (jp) jp.classList.remove('hidden');
