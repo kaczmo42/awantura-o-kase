@@ -3,6 +3,8 @@ const { matchAnswer, normalize } = require('./matcher');
 const { WheelGame } = require('./wheel');
 const { AuctionGame } = require('./awantura');
 const { MacaoGame } = require('./macao');
+const { PartyCrashersGame } = require('./partycrashers');
+const { PictionaryGame } = require('./pictionary');
 const fs = require('fs');
 const zlib = require('zlib');
 const path = require('path');
@@ -18,7 +20,7 @@ try {
 const PACKS = JSON.parse(packsRaw);
 
 const MIN_PLAYERS = 2;
-const MAX_PLAYERS = 8;
+const MAX_PLAYERS = 10;
 const MAX_STRIKES = 3;
 const FINAL_QUESTIONS = 5;
 const FINAL_TARGET = 200;        // jak w TV: dwie osoby razem
@@ -65,6 +67,8 @@ class Room {
       wheelRounds: 4, wheelFinal: true,
       rounds: 5, answerSeconds: 20, stakes: 'rising', // none | double | rising
       packs: [this.packs[0].id], final: true, finalSeconds: 25,
+      macaoHighlight: true,
+      kalamburyDuel: false,
     };
     this.final = null;
     this.phase = 'lobby'; // lobby | playing | gameover
@@ -157,7 +161,24 @@ class Room {
       return {};
     }
     const spec = this.spectators.find(s => s.id === id);
-    if (spec) { spec.connected = true; this.changed(); return { spectator: true }; }
+    if (spec) {
+      spec.connected = true;
+      // Jeśli dołącza jako zwykły gracz (nie TV), zdejmij flagę wyświetlacza.
+      if (!opts.display && spec.display) spec.display = false;
+      // W poczekalni recovered widz staje się graczem od razu.
+      if (this.phase === 'lobby' && !opts.display && !spec.display && this.players.length < MAX_PLAYERS) {
+        const nameTaken = this.players.some(p => p.name.toLowerCase() === spec.name.toLowerCase());
+        if (!nameTaken) {
+          this.spectators = this.spectators.filter(s => s.id !== id);
+          this.players.push({ id: spec.id, name: spec.name, score: 0, connected: true, avatar: spec.avatar || this.freeAvatar() });
+          if (!this.hostId) this.hostId = id;
+          this.changed();
+          return {};
+        }
+      }
+      this.changed();
+      return { spectator: true, display: !!spec.display };
+    }
     if (!name) return { error: 'Podaj imię.' };
     const nameTaken = [...this.players, ...this.spectators].some(p => p.name.toLowerCase() === name.toLowerCase());
     if (nameTaken) return { error: 'To imię jest już zajęte w tym pokoju.' };
@@ -195,6 +216,16 @@ class Room {
     if (!this.isHost(by) || by === target) return;
     if (!this.player(target) && !this.spectators.some(s => s.id === target)) return;
     this.banned.add(target);
+    this.removeFromRoom(target);
+  }
+
+  // Wyjście gracza z pokoju (własne) – działa w każdej fazie gry
+  leaveRoom(id) {
+    if (!this.player(id) && !this.spectators.some(s => s.id === id)) return;
+    this.removeFromRoom(id);
+  }
+
+  removeFromRoom(target) {
     this.spectators = this.spectators.filter(s => s.id !== target);
     this.players = this.players.filter(p => p.id !== target);
     const r = this.round;
@@ -206,12 +237,15 @@ class Room {
     if (this.phase === 'wheel') this.wheel?.playerGone(target);
     if (this.phase === 'awantura') this.aw?.playerGone(target);
     if (this.phase === 'macao') this.macao?.playerGone(target);
+    if (this.phase === 'kalambury') this.kalambury?.playerGone(target);
+    if (this.phase === 'partycrashers') this.partycrashers?.playerGone(target);
     if (this.phase !== 'lobby' && this.players.length < MIN_PLAYERS) {
       // za mało graczy – wracamy do poczekalni
       this.clearTimer();
-      this.phase = 'lobby'; this.round = null; this.final = null; this.wheel = null; this.aw = null; this.macao = null; this.roundNo = 0;
+      this.phase = 'lobby'; this.round = null; this.final = null; this.wheel = null; this.aw = null; this.macao = null; this.kalambury = null; this.partycrashers = null; this.roundNo = 0;
       this.players.forEach(p => { p.score = 0; });
     }
+    if (this.hostId === target) this.hostId = this.players[0]?.id || this.spectators[0]?.id || null;
     this.changed();
   }
 
@@ -241,7 +275,8 @@ class Room {
     if (!connected && this.phase === 'final') this.finalPlayerGone(id);
     if (!connected && this.phase === 'wheel') this.wheel?.playerGone(id);
     if (!connected && this.phase === 'awantura') this.aw?.playerGone(id);
-    if (!connected && this.phase === 'macao') this.macao?.playerGone(id);
+    // Macao: przy rozłączeniu zachowaj karty gracza (może wrócić); usuwamy tylko przy kick
+    if (!connected && this.phase === 'macao') { /* nie usuwaj — karty zachowane */ }
     this.changed();
   }
 
@@ -254,11 +289,13 @@ class Room {
     this.settings.rounds = clamp(s.rounds, 1, 15, this.settings.rounds);
     this.settings.answerSeconds = clamp(s.answerSeconds, 5, 90, this.settings.answerSeconds);
     if (['none', 'double', 'rising'].includes(s.stakes)) this.settings.stakes = s.stakes;
-    if (['familiada', 'wheel', 'awantura', 'macao'].includes(s.mode)) this.settings.mode = s.mode;
+    if (['familiada', 'wheel', 'awantura', 'macao', 'kalambury', 'partycrashers'].includes(s.mode)) this.settings.mode = s.mode;
     this.settings.awRounds = clamp(s.awRounds, 2, 12, this.settings.awRounds);
     if (typeof s.awFinal === 'boolean') this.settings.awFinal = s.awFinal;
     this.settings.wheelRounds = clamp(s.wheelRounds, 1, 8, this.settings.wheelRounds);
     if (typeof s.wheelFinal === 'boolean') this.settings.wheelFinal = s.wheelFinal;
+    if (typeof s.macaoHighlight === 'boolean') this.settings.macaoHighlight = s.macaoHighlight;
+    if (typeof s.kalamburyDuel === 'boolean') this.settings.kalamburyDuel = s.kalamburyDuel;
     if (typeof s.final === 'boolean') this.settings.final = s.final;
     this.settings.finalSeconds = clamp(s.finalSeconds, 10, 90, this.settings.finalSeconds);
     if (Array.isArray(s.packs)) {
@@ -280,6 +317,7 @@ class Room {
     this.wheel = null;
     this.aw = null;
     this.macao = null;
+    this.kalambury = null;
     if (this.settings.mode === 'awantura') {
       this.phase = 'awantura';
       new AuctionGame(this, this.awOptions);
@@ -293,6 +331,16 @@ class Room {
     if (this.settings.mode === 'macao') {
       this.phase = 'macao';
       new MacaoGame(this);
+      return {};
+    }
+    if (this.settings.mode === 'kalambury') {
+      this.phase = 'kalambury';
+      new PictionaryGame(this);
+      return {};
+    }
+    if (this.settings.mode === 'partycrashers') {
+      this.phase = 'partycrashers';
+      new PartyCrashersGame(this);
       return {};
     }
     this.phase = 'playing';
@@ -656,6 +704,8 @@ class Room {
     this.wheel = null;
     this.aw = null;
     this.macao = null;
+    this.kalambury = null;
+    this.partycrashers = null;
     this.roundNo = 0;
     this.players = this.players.filter(p => p.connected);
     for (const sp of this.spectators.filter(x => x.connected && !x.display)) {
@@ -710,11 +760,13 @@ class Room {
       limits: { finalTarget: FINAL_TARGET, finalQuestions: FINAL_QUESTIONS, revealMs: this.timing.revealMs, min: MIN_PLAYERS, max: MAX_PLAYERS, strikes: MAX_STRIKES, buzzMs: this.timing.buzzMs, introMs: this.timing.introMs },
       players: this.players.map(({ id, name, score, connected, avatar }) => ({
         id, name, connected, avatar,
-        score: this.wheel ? (this.wheel.total[id] || 0) : this.aw ? (this.aw.balance[id] ?? 0) : score,
+                  score: this.wheel ? (this.wheel.total[id] || 0) : this.aw ? (this.aw.balance[id] ?? 0) : this.partycrashers ? (this.partycrashers.total[id] || 0) : score,
       })),
       wheel: this.wheel ? this.wheel.state() : null,
       aw: this.aw ? this.aw.state() : null,
       macao: this.macao ? this.macao.state(viewer) : null,
+      kalambury: this.kalambury ? this.kalambury.state(viewer) : null,
+      partycrashers: this.partycrashers ? this.partycrashers.state(viewer) : null,
       spectators: this.spectators.map(({ id, name, connected }) => ({ id, name, connected })),
       avatars: AVATARS,
       multipliers: Array.from({ length: this.settings.rounds }, (_, i) => this.multiplierFor(i + 1)),

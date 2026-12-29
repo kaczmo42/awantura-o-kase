@@ -8,17 +8,22 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Identyfikator gracza – osobny dla każdej karty, przetrwa odświeżenie strony
-let pid = sessionStorage.getItem('fam_pid');
+let pid = localStorage.getItem('fam_pid') || sessionStorage.getItem('fam_pid');
 if (!pid) {
   pid = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
-  sessionStorage.setItem('fam_pid', pid);
 }
+localStorage.setItem('fam_pid', pid);
+sessionStorage.setItem('fam_pid', pid);
 
 // Tryb wyświetlacza (TV): ?display=1 albo ?tv=1 — bez logowania, sam widok gry
 const urlParams = new URLSearchParams(location.search);
 const displayMode = urlParams.get('display') === '1' || urlParams.get('tv') === '1' || location.pathname === '/tv' || location.pathname === '/t' || location.pathname.endsWith('/tv') || location.pathname.endsWith('/t');
 if (displayMode) {
   sessionStorage.setItem('fam_display', '1');
+} else {
+  sessionStorage.removeItem('fam_display');
+}
+if (displayMode) {
   if (!localStorage.getItem('fam_name')) localStorage.setItem('fam_name', '📺 TV');
   // Odblokuj lektora po pierwszym kliknięciu (wymóg przeglądarki)
   const unlockVoice = () => {
@@ -121,6 +126,7 @@ let lastHistory = 0;
 let qrFor = '';
 let qrFloatFor = '';
 let currentScreen = 'home';
+const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game', awantura: 'game', kalambury: 'game', macao: 'game', partycrashers: 'game' };
 let lastTickSecond = null;
 let answersKey = '';
 let lastSpokenKey = '';
@@ -140,6 +146,8 @@ if (displayMode) {
 }
 
 function show(name) {
+  if (name !== 'partycrashers' && name !== 'over') document.body.classList.remove('pc-theme');
+  if (name !== 'over' && $('screen-over')) $('screen-over').classList.remove('pc-final');
   if (name === currentScreen) return;
   currentScreen = name;
   document.querySelectorAll('.screen').forEach(s => {
@@ -159,6 +167,7 @@ function readName() {
 
 function onJoined(res) {
   if (!res || res.error) { $('home-error').textContent = res ? res.error : 'Błąd połączenia.'; return; }
+  localStorage.setItem('fam_room', res.code);
   sessionStorage.setItem('fam_room', res.code);
   history.replaceState(null, '', '?room=' + res.code + (displayMode ? '&display=1' : ''));
 }
@@ -185,15 +194,17 @@ $('name').addEventListener('keydown', e => { if (e.key === 'Enter') (urlRoom ? $
 // Dźwięk wł./wył.
 function updateMute() {
   const bm = $('btn-mute'); if (bm) bm.textContent = Sound.muted ? '🔇' : '🔊';
-  const bv = $('btn-voice'); if (bv) { bv.classList.toggle('off', !Voice.enabled); bv.title = Voice.enabled ? 'Głos prowadzącego: włączony' : 'Głos prowadzącego: wyłączony'; }
-  const bmu = $('btn-music'); if (bmu) { bmu.classList.toggle('off', !Music.enabled); bmu.title = Music.enabled ? 'Muzyka: włączona' : 'Muzyka: wyłączona'; }
+  const bv = $('btn-voice'); if (bv) bv.classList.toggle('off', !Voice.enabled);
+  const bmus = $('btn-music'); if (bmus) { bmus.classList.toggle('off', !Music.enabled); bmus.title = Music.enabled ? 'Muzyka: włączona' : 'Muzyka: wyłączona'; }
+  if (bv) bv.title = Voice.enabled ? 'Głos prowadzącego: włączony' : 'Głos prowadzącego wyłączony';
 }
-const btnMuteEl = $('btn-mute'); if (btnMuteEl) btnMuteEl.onclick = () => { Sound.toggle(); updateMute(); };
-const btnVoiceEl = $('btn-voice'); if (btnVoiceEl) btnVoiceEl.onclick = () => { Voice.toggle(); updateMute(); toast(Voice.enabled ? 'Głos prowadzącego włączony' : 'Głos prowadzącego wyłączony', true); };
-if (!Voice.supported) { const bv2 = $('btn-voice'); if (bv2) bv2.classList.add('hidden'); }
-const btnMusicEl = $('btn-music'); if (btnMusicEl) btnMusicEl.onclick = () => { Music.toggle(); updateMute(); toast(Music.enabled ? 'Muzyka włączona' : 'Muzyka wyłączona', true); };
+if ($('btn-mute')) $('btn-mute').onclick = () => { Sound.toggle(); updateMute(); };
+if ($('btn-voice')) $('btn-voice').onclick = () => { Voice.toggle(); updateMute(); toast(Voice.enabled ? 'Głos prowadzącego włączony' : 'Głos prowadzącego wyłączony', true); };
+if ($('btn-voice') && !Voice.supported) $('btn-voice').classList.add('hidden');
+if ($('btn-music')) $('btn-music').onclick = () => { Music.toggle(); updateMute(); toast(Music.enabled ? 'Muzyka włączona' : 'Muzyka wyłączona', true); };
 
 socket.on('kicked', () => {
+  localStorage.removeItem('fam_room');
   sessionStorage.removeItem('fam_room');
   S = null; P = null;
   show('home');
@@ -205,12 +216,12 @@ updateMute();
 Music.playPhase('lobby');
 
 function tryAutoJoin() {
-  const code = sessionStorage.getItem('fam_room');
+  const code = localStorage.getItem('fam_room') || sessionStorage.getItem('fam_room');
   const name = localStorage.getItem('fam_name');
-  const isDisp = displayMode || sessionStorage.getItem('fam_display') === '1';
+  const isDisp = displayMode;
   if (code && name) {
     socket.emit('join', { code, name, pid, display: isDisp }, res => {
-      if (res && res.error) { sessionStorage.removeItem('fam_room'); S = null; show('home'); }
+      if (res && res.error) { localStorage.removeItem('fam_room'); sessionStorage.removeItem('fam_room'); S = null; show('home'); }
     });
   } else if (isDisp && urlRoom) {
     const n = localStorage.getItem('fam_name') || '📺 TV';
@@ -305,18 +316,21 @@ function sendSettings(extra = {}) {
     wheelFinal: $('set-wheel-final').checked,
     awRounds: +$('set-aw-rounds').value,
     awFinal: $('set-aw-final').checked,
+    macaoHighlight: $('set-macao-highlight').checked,
+    kalamburyDuel: $('set-kalambury-duel').checked,
     mode: S?.settings.mode,
     packs: S?.settings.packs,
     ...extra,
   });
 }
-const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time', 'set-wheel-rounds', 'set-wheel-final', 'set-aw-rounds', 'set-aw-final'];
+const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time', 'set-wheel-rounds', 'set-wheel-final', 'set-aw-rounds', 'set-aw-final', 'set-macao-highlight'];
 $('modes').addEventListener('click', e => {
   const b = e.target.closest('[data-mode]');
   if (!b || S?.hostId !== pid) return;
   sendSettings({ mode: b.dataset.mode });
 });
 SETTING_IDS.forEach(id => $(id).addEventListener('change', () => sendSettings()));
+$('set-kalambury-duel')?.addEventListener('change', () => sendSettings());
 $('packs').addEventListener('click', e => {
   const btn = e.target.closest('[data-pack]');
   if (!btn || S?.hostId !== pid) return;
@@ -333,10 +347,21 @@ $('btn-copy').onclick = async () => {
 };
 $('btn-leave').onclick = () => {
   socket.emit('leave');
+  localStorage.removeItem('fam_room');
   sessionStorage.removeItem('fam_room');
   location.href = location.pathname;
 };
-$('btn-endgame').onclick = () => {
+document.addEventListener('click', e => {
+  const b = e.target.closest('.leave-btn');
+  if (!b) return;
+  if (S && S.phase !== 'lobby' && !confirm('Wyjść z pokoju?')) return;
+  socket.emit('leave');
+  localStorage.removeItem('fam_room');
+  sessionStorage.removeItem('fam_room');
+  location.href = location.pathname;
+});
+const btnEndgame = $('btn-endgame');
+if (btnEndgame) btnEndgame.onclick = () => {
   if (confirm('Zakończyć grę i wrócić do poczekalni?')) socket.emit('lobby');
 };
 
@@ -412,6 +437,8 @@ function events(prev, cur) {
   if (cur.phase === 'wheel') return wheelEvents(prev?.phase === 'wheel' ? prev : null, cur);
   if (cur.phase === 'awantura') return awEvents(prev?.phase === 'awantura' ? prev : null, cur);
   if (cur.phase === 'macao') return macaoEvents(prev?.phase === 'macao' ? prev : null, cur);
+  if (cur.phase === 'kalambury') return kalamburyEvents(prev?.phase === 'kalambury' ? prev : null, cur);
+  if (cur.phase === 'partycrashers') return partyCrashersEvents(prev?.phase === 'partycrashers' ? prev : null, cur);
   const r = cur.round;
   const pr = prev?.round;
   if (cur.phase !== 'playing' || !r) return;
@@ -525,25 +552,27 @@ function speakDisplay(st) {
 }
 
 // ---------- render ----------
-const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game', awantura: 'game' };
 function render() {
   Music.playPhase(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
-  if (!S) { $('qr-float').classList.add('hidden'); $('btn-endgame').classList.add('hidden'); return show('home'); }
-  $('btn-endgame').classList.toggle('hidden', !(S.hostId === pid && S.phase !== 'lobby' && S.phase !== 'gameover'));
-  $('spectator-badge').classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
+  if (!S) { $('qr-float')?.classList.add('hidden'); if ($('btn-endgame')) $('btn-endgame').classList.add('hidden'); return show('home'); }
+  if ($('btn-endgame')) $('btn-endgame').classList.toggle('hidden', !(S.hostId === pid && S.phase !== 'lobby' && S.phase !== 'gameover'));
+  const sb = $('spectator-badge'); if (sb) sb.classList.toggle('hidden', displayMode || !(isSpectator() && S.phase !== 'lobby'));
+  const qf = $('qr-float');
   if (displayMode) {
-    if (qrFloatFor !== S.code) { $('qr-float-img').src = '/qr/' + S.code; qrFloatFor = S.code; }
-    $('qr-float').classList.remove('hidden');
+    const qfi = $('qr-float-img'); if (qfi && qrFloatFor !== S.code) { qfi.src = '/qr/' + S.code; qrFloatFor = S.code; }
+    if (qf) qf.classList.remove('hidden');
   } else {
-    $('qr-float').classList.add('hidden');
+    if (qf) qf.classList.add('hidden');
   }
-  if (displayMode) $('spectator-badge').classList.add('hidden');
+  if (displayMode && sb) sb.classList.add('hidden');
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
   if (S.phase === 'final') return renderFinal();
   if (S.phase === 'wheel') return renderWheel();
   if (S.phase === 'awantura') return renderAw();
   if (S.phase === 'macao') return renderMacao();
+  if (S.phase === 'kalambury') return renderKalambury();
+  if (S.phase === 'partycrashers') return renderPartyCrashers();
   return renderOver();
 }
 
@@ -554,7 +583,7 @@ function renderLobby() {
   const isHost = S.hostId === pid;
   $('lobby-code').textContent = S.code;
   $('lobby-code2').textContent = S.code;
-  $('invite').value = `${location.origin}${location.pathname}?room=${S.code}`;
+  $('invite').value = `${location.origin}/?room=${S.code}`;
   if (qrFor !== S.code) { $('qr').src = '/qr/' + S.code; qrFor = S.code; }
   $('pcount').textContent = `${S.players.length}/${S.limits.max}`;
   const before = new Set([...$('lobby-players').querySelectorAll('li')].map(li => li.dataset.id));
@@ -585,10 +614,14 @@ function renderLobby() {
   $('familiada-settings').classList.toggle('hidden', mode !== 'familiada');
   $('wheel-settings').classList.toggle('hidden', mode !== 'wheel');
   $('aw-settings').classList.toggle('hidden', mode !== 'awantura');
+  $('macao-settings').classList.toggle('hidden', mode !== 'macao');
+  $('kalambury-settings').classList.toggle('hidden', mode !== 'kalambury');
   $('set-aw-rounds').value = S.settings.awRounds;
   $('set-aw-final').checked = S.settings.awFinal;
   $('set-wheel-rounds').value = S.settings.wheelRounds;
   $('set-wheel-final').checked = S.settings.wheelFinal;
+  $('set-macao-highlight').checked = S.settings.macaoHighlight !== false;
+  if ($('set-kalambury-duel')) $('set-kalambury-duel').checked = !!S.settings.kalamburyDuel;
   $('mult-preview').innerHTML = S.multipliers.map((m, i) =>
     `<span class="${m > 1 ? 'hot' : ''}" title="Runda ${i + 1}">×${m}</span>`).join('');
   $('set-final').checked = S.settings.final;
@@ -858,15 +891,55 @@ function renderOver() {
       ${S.final.won ? '<span class="won">WYGRANA!</span>' : ''}`;
   } else fr.classList.add('hidden');
   const sorted = [...S.players].sort((a, b) => b.score - a.score);
+  // Party Crashers: koronacja zwycięzcy po 4 rundach
+  const cor = $('pc-coronation');
+  const pcs = S.partycrashers;
+  if (cor) cor.classList.toggle('hidden', !pcs);
+  $('screen-over').classList.toggle('pc-final', !!pcs);
+  document.body.classList.toggle('pc-theme', !!pcs);
+  $('podium').classList.toggle('hidden', !!pcs);
+  if (pcs) {
+    const w = sorted[0];
+    const others = sorted.slice(1);
+    const HATS = ['🎩', '🧢', '👒', '🎓', '🪖'];
+    const pieces = Array.from({ length: 60 }, (_, i) => {
+      const left = (i * 37) % 100, delay = ((i * 13) % 28) / 10, dur = 2.6 + ((i * 7) % 15) / 10;
+      const col = ['#ffd23f', '#fff', '#ff7ae0', '#7ce8ff', '#b6ff6e', '#ff9d5c'][i % 6];
+      const wd = 7 + (i % 3) * 3, hg = 10 + (i % 4) * 4;
+      return `<i style="left:${left}%;width:${wd}px;height:${hg}px;animation-delay:${delay}s;animation-duration:${dur}s;background:${col}"></i>`;
+    }).join('');
+    const crew = (list, start) => list.map((p, i) => `<div class="pc-cor-other" style="animation-delay:${0.9 + (start + i) * 0.14}s">
+        <span class="pc-cor-hat" aria-hidden="true">${HATS[(start + i) % HATS.length]}</span>
+        ${avatar(p.id)}
+        <span class="pc-cor-oname">${esc(p.name)}</span>
+      </div>`).join('');
+    const left = others.filter((_, i) => i % 2 === 0);
+    const right = others.filter((_, i) => i % 2 === 1);
+    cor.innerHTML = `<div class="pc-cor-rays" aria-hidden="true"></div>
+      <div class="pc-cor-static" aria-hidden="true"></div>
+      <div class="pc-confetti" aria-hidden="true">${pieces}</div>
+      <div class="pc-cor-stage">
+        <div class="pc-cor-crew pc-cor-left">${crew(left, 0)}</div>
+        <div class="pc-cor-throne">
+          <span class="pc-cor-crown" aria-hidden="true">👑</span>
+          <div class="pc-cor-ava">${avatar(w.id)}</div>
+          <div class="pc-cor-seat" aria-hidden="true"></div>
+        </div>
+        <div class="pc-cor-crew pc-cor-right">${crew(right, 1)}</div>
+      </div>
+      <div class="pc-cor-name">${esc(w.name)}</div>
+      <div class="pc-cor-pts">${w.score} pkt</div>
+      <div class="pc-cor-sub">Wygrywa Party Crashers po 4 rundach!</div>`;
+  } else if (cor) cor.innerHTML = '';
   // podium: 2. – 1. – 3.; najpierw rośnie trzecie miejsce, na końcu zwycięzca
   const order = [[1, 'p2', 600], [0, 'p1', 1300], [2, 'p3', 0]];
-  $('podium').innerHTML = order.filter(([i]) => sorted[i]).map(([i, cls, delay]) => {
+  $('podium').innerHTML = pcs ? '' : order.filter(([i]) => sorted[i]).map(([i, cls, delay]) => {
     const p = sorted[i];
     return `<div class="step ${cls}">
       <div class="who" style="animation-delay:${delay + 700}ms">${avatar(p.id)}<span class="name">${esc(p.name)}</span><span class="pts2">${p.score} pkt</span></div>
       <div class="block" style="animation-delay:${delay}ms">${i + 1}</div></div>`;
   }).join('');
-  const rest = sorted.slice(3);
+  const rest = pcs ? [] : sorted.slice(3);
   $('final').innerHTML = rest.map((p, i) => `
     <li style="animation-delay:${2200 + i * 150}ms">
       <span class="medal">${i + 4}.</span>${avatar(p.id)}<span class="grow">${esc(p.name)}</span><b>${p.score} pkt</b></li>`).join('');
@@ -1049,6 +1122,14 @@ function renderFinal() {
     const c = S.aw.final || S.aw.round;
     bar = $('a-timer');
     r = c ? { deadline: c.deadline, stage: 'final', turn: c.winnerId || c.playerId, total: c.window || 1 } : null;
+  } else if (S?.phase === 'kalambury' && S.kalambury) {
+    const c = S.kalambury.round;
+    bar = $('k-timer');
+    r = c ? { deadline: c.deadline, stage: 'drawing', turn: c.drawerId, total: c.window || 60000 } : null;
+  } else if (S?.phase === 'partycrashers' && S.partycrashers) {
+    const c = S.partycrashers.round;
+    bar = $('pc-timer');
+    r = c ? { deadline: c.deadline, stage: 'final', turn: '', total: c.window || 30000 } : null;
   } else if (S?.phase === 'wheel' && S.wheel) {
     const c = S.wheel.final || S.wheel.round;
     bar = $('w-timer');

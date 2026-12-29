@@ -1,0 +1,14 @@
+[
+  { "topic": "Zwierzęta", "word": "KOT" },
+  { "topic": "Zwierzęta", "word": "PIES" },
+  { "topic": "Jedzenie", "word": "PIZZA" },
+  { "topic": "Jedzenie", "word": "LODY" },
+  { "topic": "Sport", "word": "PIŁKA" },
+  { "topic": "Sport", "word": "BASEN" },
+  { "topic": "Dom", "word": "KANAPA" },
+  { "topic": "Dom", "word": "LODÓWKA" },
+  { "topic": "Muzyka", "word": "GITARA" },
+  { "topic": "Muzyka", "word": "BĘBEN" },
+  { "topic": "Podróże", "word": "SAMOLOT" },
+  { "topic": "Podróże", "word": "PLAŻA" }
+]

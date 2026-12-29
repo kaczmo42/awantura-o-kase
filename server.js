@@ -5,6 +5,7 @@ const express = require('express');
 const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 const { Room } = require('./game');
+const { MsEdgeTTS, OUTPUT_FORMAT, ProsodyOptions } = require('msedge-tts');
 
 const PORT = process.env.PORT || 3000;
 const LOBBY_LEAVE_MS = 30 * 1000;       // gracz rozłączony w lobby znika po 30 s
@@ -16,24 +17,46 @@ const io = new Server(server);
 const rooms = new Map();
 
 app.set('trust proxy', true); // za proxy hostingu (Render) link w QR będzie https://
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { etag: false, lastModified: false, setHeaders: (res) => { res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate'); res.set('Pragma', 'no-cache'); res.set('Expires', '0'); } }));
 app.get('/health', (req, res) => res.send('ok'));
-// Widok TV (ekran informacyjny): strona główna w trybie wyświetlacza
-app.get('/tv', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
-app.get('/t', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+// Krótkie adresy: /g (gracz na telefonie), /tv (ekran TV). Z kodem w ścieżce: /g/KOD, /tv/KOD
+const sendIndex = (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html'));
+app.get(['/tv', '/t'], sendIndex);
+app.get(['/g', '/p', '/m'], sendIndex);
+app.get(['/g/:code', '/p/:code', '/m/:code'], (req, res) => {
+  const code = String(req.params.code).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  res.redirect(code ? `/?room=${code}` : '/');
+});
+app.get(['/tv/:code', '/t/:code'], (req, res) => {
+  const code = String(req.params.code).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  res.redirect(code ? `/tv?room=${code}` : '/tv');
+});
 // TTS fallback (dla przeglądarek bez speechSynthesis, np. niektóre TV)
 app.get('/tts', async (req, res) => {
   const text = String(req.query.text || '').slice(0, 200);
   if (!text) return res.sendStatus(400);
-  const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=pl&client=tw-ob&q=' + encodeURIComponent(text);
+  // Naturalny kobiecy głos (Edge TTS, pl-PL-ZofiaNeural) z ciepłą intonacją.
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-    if (!r.ok) return res.sendStatus(502);
-    res.set('Content-Type', r.headers.get('content-type') || 'audio/mpeg');
+    const tts = new MsEdgeTTS();
+    await tts.setMetadata('pl-PL-ZofiaNeural', OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+    const prosody = new ProsodyOptions();
+    prosody.rate = 0.95;    // nieco wolniej – cieplej
+    prosody.pitch = '+1st'; // nieco wyżej – naturalnie dla głosu kobiecego
+    const { audioStream } = tts.toStream(text, prosody);
+    const chunks = [];
+    await new Promise((resolve, reject) => {
+      audioStream.on('data', d => chunks.push(d));
+      audioStream.on('close', resolve);
+      audioStream.on('error', reject);
+    });
+    const buf = Buffer.concat(chunks);
+    if (!buf.length) throw new Error('empty');
+    res.set('Content-Type', 'audio/mpeg');
     res.set('Cache-Control', 'public, max-age=86400');
-    const buf = Buffer.from(await r.arrayBuffer());
     res.send(buf);
+    return;
   } catch (e) {
+    console.warn('edge tts fail', e && e.message);
     res.sendStatus(502);
   }
 });
@@ -115,6 +138,11 @@ io.on('connection', socket => {
     const room = getRoom(code);
     if (!room) return cb({ error: 'Nie ma pokoju o takim kodzie.' });
     if (!pid) return cb({ error: 'Brak identyfikatora gracza.' });
+    // Powrót po rozłączeniu: jeśli gracz o tym nicku już jest w pokoju, użyj jego id (zachowaj karty)
+    if (!display && name) {
+      const existing = room.players.find(p => p.name.toLowerCase() === String(name).trim().toLowerCase());
+      if (existing) pid = existing.id;
+    }
     const res = room.addPlayer(pid, name, { display: !!display });
     if (res.error) return cb(res);
     attach(room, pid);
@@ -183,6 +211,56 @@ io.on('connection', socket => {
       default: return { error: 'Nieznana akcja.' };
     }
   }));
+  // Party Crashers
+  socket.on('partycrashers', withRoom((room, pid, p = {}) => {
+    const g = room.partycrashers;
+    if (!g || room.phase !== 'partycrashers') return { error: 'Gra nie trwa.' };
+    switch (p.action) {
+      case 'hint': return g.submitHint(pid, p.value);
+      case 'rate': return g.submitRate(pid, p.value);
+      case 'guess': return g.submitIntruderGuess(pid, p.value);
+      case 'vote': return g.submitVote(pid, p.value);
+      case 'continue': return g.proceed(pid);
+      case 'next': return g.next(pid);
+      default: return { error: 'Nieznana akcja.' };
+    }
+  }));
+  // Kalambury
+  socket.on('kalambury', withRoom((room, pid, p = {}) => {
+    const g = room.kalambury;
+    if (!g || room.phase !== 'kalambury') return { error: 'Gra nie trwa.' };
+    switch (p.action) {
+      case 'guess': return g.guess(pid, p.value);
+      case 'solve': return g.solve(pid, p.value);
+      case 'next': return g.next(pid);
+      default: return { error: 'Nieznana akcja.' };
+    }
+  }));
+  // Rysowanie (broadcast do pokoju) – tylko aktualny rysujący
+  socket.on('draw', (payload) => {
+    const room = getRoom(socket.data.code);
+    const pid = socket.data.pid;
+    if (!room || room.phase !== 'kalambury') return;
+    const g = room.kalambury;
+    if (!g || g.round?.drawerId !== pid) return;
+    socket.to(room.code).emit('draw', { pid, stroke: payload && payload.stroke });
+  });
+  socket.on('clear-canvas', () => {
+    const room = getRoom(socket.data.code);
+    const pid = socket.data.pid;
+    if (!room || room.phase !== 'kalambury') return;
+    const g = room.kalambury;
+    if (!g || g.round?.drawerId !== pid) return;
+    socket.to(room.code).emit('clear-canvas', { pid });
+  });
+  socket.on('undo', () => {
+    const room = getRoom(socket.data.code);
+    const pid = socket.data.pid;
+    if (!room || room.phase !== 'kalambury') return;
+    const g = room.kalambury;
+    if (!g || g.round?.drawerId !== pid) return;
+    socket.to(room.code).emit('undo', { pid });
+  });
   // Awantura o kasę
   socket.on('awantura', withRoom((room, pid, p = {}) => {
     const g = room.aw;
@@ -203,8 +281,7 @@ io.on('connection', socket => {
   socket.on('leave', withRoom((room, pid) => {
     socket.leave(room.code);
     room.sockets?.delete(pid);
-    if (room.phase === 'lobby') room.removePlayer(pid);
-    else room.setConnected(pid, false);
+    room.leaveRoom(pid);
     socket.data.code = null;
     checkEmpty(room);
   }));
@@ -234,7 +311,7 @@ io.on('connection', socket => {
   });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Familiada online działa: http://localhost:${PORT}`);
 });
 

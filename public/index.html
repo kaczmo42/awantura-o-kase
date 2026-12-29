@@ -15,7 +15,7 @@
   <link rel="preload" href="fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/rubik-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <!-- Tło studia: reflektory i migoczące światełka -->
@@ -30,7 +30,7 @@
     <section id="screen-home" class="screen">
       <div class="marquee logo-wrap">
         <h1 class="logo">TELETURNIEJE</h1>
-        <div class="logo-sub">Familiada · Koło Fortuny · Awantura o kasę</div>
+        <div class="logo-sub">Familiada · Koło Fortuny · Awantura o kasę · Kalambury</div>
       </div>
       <div class="card narrow home-card">
         <label class="field">Twoje imię
@@ -98,6 +98,14 @@
                 <span class="mode-icon"><i>🃏</i></span><b>Macao</b>
                 <small>Gra karciana: odrzucaj karty i bądź pierwszy bez kart</small>
               </button>
+              <button class="mode" data-mode="kalambury">
+                <span class="mode-icon"><i>🎨</i></span><b>Kalambury</b>
+                <small>Rysuj hasło na telefonie, inni zgadują — jak Pictionary</small>
+              </button>
+              <button class="mode" data-mode="partycrashers">
+                <span class="mode-icon"><i>🕵️</i></span><b>Party Crashers</b>
+                <small>Jeden nie zna hasła — znajdźcie intruza</small>
+              </button>
             </div>
             <div id="aw-settings" class="hidden">
               <h3>Ustawienia</h3>
@@ -106,6 +114,16 @@
               </label>
               <label class="switch"><input type="checkbox" id="set-aw-final"><span class="slider"></span> Finał va banque dla lidera</label>
               <p class="hint">Każdy zaczyna z 5 000 zł. Wpisowe w rundzie: 200 zł.</p>
+            </div>
+            <div id="macao-settings" class="hidden">
+              <h3>Ustawienia Macao</h3>
+              <label class="switch"><input type="checkbox" id="set-macao-highlight" checked><span class="slider"></span> Podświetlanie dozwolonych kart (łatwy)</label>
+              <p class="hint">Wyłącz, aby nie podświetlać kart dozwolonych (tryb normalny).</p>
+            </div>
+            <div id="kalambury-settings" class="hidden">
+              <h3>Ustawienia Kalamburów</h3>
+              <label class="switch"><input type="checkbox" id="set-kalambury-duel"><span class="slider"></span> Tryb 1 na 1 (pary, przy parzystej liczbie graczy)</label>
+              <p class="hint">W trybie 1 na 1 zgaduje tylko partner rysującego.</p>
             </div>
             <div id="wheel-settings" class="hidden">
               <h3>Ustawienia</h3>
@@ -153,6 +171,7 @@
         <div class="pill">Runda <b id="g-round"></b></div>
         <div id="g-mult" class="pill mult hidden">×2</div>
         <div class="pill muted">Pokój <b id="g-code"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
       </header>
       <div class="game-grid">
         <main>
@@ -189,6 +208,7 @@
       <header class="topbar">
         <div class="pill final-tag">WIELKI FINAŁ</div>
         <div class="pill muted">Gra <b id="f-name"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
       </header>
       <div class="marquee board-frame final-board">
         <div class="board">
@@ -212,6 +232,7 @@
         <div class="pill" id="w-round"></div>
         <div class="pill cat-pill" id="w-category"></div>
         <div class="pill muted">Pokój <b id="w-code"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
       </header>
       <div class="wheel-grid">
         <main>
@@ -243,6 +264,7 @@
         <div class="pill" id="a-round"></div>
         <div class="pill cat-pill" id="a-category"></div>
         <div class="pill muted">Pokój <b id="a-code"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
       </header>
       <div class="game-grid">
         <main>
@@ -271,23 +293,28 @@
       <header class="topbar">
         <div class="pill">Macao</div>
         <div class="pill muted">Pokój <b id="m-code"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
       </header>
       <div class="game-grid">
         <main>
           <div class="card">
-            <h3>Stos odrzuconych</h3>
-            <div id="m-discard" class="macao-discard"></div>
-            <div class="macao-info">Kolor: <b id="m-suit"></b> · Kolej: <b id="m-turn"></b> · Kierunek: <b id="m-dir"></b></div>
+                        <h3>Stos odrzuconych</h3>
+            <div class="macao-stage">
+              <div id="m-deck" class="macao-deck" title="Talia"><span id="m-deck-count" class="macao-deck-count">0</span></div>
+              <div id="m-discard" class="macao-discard"></div>
+            </div>
+            <div class="macao-info macao-color">Kolor do wyrzucenia: <b id="m-suit"></b></div>
+            <div id="m-info" class="macao-info" style="font-weight:bold"></div>
             <div class="macao-actions">
               <button id="m-draw" class="btn">Dobierz kartę</button>
               <button id="m-play" class="btn primary">Zagraj wybrane</button>
               <button id="m-macao" class="btn">Makao!</button>
-              <button id="m-report" class="btn small">Zgłoś brak Makao</button>
             </div>
           </div>
           <div class="card">
             <h3>Twoje karty</h3>
             <div id="m-hand" class="macao-hand"></div>
+            <div id="m-yourturn" class="macao-yourturn hidden">Twoja kolej!</div>
           </div>
         </main>
         <aside>
@@ -298,11 +325,85 @@
         </aside>
       </div>
       <div id="m-suitpicker" class="hidden macao-suitpicker">
-        <p>Wybierz kolor:</p>
+        <p>As: wybierz kolor albo nie żądaj żadnego:</p>
         <button data-suit="♠">♠</button>
         <button data-suit="♥">♥</button>
         <button data-suit="♦">♦</button>
         <button data-suit="♣">♣</button>
+        <button data-suit="">Bez żądania</button>
+      </div>
+      <div id="m-jackpicker" class="hidden macao-suitpicker macao-jackpicker">
+        <p>Walet: zażądaj karty albo nie żądaj żadnej:</p>
+        <button data-dem="5">5</button>
+        <button data-dem="6">6</button>
+        <button data-dem="7">7</button>
+        <button data-dem="8">8</button>
+        <button data-dem="9">9</button>
+        <button data-dem="10">10</button>
+        <button data-dem="">Bez żądania</button>
+      </div>
+    </section>
+
+    <!-- KALAMBURY -->
+    <section id="screen-kalambury" class="screen hidden">
+      <header class="topbar">
+        <div class="pill" id="k-round"></div>
+        <div class="pill cat-pill" id="k-category"></div>
+        <div class="pill muted">Pokój <b id="k-code"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
+      </header>
+      <div class="game-grid">
+        <main>
+          <div class="board-frame marquee" style="padding:8px">
+            <canvas id="k-canvas" width="800" height="500" style="width:100%;height:480px;touch-action:none;background:#fff;border-radius:8px"></canvas>
+          </div>
+          <div id="k-word" class="banner"></div>
+          <div class="timer"><div id="k-timer"></div><span class="secs"></span></div>
+          <div id="k-action" class="action"></div>
+          <div id="k-guesses" class="feed-card"></div>
+        </main>
+        <aside>
+          <div class="card scores-card">
+            <h3>Gracze <span class="count">punkty</span></h3>
+            <ul id="k-scores" class="plist scores"></ul>
+          </div>
+          <div class="card" id="k-tools">
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn small" id="k-color-black">⬛</button>
+              <button class="btn small" id="k-color-red">🟥</button>
+              <button class="btn small" id="k-color-blue">🟦</button>
+              <button class="btn small" id="k-color-green">🟩</button>
+              <button class="btn small" id="k-clear">🧹 Wyczyść</button>
+              <button class="btn small" id="k-undo">↩️ Cofnij</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PARTY CRASHERS -->
+    <section id="screen-partycrashers" class="screen hidden">
+      <header class="topbar">
+        <div class="pill" id="pc-round"></div>
+        <div class="pill cat-pill" id="pc-topic"></div>
+        <div class="pill muted">Pokój <b id="pc-code"></b></div>
+        <button class="btn ghost small leave-btn">Wyjdź z pokoju</button>
+      </header>
+      <div class="game-grid">
+        <main>
+          <div id="pc-banner" class="banner"></div>
+          <div id="pc-rate" class="pc-rate hidden"></div>
+          <div id="pc-board" class="pc-board"></div>
+          <div id="pc-players" class="pc-players"></div>
+          <div class="timer"><div id="pc-timer"></div><span class="secs"></span></div>
+          <div id="pc-action" class="action"></div>
+        </main>
+        <aside>
+          <div class="card scores-card">
+            <h3>Gracze <span class="count">punkty</span></h3>
+            <ul id="pc-scores" class="plist scores"></ul>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -310,6 +411,7 @@
     <section id="screen-over" class="screen hidden">
       <h2 class="title">Koniec gry!</h2>
       <div id="final-result" class="final-result hidden"></div>
+      <div id="pc-coronation" class="pc-coronation hidden"></div>
       <div id="podium" class="podium"></div>
       <div class="card narrow">
         <ol id="final" class="final"></ol>
@@ -339,20 +441,21 @@
   <div id="bigx" class="bigx">✕</div>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="sound.js"></script>
-  <script src="music.js"></script>
-  <script src="fx.js"></script>
+  <script src="sound.js?v=2"></script>
+  <script src="music.js?v=2"></script>
+  <script src="fx.js?v=2"></script>
   <div id="qr-float" class="qr-float hidden"><img id="qr-float-img" class="qr" alt="Kod QR"></div>
-  <script src="voice.js"></script>
-  <script src="app.js"></script>
-  <script src="wheel-ui.js"></script>
-  <script src="aw-ui.js"></script>
-  <script src="macao-ui.js"></script>
+  <script src="voice.js?v=6"></script>
+  <script src="app.js?v=12"></script>
+  <script src="wheel-ui.js?v=2"></script>
+  <script src="aw-ui.js?v=2"></script>
+  <script src="macao-ui.js?v=21"></script>
+  <script src="kalambury-ui.js?v=4"></script>
+  <script src="partycrashers-ui.js?v=8"></script>
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+      if (window.caches) caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
     }
     let deferredInstall = null;
     const installBtn = document.getElementById('btn-install');

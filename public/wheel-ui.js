@@ -116,6 +116,7 @@ function renderBoard(board, revealOrder) {
 
 // ---------- klawiatura liter ----------
 function renderKeys() {
+  if (!$('w-keys')) return;
   const w = W(), r = w.round, f = w.final;
   const me = pid;
   let mode = 'none';
@@ -157,7 +158,7 @@ function wheelSend(action, value) {
   });
 }
 
-const wKeysEl = $('w-keys'); if (wKeysEl) wKeysEl.addEventListener('click', e => {
+if ($('w-keys')) $('w-keys').addEventListener('click', e => {
   const b = e.target.closest('.key');
   if (!b || b.disabled) return;
   const w = W();
@@ -169,7 +170,8 @@ const wKeysEl = $('w-keys'); if (wKeysEl) wKeysEl.addEventListener('click', e =>
 document.addEventListener('keydown', e => {
   if (S?.phase !== 'wheel' || document.activeElement?.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
   const L = e.key.toUpperCase();
-  const b = $('w-keys').querySelector(`.key[data-l="${L}"]`);
+  const wk = $('w-keys'); if (!wk) return;
+  const b = wk.querySelector(`.key[data-l="${L}"]`);
   if (b && !b.disabled) { e.preventDefault(); b.click(); }
   else if (e.code === 'Space' && $('btn-spin') && !$('btn-spin').disabled) { e.preventDefault(); $('btn-spin').click(); }
 });

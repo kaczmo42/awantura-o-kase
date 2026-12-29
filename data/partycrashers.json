@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Instrumenty i muzyka",
+    "items": [
+      { "label": "Trąbka", "emoji": "🎺" },
+      { "label": "Country", "emoji": "🤠" },
+      { "label": "Banjo", "emoji": "🪕" },
+      { "label": "Fortepian", "emoji": "🎹" },
+      { "label": "Opera", "emoji": "🎭" },
+      { "label": "Jazz", "emoji": "🎷" },
+      { "label": "Techno", "emoji": "🎧" },
+      { "label": "Rap", "emoji": "🎤" },
+      { "label": "Flet", "emoji": "🪈" },
+      { "label": "Skrzypce", "emoji": "🎻" },
+      { "label": "Perkusja", "emoji": "🥁" },
+      { "label": "Dzwonek", "emoji": "🔔" }
+    ]
+  },
+  {
+    "name": "Sport",
+    "items": [
+      { "label": "Piłka nożna", "emoji": "⚽" },
+      { "label": "Koszykówka", "emoji": "🏀" },
+      { "label": "Tenis", "emoji": "🎾" },
+      { "label": "Siatkówka", "emoji": "🏐" },
+      { "label": "Pływanie", "emoji": "🏊" },
+      { "label": "Bieganie", "emoji": "🏃" },
+      { "label": "Rower", "emoji": "🚴" },
+      { "label": "Narty", "emoji": "🎿" },
+      { "label": "Boks", "emoji": "🥊" },
+      { "label": "Golf", "emoji": "⛳" },
+      { "label": "Hokej", "emoji": "🏒" },
+      { "label": "Łyżwy", "emoji": "⛸️" }
+    ]
+  },
+  {
+    "name": "Jedzenie",
+    "items": [
+      { "label": "Pizza", "emoji": "🍕" },
+      { "label": "Sushi", "emoji": "🍣" },
+      { "label": "Lody", "emoji": "🍦" },
+      { "label": "Hamburger", "emoji": "🍔" },
+      { "label": "Spaghetti", "emoji": "🍝" },
+      { "label": "Zupa", "emoji": "🍲" },
+      { "label": "Sałatka", "emoji": "🥗" },
+      { "label": "Naleśniki", "emoji": "🥞" },
+      { "label": "Kawa", "emoji": "☕" },
+      { "label": "Herbata", "emoji": "🍵" },
+      { "label": "Ciasto", "emoji": "🍰" },
+      { "label": "Czekolada", "emoji": "🍫" }
+    ]
+  },
+  {
+    "name": "Miejsca",
+    "items": [
+      { "label": "Plaża", "emoji": "🏖️" },
+      { "label": "Góry", "emoji": "⛰️" },
+      { "label": "Las", "emoji": "🌲" },
+      { "label": "Miasto", "emoji": "🏙️" },
+      { "label": "Szkoła", "emoji": "🏫" },
+      { "label": "Szpital", "emoji": "🏥" },
+      { "label": "Kino", "emoji": "🎬" },
+      { "label": "ZOO", "emoji": "🦁" },
+      { "label": "Lotnisko", "emoji": "✈️" },
+      { "label": "Dworzec", "emoji": "🚉" },
+      { "label": "Park", "emoji": "🌳" },
+      { "label": "Restauracja", "emoji": "🍽️" }
+    ]
+  }
+]
