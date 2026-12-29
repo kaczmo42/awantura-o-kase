@@ -70,8 +70,12 @@ function isPlayable(card, g, pid) {
     if (pending.type === 'draw23') {
       // 2 na stosie 2 — dowolny kolor
       if (card.rank === '2') return pending.rank !== '3';
+      // 3 można przykryć inną 3 w dowolnym kolorze
+      if (card.rank === '3') {
+        if (pending.rank === '3') return true;
+        return card.suit === pending.suit;
+      }
       if (card.suit !== pending.suit) return false;
-      if (card.rank === '3') return true;
       if (card.rank === 'K' && (card.suit === '♥' || card.suit === '♠')) return true;
       return false;
     }
@@ -292,7 +296,9 @@ function renderMacao() {
     ul.innerHTML = g.players.map(id => {
     const p = S.players.find(x => x.id === id);
     const called = g.macaoCalled && g.macaoCalled[id] ? ' 📣' : '';
-    return `<li data-id="${esc(id)}">${avatar(id)}<span class="grow">${esc(p?.name || '?')}${called}</span><span class="tag">${g.counts[id]} kart</span></li>`;
+    const isCur = (g.turn === id);
+    const cur = isCur ? ' macao-current' : '';
+    return `<li data-id="${esc(id)}" class="${cur.trim()}" style="${isCur ? 'font-weight:bold' : ''}">${avatar(id)}<span class="grow">${esc(p?.name || '?')}${called}${isCur ? ' ←' : ''}</span><span class="tag">${g.counts[id]} kart</span></li>`;
   }).join('');
     if (g.winner) {
     // powiadomienie obslugiwane przez macaoEvents()

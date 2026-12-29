@@ -88,10 +88,15 @@ class MacaoGame {
     if (this.pending && this.pending.owner === player) {
       const p = this.pending;
       if (p.type === 'draw23') {
-        // 2 na stosie 2 można przykryć dwójką w dowolnym kolorze — kara się sumuje dla kolejnego gracza
+        // 2 można przykryć inną 2 w dowolnym kolorze (kara się sumuje)
         if (card.rank === '2') return p.rank !== '3';
+        // 3 można przykryć inną 3 w dowolnym kolorze
+        if (card.rank === '3') {
+          if (p.rank === '3') return true;
+          // eskalacja 2 -> 3 tylko w tym samym kolorze
+          return card.suit === p.suit;
+        }
         if (card.suit !== p.suit) return false;
-        if (card.rank === '3') return true;
         // król♥/król♠ dokłada się do kary 2/3, gdy ma ten sam znaczek
         if (card.rank === 'K' && (card.suit === '♥' || card.suit === '♠')) return true;
         return false;
@@ -273,7 +278,7 @@ class MacaoGame {
       const p = this.pending;
       let valid = false;
       if (p.type === 'draw23' && firstCard.rank === '2' && p.rank !== '3') valid = true;
-      if (p.type === 'draw23' && firstCard.rank === '3' && firstCard.suit === p.suit) valid = true;
+      if (p.type === 'draw23' && firstCard.rank === '3' && (p.rank === '3' || firstCard.suit === p.suit)) valid = true;
       if (p.type === 'draw23' && firstCard.rank === 'K' && (firstCard.suit === '♥' || firstCard.suit === '♠') && firstCard.suit === p.suit) valid = true;
       if (p.type === 'skip4' && firstCard.rank === '4') valid = true;
       if (p.type === 'king') {
@@ -307,7 +312,7 @@ class MacaoGame {
 
     if (pendingOwner) {
       const p = this.pending;
-      if (p.type === 'draw23' && ((card.rank === '2' && p.rank !== '3') || (card.rank === '3' && card.suit === p.suit))) {
+      if (p.type === 'draw23' && ((card.rank === '2' && p.rank !== '3') || (card.rank === '3' && (p.rank === '3' || card.suit === p.suit)))) {
         const mult = card.rank === '2' ? 2 : 3;
         const count = cards.length;
         this.pending = { owner: nextPlayer, type: 'draw23', draw: p.draw + mult * count, suit: card.suit, rank: card.rank };
