@@ -80,7 +80,16 @@ class MacaoGame {
   playable(card, player) {
     if (this.pending && this.pending.owner === player) {
       const p = this.pending;
-      if (p.type === 'draw23') return (card.rank === '2' || card.rank === '3') && card.suit === p.suit;
+      if (p.type === 'draw23') {
+        if (card.rank === '2') return p.rank !== '3';
+        if (card.rank === '3') {
+          if (p.rank === '3') return true;
+          return card.suit === p.suit;
+        }
+        if (card.suit !== p.suit) return false;
+        if (card.rank === 'K' && (card.suit === '♥' || card.suit === '♠')) return true;
+        return false;
+      }
       if (p.type === 'skip4') return card.rank === '4';
       if (p.type === 'king') {
         if (p.king === 'hearts') {
@@ -89,7 +98,7 @@ class MacaoGame {
           return false;
         }
         if (p.king === 'spades') {
-          if (card.rank === 'Q' && card.suit === '♠') return true;
+          // po królu ♠ nie można bronić się damą pik — tylko król ♥ przebija karę
           if (card.rank === 'K' && card.suit === '♥' && (p.draw || 5) < 10) return true;
           return false;
         }
@@ -115,9 +124,19 @@ class MacaoGame {
     if (this.pending && this.pending.owner === by) {
       const p = this.pending;
       if (p.type === 'skip4') {
+        const owner = p.owner;
         p.skip -= 1;
-        if (p.skip <= 0) this.pending = null;
-        this.turnIndex = this.nextIdx();
+        if (p.skip <= 0) {
+          this.pending = null;
+          const idx = this.players.indexOf(owner);
+          this.turnIndex = (idx >= 0 ? (idx + this.direction + this.players.length) % this.players.length : this.nextIdx());
+        } else {
+          const idx = this.players.indexOf(owner);
+          const nextIdx = (idx >= 0 ? (idx + this.direction + this.players.length) % this.players.length : this.nextIdx());
+          p.owner = this.players[nextIdx];
+          this.resolveSkip4();
+        }
+        if (this.pending && this.pending.type === 'skip4') this.resolveSkip4();
         this.changed();
         return { skipped: true };
       }
@@ -132,7 +151,7 @@ class MacaoGame {
         this.lastAction = { type: 'draw', playerId: by, count: n };
         this.turnIndex = this.nextIdx();
         this.changed();
-        return {};
+        return { penalty: true };
       }
       if (p.type === 'jackDemand') {
         const hand = this.hands[by];
@@ -179,6 +198,7 @@ class MacaoGame {
     }
     const firstCard = cards[0];
     const pendingOwner = this.pending && this.pending.owner === by;
+    if (indices.length === 2 && !(pendingOwner && this.pending && this.pending.type === 'jackDemand')) return { error: 'Nie można zagrać dokładnie 2 kart.' };
     // grywalność: przy aktywnej karze wszystkie karty muszą być grywalne;
     // w zwykłej turze wystarczy, że pierwsza karta pasuje, reszta ma tę samą wartość
     if (pendingOwner) {
@@ -192,7 +212,9 @@ class MacaoGame {
     if (pendingOwner) {
       const p = this.pending;
       let valid = false;
-      if (p.type === 'draw23' && (firstCard.rank === '2' || firstCard.rank === '3') && firstCard.suit === p.suit) valid = true;
+      if (p.type === 'draw23' && firstCard.rank === '2' && p.rank !== '3') valid = true;
+      if (p.type === 'draw23' && firstCard.rank === '3' && (p.rank === '3' || firstCard.suit === p.suit)) valid = true;
+      if (p.type === 'draw23' && firstCard.rank === 'K' && (firstCard.suit === '♥' || firstCard.suit === '♠') && firstCard.suit === p.suit) valid = true;
       if (p.type === 'skip4' && firstCard.rank === '4') valid = true;
       if (p.type === 'king') {
         if (p.king === 'hearts') {
@@ -200,7 +222,6 @@ class MacaoGame {
           if (firstCard.rank === 'K' && firstCard.suit === '♠' && (p.draw || 5) < 10) valid = true;
         }
         if (p.king === 'spades') {
-          if (firstCard.rank === 'Q' && firstCard.suit === '♠') valid = true;
           if (firstCard.rank === 'K' && firstCard.suit === '♥' && (p.draw || 5) < 10) valid = true;
         }
       }
@@ -229,10 +250,17 @@ class MacaoGame {
 
     if (pendingOwner) {
       const p = this.pending;
-      if (p.type === 'draw23' && (card.rank === '2' || card.rank === '3')) {
+      if (p.type === 'draw23' && ((card.rank === '2' && p.rank !== '3') || (card.rank === '3' && (p.rank === '3' || card.suit === p.suit)))) {
         const mult = card.rank === '2' ? 2 : 3;
         const count = cards.length;
-        this.pending = { owner: nextPlayer, type: 'draw23', draw: p.draw + mult * count, suit: card.suit };
+        this.pending = { owner: nextPlayer, type: 'draw23', draw: p.draw + mult * count, suit: card.suit, rank: card.rank };
+      } else if (p.type === 'draw23' && card.rank === 'K' && (card.suit === '♥' || card.suit === '♠') && card.suit === p.suit) {
+        const draw = (p.draw || 0) + 5;
+        if (card.suit === '♥') {
+          this.pending = { owner: nextPlayer, type: 'king', king: 'hearts', draw, attacker: by };
+        } else {
+          this.pending = { owner: prevPlayer, type: 'king', king: 'spades', draw, attacker: by };
+        }
       } else if (p.type === 'skip4' && card.rank === '4') {
         this.pending = { owner: nextPlayer, type: 'skip4', skip: p.skip + cards.length };
       } else if (p.type === 'king') {
@@ -263,10 +291,10 @@ class MacaoGame {
         this.pending = { owner: nextPlayer, type: 'jackDemand', demanded: dem };
         this.currentSuit = card.suit;
       } else if (card.rank === '2') {
-        this.pending = { owner: nextPlayer, type: 'draw23', draw: 2 * cards.length, suit: card.suit };
+        this.pending = { owner: nextPlayer, type: 'draw23', draw: 2 * cards.length, suit: card.suit, rank: '2' };
         this.currentSuit = card.suit;
       } else if (card.rank === '3') {
-        this.pending = { owner: nextPlayer, type: 'draw23', draw: 3 * cards.length, suit: card.suit };
+        this.pending = { owner: nextPlayer, type: 'draw23', draw: 3 * cards.length, suit: card.suit, rank: '3' };
         this.currentSuit = card.suit;
       } else if (card.rank === '4') {
         this.pending = { owner: nextPlayer, type: 'skip4', skip: cards.length };
@@ -322,7 +350,9 @@ class MacaoGame {
       // nie wygrywa
     }
 
-    if (this.pending && this.pending.owner) {
+    if (this.pending && this.pending.type === 'skip4') {
+      this.resolveSkip4();
+    } else if (this.pending && this.pending.owner) {
       const idx = this.players.indexOf(this.pending.owner);
       if (idx >= 0) this.turnIndex = idx;
       else this.turnIndex = this.nextIdx();
@@ -367,6 +397,33 @@ class MacaoGame {
     const top = this.discard.pop();
     this.stock = shuffle(this.discard);
     this.discard = [top];
+  }
+
+  resolveSkip4() {
+    const len = this.players.length;
+    while (this.pending && this.pending.type === 'skip4' && this.pending.skip > 0) {
+      const owner = this.pending.owner;
+      const idx = this.players.indexOf(owner);
+      if (idx < 0) { this.pending = null; this.turnIndex = 0; return; }
+      if (this.hasPlayable(owner)) {
+        this.turnIndex = idx;
+        return;
+      }
+      // skip this player automatically
+      this.pending.skip -= 1;
+      if (this.pending.skip <= 0) {
+        this.pending = null;
+        this.turnIndex = (idx + this.direction + len) % len;
+      } else {
+        const nextIdx = (idx + this.direction + len) % len;
+        this.pending.owner = this.players[nextIdx];
+      }
+    }
+    if (!this.pending) return;
+    if (this.pending.type === 'skip4') {
+      const idx = this.players.indexOf(this.pending.owner);
+      if (idx >= 0) this.turnIndex = idx;
+    }
   }
 
   state(viewer) {

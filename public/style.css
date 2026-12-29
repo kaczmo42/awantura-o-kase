@@ -182,7 +182,7 @@ select:disabled { opacity: .7; cursor: default; }
 .qr { display: block; width: 100%; height: 100%; }
 .qr-float { position: fixed; left: 12px; top: 12px; z-index: 999; width: 72px; height: 72px; padding: 5px; background: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.35); opacity: .9; }
 .macao-hand, .macao-discard { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
-.macao-card { width: 52px; height: 72px; border-radius: 8px; border: 2px solid #333; background: #fff; color: #111; font-weight: 700; font-size: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.macao-card { width: 52px; height: 72px; border-radius: 8px; border: 2px solid #333; background: #fff; color: #111; font-weight: 700; font-size: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .2s var(--bounce), box-shadow .2s; }
 .macao-card.red { color: #c00; }
 .macao-card.playable { border-color: #2ecc71; box-shadow: 0 0 6px #2ecc71; }
 .macao-card.selected { outline: 3px solid #ffd23f; transform: translateY(-4px); }
@@ -190,6 +190,47 @@ select:disabled { opacity: .7; cursor: default; }
 .macao-actions { text-align: center; margin: 8px 0; }
 .macao-suitpicker { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #222; padding: 16px; border-radius: 12px; z-index: 1000; display: flex; gap: 8px; }
 .macao-suitpicker button { font-size: 28px; padding: 8px 12px; }
+
+/* --- widoczne rzucanie karty na stos --- */
+.macao-discard {
+  position: relative; min-height: 110px; padding: 10px; border-radius: 14px;
+  background: rgba(255,255,255,.04); border: 2px dashed rgba(255,255,255,.18);
+  transition: box-shadow .4s, border-color .4s, background .4s;
+}
+.macao-discard .macao-card {
+  width: 78px; height: 108px; font-size: 26px; border-width: 3px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1);
+}
+.macao-discard.drop { animation: discardPulse .9s var(--bounce); }
+.macao-discard.drop .macao-card { animation: cardLand .85s var(--bounce); }
+.macao-discard.glow {
+  border-color: var(--gold); background: rgba(255,210,63,.12);
+  box-shadow: 0 0 0 4px var(--gold), 0 0 34px rgba(255,210,63,.55);
+}
+@keyframes discardPulse {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  55% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes cardLand {
+  0% { transform: translateY(-160px) rotate(-22deg) scale(1.35); opacity: 0; filter: blur(4px); }
+  55% { transform: translateY(10px) rotate(4deg) scale(1); opacity: 1; filter: none; }
+  75% { transform: translateY(-6px) rotate(-2deg); }
+  100% { transform: none; }
+}
+.macao-hand.your-turn-glow {
+  border-radius: 14px; padding: 6px;
+  box-shadow: 0 0 0 3px var(--gold), 0 0 28px rgba(255,210,63,.45);
+  animation: handPulse 1.6s ease-in-out 2;
+}
+@keyframes handPulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--gold), 0 0 28px rgba(255,210,63,.45); }
+  50% { box-shadow: 0 0 0 6px var(--gold), 0 0 46px rgba(255,210,63,.7); }
+}
+.m-turn { font-weight: 800; }
+.m-turn.turn-pulse { animation: turnPulse .9s var(--bounce) 2; color: var(--gold); }
+@keyframes turnPulse { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .keep-alive { position: fixed; width: 4px; height: 4px; background: rgba(255,255,255,0.05); pointer-events: none; z-index: -1; animation: keepAlive 4s linear infinite; }
 body.display-mode { animation: bgPulse 3s ease-in-out infinite; }
 @keyframes bgPulse { 0% { background-color: #0b1640; } 50% { background-color: #0b1642; } 100% { background-color: #0b1640; } }

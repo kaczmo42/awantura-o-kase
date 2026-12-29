@@ -9,6 +9,9 @@ function macaoCardHtml(card, clickable) {
 
 let macaoSelected = new Set();
 let macaoPendingCardIndex = null;
+let macaoLastActionKey = '';
+let macaoLastDiscardKey = '';
+let macaoLastTurn = null;
 
 function color(s) { return s; }
 
@@ -16,7 +19,16 @@ function isPlayable(card, g, pid) {
   const top = g.discardTop;
   const pending = g.pending;
   if (pending && pending.owner === pid) {
-    if (pending.type === 'draw23') return (card.rank === '2' || card.rank === '3') && card.suit === pending.suit;
+    if (pending.type === 'draw23') {
+      if (card.rank === '2') return pending.rank !== '3';
+      if (card.rank === '3') {
+        if (pending.rank === '3') return true;
+        return card.suit === pending.suit;
+      }
+      if (card.suit !== pending.suit) return false;
+      if (card.rank === 'K' && (card.suit === '♥' || card.suit === '♠')) return true;
+      return false;
+    }
     if (pending.type === 'skip4') return card.rank === '4';
     if (pending.type === 'king') {
       if (pending.king === 'hearts') {
@@ -25,7 +37,6 @@ function isPlayable(card, g, pid) {
         return false;
       }
       if (pending.king === 'spades') {
-        if (card.rank === 'Q' && card.suit === '♠') return true;
         if (card.rank === 'K' && card.suit === '♥' && (pending.draw || 5) < 10) return true;
         return false;
       }
@@ -47,6 +58,54 @@ function renderMacao() {
   $('m-code').textContent = S.code;
   const top = g.discardTop;
   $('m-discard').innerHTML = top ? macaoCardHtml(top, false) : '';
+  // animacja rzucania karty na stos + informacja o ruchu
+  const discardKey = top ? (top.rank + top.suit) : '';
+  if (discardKey && discardKey !== macaoLastDiscardKey && P) {
+    macaoLastDiscardKey = discardKey;
+    const discEl = $('m-discard');
+    discEl.classList.remove('drop', 'glow');
+    void discEl.offsetWidth;
+    discEl.classList.add('drop', 'glow');
+    setTimeout(() => discEl.classList.remove('drop'), 900);
+    setTimeout(() => discEl.classList.remove('glow'), 2200);
+  } else if (!macaoLastDiscardKey && discardKey) {
+    macaoLastDiscardKey = discardKey;
+  }
+  // toast o zagraniu karty przez innego gracza
+  const la = g.lastAction;
+  const laKey = la ? (la.type + '|' + la.playerId + '|' + (la.card ? la.card.rank + la.card.suit : '') + '|' + (la.count || '')) : '';
+  if (P && la && laKey && laKey !== macaoLastActionKey) {
+    macaoLastActionKey = laKey;
+    if (la.type === 'play' && la.playerId && la.playerId !== pid) {
+      try { toast(`${nameOf(la.playerId)} zagrał ${la.card.rank}${la.card.suit}`, true); } catch (e) {}
+      try { Sound.whoosh(); } catch (e) {}
+    } else if (la.type === 'draw' && la.playerId && la.playerId !== pid) {
+      try { toast(`${nameOf(la.playerId)} dobrał ${la.count || 1} kart${(la.count || 1) > 1 ? 'y' : 'ę'}`); } catch (e) {}
+    } else if (la.type === 'penalty') {
+      try { toast(`${nameOf(la.playerId)} nie powiedział Makao – kara 5 kart!`); } catch (e) {}
+    }
+  }
+  // wykrycie zmiany tury
+  if (P && macaoLastTurn !== null && macaoLastTurn !== g.turn) {
+    const turnEl = $('m-turn');
+    turnEl.classList.remove('turn-pulse'); void turnEl.offsetWidth; turnEl.classList.add('turn-pulse');
+    setTimeout(() => turnEl.classList.remove('turn-pulse'), 2000);
+    if (g.turn === pid) {
+      try { toast('Twoja kolej!', true); } catch (e) {}
+      try { FX.flash('TWOJA KOLEJ!', 'blue'); } catch (e) {}
+      try { Sound.buzz(); } catch (e) {}
+      const handEl = $('m-hand');
+      handEl.classList.remove('your-turn-glow');
+      void handEl.offsetWidth;
+      handEl.classList.add('your-turn-glow');
+      setTimeout(() => handEl.classList.remove('your-turn-glow'), 3200);
+    } else {
+      try { toast(`Kolej: ${nameOf(g.turn)}`); } catch (e) {}
+    }
+  }
+  if (macaoLastTurn === null || P) {
+    macaoLastTurn = g.turn;
+  }
   $('m-suit').textContent = g.currentSuit || '-';
   $('m-turn').textContent = nameOf(g.turn);
   $('m-dir').textContent = g.direction === 1 ? '→' : '←';
